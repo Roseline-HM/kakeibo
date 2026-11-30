@@ -1,0 +1,74 @@
+{
+  "id": "/kakeibo-2026",
+  "name": "Kakeibō 2026 — Finance consciente",
+  "short_name": "Kakeibō",
+  "description": "Carnet de budget japonais (家計簿) minimaliste pour suivre ses revenus, son épargne et ses 4 piliers de dépenses.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "dir": "auto",
+  "lang": "fr",
+  "background_color": "#F8F7F4",
+  "theme_color": "#254EDB",
+  "categories": ["finance", "productivity"],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "note_taking": {
+    "new_note_url": "./index.html"
+  },
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./Screenshot-1.jpg",
+      "sizes": "614x1024",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Kakeibō — Reste à vivre et équation du mois"
+    },
+    {
+      "src": "./Screenshot-2.jpg",
+      "sizes": "472x917",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Kakeibō — Répartition par pilier"
+    },
+    {
+      "src": "./Screenshot-3.jpg",
+      "sizes": "527x1024",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Kakeibō — Journal des dépenses"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Kakeibō",
+      "short_name": "Carnet",
+      "description": "Ouvrir le carnet de budget Kakeibō",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

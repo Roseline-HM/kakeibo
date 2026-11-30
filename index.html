@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Kakeibō — Finance consciente</title>
+    
+    <!-- PWA Meta Tags & Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#254EDB">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Kakeibō">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        washi: '#F8F7F4',
+                        washiDark: '#0F1115',
+                        cardDark: '#171A21',
+                        sumi: '#14171F',
+                        indigoJP: '#254EDB',
+                        matcha: '#10B981',
+                        terracotta: '#F43F5E',
+                        ochre: '#F59E0B',
+                        slateJP: '#64748B',
+                        stoneBorder: '#E6E4DD',
+                        borderDark: '#262A34'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        body {
+            padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        }
+        @media (min-width: 1024px) {
+            body {
+                padding-bottom: 0;
+            }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0.7; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .bento-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        @media (min-width: 1024px) {
+            .bento-card:hover {
+                transform: translateY(-2px);
+            }
+        }
+        .mesh-hero {
+            background: radial-gradient(120% 120% at 100% 0%, #3B82F6 0%, #1E3A8A 55%, #111827 100%);
+        }
+        .dark .mesh-hero {
+            background: radial-gradient(120% 120% at 100% 0%, #2563EB 0%, #172554 55%, #0B0F19 100%);
+        }
+    </style>
+</head>
+<body class="bg-washi dark:bg-washiDark text-sumi dark:text-slate-100 font-sans antialiased selection:bg-indigoJP selection:text-white min-h-screen w-full overflow-x-hidden flex flex-col transition-colors duration-300">
+
+    <!-- Top Navigation / Header (Responsive 2-row on mobile, 1-row on desktop) -->
+    <header class="border-b border-stoneBorder/80 dark:border-borderDark bg-white/90 dark:bg-washiDark/90 backdrop-blur-xl sticky top-0 z-30 w-full">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 lg:py-0 lg:h-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+            
+            <!-- Row 1: Brand + Global Settings (Lang, Currency, Theme) -->
+            <div class="flex items-center justify-between gap-2 min-w-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-gradient-to-br from-indigoJP to-blue-700 text-white flex items-center justify-center font-medium text-base sm:text-lg shadow-md shadow-indigoJP/25 shrink-0">
+                        家
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="font-bold text-base sm:text-lg tracking-tight text-sumi dark:text-white leading-none truncate">Kakeibō</h1>
+                            <span id="headerYearBadge" class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-indigoJP/10 dark:bg-indigoJP/25 text-indigoJP dark:text-blue-400 shrink-0">2026</span>
+                        </div>
+                        <p id="headerSubtitle" class="hidden sm:block text-[11px] text-slateJP dark:text-slate-400 mt-0.5 truncate">Clarté financière & pleine conscience</p>
+                    </div>
+                </div>
+
+                <!-- Right Controls on Mobile + Desktop -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <!-- Month Selector (Desktop position) -->
+                    <div class="hidden lg:flex items-center bg-washi dark:bg-cardDark border border-stoneBorder dark:border-borderDark rounded-2xl p-1 shadow-2xs mr-1">
+                        <button id="prevMonthBtnDesktop" class="p-1.5 hover:bg-white dark:hover:bg-slate-800 rounded-xl transition text-slateJP hover:text-sumi dark:hover:text-white active:scale-95" title="Mois précédent">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <span id="currentMonthLabelDesktop" class="px-3 text-sm font-semibold capitalize min-w-[130px] text-center">
+                            Novembre 2026
+                        </span>
+                        <button id="nextMonthBtnDesktop" class="p-1.5 hover:bg-white dark:hover:bg-slate-800 rounded-xl transition text-slateJP hover:text-sumi dark:hover:text-white active:scale-95" title="Mois suivant">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Language Selector -->
+                    <div class="relative">
+                        <select id="langSelector" aria-label="Language" class="appearance-none cursor-pointer bg-white dark:bg-cardDark border border-stoneBorder dark:border-borderDark rounded-xl sm:rounded-2xl pl-2 sm:pl-2.5 pr-5 sm:pr-6 py-1.5 sm:py-2 text-xs font-bold text-sumi dark:text-white focus:outline-none focus:border-indigoJP transition">
+                            <option value="fr">FR</option>
+                            <option value="en">EN</option>
+                            <option value="de">DE</option>
+                            <option value="es">ES</option>
+                            <option value="pt">PT</option>
+                            <option value="ar">AR</option>
+                            <option value="th">TH</option>
+                            <option value="ja">JP</option>
+                            <option value="zh">ZH</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="w-3 h-3 text-slateJP pointer-events-none absolute right-1.5 sm:right-2 top-1/2 -translate-y-1/2"></i>
+                    </div>
+
+                    <!-- Currency Selector -->
+                    <div class="relative">
+                        <select id="currencySelector" aria-label="Currency" class="appearance-none cursor-pointer bg-white dark:bg-cardDark border border-stoneBorder dark:border-borderDark rounded-xl sm:rounded-2xl pl-2 sm:pl-2.5 pr-5 sm:pr-6 py-1.5 sm:py-2 text-xs font-bold text-sumi dark:text-white focus:outline-none focus:border-indigoJP transition">
+                            <option value="EUR">EUR €</option>
+                            <option value="CHF">CHF</option>
+                            <option value="USD">USD $</option>
+                            <option value="GBP">GBP £</option>
+                            <option value="CAD">CAD $</option>
+                            <option value="AUD">AUD $</option>
+                            <option value="NZD">NZD $</option>
+                            <option value="AED">AED د.إ</option>
+                            <option value="SAR">SAR ﷼</option>
+                            <option value="MAD">MAD د.م.</option>
+                            <option value="THB">THB ฿</option>
+                            <option value="BRL">BRL R$</option>
+                            <option value="JPY">JPY ¥</option>
+                            <option value="CNY">CNY ¥</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="w-3 h-3 text-slateJP pointer-events-none absolute right-1.5 sm:right-2 top-1/2 -translate-y-1/2"></i>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button id="themeToggleBtn" class="p-2 sm:p-2.5 rounded-xl sm:rounded-2xl border border-stoneBorder dark:border-borderDark bg-white dark:bg-cardDark text-slateJP hover:text-sumi dark:hover:text-white transition active:scale-95" title="Changer de thème">
+                        <i data-lucide="moon" id="themeIconDark" class="w-4 h-4 block dark:hidden"></i>
+                        <i data-lucide="sun" id="themeIconLight" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Row 2 (Mobile & Tablet): Full-width Month Selector -->
+            <div class="flex lg:hidden items-center justify-between bg-washi dark:bg-cardDark border border-stoneBorder dark:border-borderDark rounded-2xl p-1 w-full">
+                <button id="prevMonthBtn" class="p-2 hover:bg-white dark:hover:bg-slate-800 rounded-xl transition text-slateJP hover:text-sumi dark:hover:text-white active:scale-95" title="Mois précédent">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <span id="currentMonthLabel" class="px-2 text-xs sm:text-sm font-bold capitalize text-center truncate">
+                    Novembre 2026
+                </span>
+                <button id="nextMonthBtn" class="p-2 hover:bg-white dark:hover:bg-slate-800 rounded-xl transition text-slateJP hover:text-sumi dark:hover:text-white active:scale-95" title="Mois suivant">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Toast -->
+    <div id="toastContainer" class="fixed bottom-24 lg:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-8 overflow-x-hidden">
+
+        <!-- Mobile-First Hero Card -->
+        <section id="mobileHeroSection" class="lg:hidden space-y-3 w-full" aria-label="Résumé mobile">
+            <div class="mesh-hero text-white rounded-3xl p-4 sm:p-5 shadow-xl shadow-indigoJP/15 relative overflow-hidden border border-white/10 w-full">
+                <div class="absolute -right-2 -bottom-5 opacity-10 font-serif text-8xl select-none pointer-events-none">円</div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                    <div class="min-w-0">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md text-[10px] font-semibold tracking-wide text-blue-100 mb-1.5 max-w-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                            <span data-i18n="availableToLive" class="truncate">Reste à vivre disponible</span>
+                        </div>
+                        <div id="mobileDisplayRemaining" class="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums break-words">0,00 €</div>
+                    </div>
+                    <button id="mobileEditBudgetBtn" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/15 hover:bg-white/25 active:scale-95 text-white px-3 py-2 rounded-2xl backdrop-blur-md border border-white/15 transition shrink-0">
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="budgetBtnShort">Budget</span>
+                    </button>
+                </div>
+
+                <!-- Smart Daily Safe-to-Spend Pill -->
+                <div class="mb-3.5 flex items-center justify-between gap-2 bg-black/20 rounded-2xl px-3 py-2 text-xs border border-white/10">
+                    <span class="text-blue-100 flex items-center gap-1.5 min-w-0">
+                        <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+                        <span data-i18n="dailyPace" class="truncate">Rythme conseillé / jour</span>
+                    </span>
+                    <strong id="mobileDailyAllowance" class="text-white font-bold tabular-nums shrink-0">0,00 € / j</strong>
+                </div>
+
+                <!-- Progress bar -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between gap-2 text-xs text-blue-100">
+                        <span class="truncate"><span data-i18n="initialBudgetLabel">Budget initial</span> : <strong id="mobileDisplayAvailable" class="text-white tabular-nums">0,00 €</strong></span>
+                        <span id="mobileDisplayPercentUsed" class="font-semibold shrink-0">0%</span>
+                    </div>
+                    <div class="w-full bg-black/30 rounded-full h-2 overflow-hidden">
+                        <div id="mobileBudgetProgressBar" class="bg-emerald-400 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Compact 3-pill equation summary -->
+                <div class="grid grid-cols-3 gap-1.5 mt-4 pt-3.5 border-t border-white/15 text-center">
+                    <div class="min-w-0 px-0.5">
+                        <span data-i18n="incomeShort" class="block text-[10px] uppercase tracking-wider text-blue-200 truncate">Revenus</span>
+                        <span id="mobileDisplayIncome" class="text-xs font-bold tabular-nums block truncate">0 €</span>
+                    </div>
+                    <div class="border-x border-white/15 min-w-0 px-0.5">
+                        <span data-i18n="fixedShort" class="block text-[10px] uppercase tracking-wider text-blue-200 truncate">Fixes</span>
+                        <span id="mobileDisplayFixed" class="text-xs font-bold tabular-nums block truncate">- 0 €</span>
+                    </div>
+                    <div class="min-w-0 px-0.5">
+                        <span data-i18n="savingsShort" class="block text-[10px] uppercase tracking-wider text-blue-200 truncate">Épargne</span>
+                        <span id="mobileDisplaySavings" class="text-xs font-bold text-amber-300 tabular-nums block truncate">- 0 €</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 1: Bento Monthly Equation (Desktop View) -->
+        <section id="desktopEquationSection" class="hidden lg:block" aria-label="Équation mensuelle Kakeibo">
+            <div class="flex items-end justify-between mb-4">
+                <div>
+                    <span data-i18n="step1Tag" class="text-xs font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400">01 • Équation du mois</span>
+                    <h2 data-i18n="step1Title" class="font-serif text-2xl font-bold text-sumi dark:text-white mt-0.5">Votre capacité de dépense consciente</h2>
+                </div>
+                <button id="editBudgetBtn" class="inline-flex items-center gap-2 text-xs font-semibold bg-white dark:bg-cardDark border border-stoneBorder dark:border-borderDark hover:border-indigoJP text-sumi dark:text-white px-4 py-2.5 rounded-2xl shadow-2xs transition">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-indigoJP dark:text-blue-400"></i>
+                    <span data-i18n="configureBudgetBtn">Configurer Revenus & Charges</span>
+                </button>
+            </div>
+
+            <!-- 4 Cards Bento Grid -->
+            <div class="grid grid-cols-4 gap-4">
+                <!-- Income -->
+                <div class="bento-card bg-white dark:bg-cardDark rounded-3xl p-5 border border-stoneBorder dark:border-borderDark shadow-2xs flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-slateJP dark:text-slate-400 mb-3">
+                        <span data-i18n="monthlyIncomeTitle" class="text-xs font-semibold">Revenus mensuels</span>
+                        <span class="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                            <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <div id="displayIncome" class="text-2xl font-extrabold text-sumi dark:text-white tabular-nums">0,00 €</div>
+                        <p data-i18n="monthlyIncomeDesc" class="text-xs text-slateJP dark:text-slate-400 mt-1">Salaires, primes, revenus nets</p>
+                    </div>
+                </div>
+
+                <!-- Fixed Expenses -->
+                <div class="bento-card bg-white dark:bg-cardDark rounded-3xl p-5 border border-stoneBorder dark:border-borderDark shadow-2xs flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-slateJP dark:text-slate-400 mb-3">
+                        <span data-i18n="fixedExpensesTitle" class="text-xs font-semibold">Dépenses fixes</span>
+                        <span class="p-2 rounded-xl bg-slate-500/10 text-slate-700 dark:text-slate-300">
+                            <i data-lucide="home" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <div id="displayFixed" class="text-2xl font-extrabold text-sumi dark:text-white tabular-nums">- 0,00 €</div>
+                        <p data-i18n="fixedExpensesDesc" class="text-xs text-slateJP dark:text-slate-400 mt-1">Loyer, énergie, abonnements</p>
+                    </div>
+                </div>
+
+                <!-- Savings Goal -->
+                <div class="bento-card bg-white dark:bg-cardDark rounded-3xl p-5 border border-stoneBorder dark:border-borderDark shadow-2xs flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-slateJP dark:text-slate-400 mb-3">
+                        <span data-i18n="savingsTitle" class="text-xs font-semibold">Épargne sanctuarisée</span>
+                        <span class="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                            <i data-lucide="piggy-bank" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <div id="displaySavings" class="text-2xl font-extrabold text-ochre tabular-nums">- 0,00 €</div>
+                        <p id="savingsGoalNote" data-i18n="savingsDesc" class="text-xs text-slateJP dark:text-slate-400 mt-1">Sécurisée dès le 1er du mois</p>
+                    </div>
+                </div>
+
+                <!-- Available to Spend -->
+                <div class="bento-card mesh-hero text-white rounded-3xl p-5 shadow-lg shadow-indigoJP/15 flex flex-col justify-between relative overflow-hidden border border-white/10">
+                    <div class="absolute -right-3 -bottom-4 opacity-10 font-serif text-7xl select-none pointer-events-none">円</div>
+                    <div class="flex items-center justify-between text-blue-100 mb-2">
+                        <span data-i18n="availableBudgetTitle" class="text-xs font-semibold">Reste à vivre (Budget)</span>
+                        <span id="desktopDailyBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-white tabular-nums">0 € / j</span>
+                    </div>
+                    <div>
+                        <div id="displayAvailable" class="text-2xl font-extrabold tabular-nums">0,00 €</div>
+                        <div class="mt-2.5">
+                            <div class="flex justify-between text-[11px] text-blue-100 mb-1">
+                                <span><span data-i18n="remainingLabel">Restant</span> : <strong id="displayRemaining" class="text-white tabular-nums">0,00 €</strong></span>
+                                <span id="displayPercentUsed" class="font-semibold">0%</span>
+                            </div>
+                            <div class="w-full bg-black/30 rounded-full h-1.5 overflow-hidden">
+                                <div id="budgetProgressBar" class="bg-emerald-400 h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: The 4 Kakeibo Pillars + Add Expense Form -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Left Column: Add Expense & Reflection -->
+            <div id="leftColumnWrapper" class="lg:col-span-5 space-y-6">
+                <!-- New Expense Card (Desktop) -->
+                <div id="desktopExpenseFormCard" class="hidden lg:block bg-white dark:bg-cardDark rounded-3xl p-6 border border-stoneBorder dark:border-borderDark shadow-2xs">
+                    <span data-i18n="step2Tag" class="text-xs font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400">02 • Saisie consciente</span>
+                    <h3 data-i18n="addExpenseTitle" class="font-serif text-xl font-bold text-sumi dark:text-white mt-0.5 mb-4">Inscrire une dépense</h3>
+
+                    <form id="expenseForm" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="expAmount" data-i18n="amountLabel" class="block text-xs font-semibold text-slateJP dark:text-slate-400 mb-1.5">Montant</label>
+                                <input type="number" id="expAmount" step="0.01" min="0.01" required placeholder="24.50"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/60 dark:bg-washiDark focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigoJP/30 focus:border-indigoJP text-sm font-bold tabular-nums">
+                            </div>
+                            <div>
+                                <label for="expDate" data-i18n="dateLabel" class="block text-xs font-semibold text-slateJP dark:text-slate-400 mb-1.5">Date</label>
+                                <input type="date" id="expDate" required
+                                    class="w-full px-3.5 py-2.5 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/60 dark:bg-washiDark focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigoJP/30 focus:border-indigoJP text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="expDesc" data-i18n="descLabel" class="block text-xs font-semibold text-slateJP dark:text-slate-400 mb-1.5">Description</label>
+                            <input type="text" id="expDesc" required placeholder="Ex: Marché bio, Roman, Café..."
+                                class="w-full px-3.5 py-2.5 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/60 dark:bg-washiDark focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigoJP/30 focus:border-indigoJP text-sm">
+                        </div>
+
+                        <!-- 4 Pillars Selection -->
+                        <div>
+                            <label data-i18n="pillarSelectLabel" class="block text-xs font-semibold text-slateJP dark:text-slate-400 mb-2">Pilier Kakeibo</label>
+                            <div class="grid grid-cols-2 gap-2.5" id="pillarSelector">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="pillar" value="needs" class="peer sr-only" checked>
+                                    <div class="p-3 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/40 dark:bg-washiDark/60 peer-checked:border-matcha peer-checked:bg-matcha/10 transition flex items-start gap-2.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-matcha mt-1 shrink-0"></span>
+                                        <div>
+                                            <div data-i18n="pillarNeeds" class="text-xs font-bold text-sumi dark:text-white">Besoins</div>
+                                            <div data-i18n="pillarNeedsDesc" class="text-[10px] text-slateJP dark:text-slate-400 leading-tight">Alimentation, santé, transport</div>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="pillar" value="wants" class="peer sr-only">
+                                    <div class="p-3 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/40 dark:bg-washiDark/60 peer-checked:border-terracotta peer-checked:bg-terracotta/10 transition flex items-start gap-2.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-terracotta mt-1 shrink-0"></span>
+                                        <div>
+                                            <div data-i18n="pillarWants" class="text-xs font-bold text-sumi dark:text-white">Envies</div>
+                                            <div data-i18n="pillarWantsDesc" class="text-[10px] text-slateJP dark:text-slate-400 leading-tight">Resto, shopping, loisirs</div>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="pillar" value="culture" class="peer sr-only">
+                                    <div class="p-3 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/40 dark:bg-washiDark/60 peer-checked:border-indigoJP peer-checked:bg-indigoJP/10 transition flex items-start gap-2.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-indigoJP mt-1 shrink-0"></span>
+                                        <div>
+                                            <div data-i18n="pillarCulture" class="text-xs font-bold text-sumi dark:text-white">Culture</div>
+                                            <div data-i18n="pillarCultureDesc" class="text-[10px] text-slateJP dark:text-slate-400 leading-tight">Livres, musées, formation</div>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="pillar" value="extra" class="peer sr-only">
+                                    <div class="p-3 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/40 dark:bg-washiDark/60 peer-checked:border-ochre peer-checked:bg-ochre/10 transition flex items-start gap-2.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-ochre mt-1 shrink-0"></span>
+                                        <div>
+                                            <div data-i18n="pillarExtra" class="text-xs font-bold text-sumi dark:text-white">Imprévus</div>
+                                            <div data-i18n="pillarExtraDesc" class="text-[10px] text-slateJP dark:text-slate-400 leading-tight">Cadeaux, réparations</div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-4 bg-sumi dark:bg-indigoJP hover:bg-indigoJP dark:hover:bg-blue-600 text-white font-semibold text-sm rounded-2xl shadow-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span data-i18n="submitExpenseBtn">Inscrire dans le carnet</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Step 3: Monthly Mindful Reflection -->
+                <div id="reflectionCard" class="hidden lg:block bg-white dark:bg-cardDark rounded-3xl p-5 sm:p-6 border border-stoneBorder dark:border-borderDark shadow-2xs">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <span data-i18n="step3Tag" class="text-xs font-bold uppercase tracking-widest text-matcha">03 • Bilan introspectif</span>
+                            <h3 data-i18n="reflectionTitle" class="font-serif text-lg sm:text-xl font-bold text-sumi dark:text-white mt-0.5">Réflexions du mois</h3>
+                        </div>
+                        <button id="saveReflectionBtn" class="text-xs font-semibold text-indigoJP dark:text-blue-400 hover:underline flex items-center gap-1 p-1.5">
+                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="saveBtn">Sauvegarder</span>
+                        </button>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <label for="reflectionGood" data-i18n="reflectionQ1" class="block text-xs font-semibold text-slateJP dark:text-slate-400 mb-1.5">De quelle dépense êtes-vous le plus satisfait ?</label>
+                            <textarea id="reflectionGood" rows="3" placeholder="Ex: Le dîner partagé en famille, le livre de cuisine..."
+                                class="w-full px-3.5 py-2.5 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/60 dark:bg-washiDark focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-matcha text-sm sm:text-xs resize-none"></textarea>
+                        </div>
+                        <div>
+                            <label for="reflectionImprove" data-i18n="reflectionQ2" class="block text-xs font-semibold text-slateJP dark:text-slate-400 mb-1.5">Que souhaitez-vous ajuster le mois prochain ?</label>
+                            <textarea id="reflectionImprove" rows="3" placeholder="Ex: Préparer mes repas le midi au lieu d'acheter à emporter..."
+                                class="w-full px-3.5 py-2.5 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/60 dark:bg-washiDark focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-matcha text-sm sm:text-xs resize-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Pillars Breakdown & Expense Ledger -->
+            <div id="rightColumnWrapper" class="lg:col-span-7 space-y-5 sm:space-y-6">
+                
+                <!-- 4 Pillars Breakdown Cards -->
+                <div id="pillarsCard" class="bg-white dark:bg-cardDark rounded-3xl p-4 sm:p-6 border border-stoneBorder dark:border-borderDark shadow-2xs">
+                    <div class="flex items-center justify-between mb-3 sm:mb-4">
+                        <div>
+                            <h3 data-i18n="pillarsBreakdownTitle" class="font-serif text-base sm:text-xl font-bold text-sumi dark:text-white">Répartition par pilier</h3>
+                            <p data-i18n="pillarsBreakdownDesc" class="hidden sm:block text-xs text-slateJP dark:text-slate-400">Équilibre en temps réel de vos dépenses variables</p>
+                        </div>
+                        <div class="text-right">
+                            <span data-i18n="totalSpentLabel" class="text-[11px] sm:text-xs text-slateJP dark:text-slate-400 block">Total dépensé</span>
+                            <span id="totalSpentBadge" class="text-sm sm:text-base font-extrabold text-sumi dark:text-white tabular-nums">0,00 €</span>
+                        </div>
+                    </div>
+
+                    <!-- Segmented Modern Bar -->
+                    <div class="w-full h-3.5 bg-washi dark:bg-washiDark rounded-full overflow-hidden flex gap-0.5 p-0.5 mb-4 sm:mb-5 border border-stoneBorder/60 dark:border-borderDark" id="pillarsStackedBar">
+                        <div id="bar-needs" class="bg-matcha rounded-full transition-all duration-500" style="width: 0%"></div>
+                        <div id="bar-wants" class="bg-terracotta rounded-full transition-all duration-500" style="width: 0%"></div>
+                        <div id="bar-culture" class="bg-indigoJP rounded-full transition-all duration-500" style="width: 0%"></div>
+                        <div id="bar-extra" class="bg-ochre rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+
+                    <!-- 4 Pillar Mini Stats -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+                        <div class="p-2.5 sm:p-3 rounded-2xl bg-washi/70 dark:bg-washiDark/70 border border-stoneBorder/80 dark:border-borderDark min-w-0">
+                            <div class="flex items-center gap-1.5 text-xs font-semibold text-sumi dark:text-slate-200 mb-1">
+                                <span class="w-2 h-2 rounded-full bg-matcha shrink-0"></span>
+                                <span data-i18n="pillarNeeds" class="truncate">Besoins</span>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-1 sm:block">
+                                <div id="sum-needs" class="text-xs sm:text-sm font-extrabold text-sumi dark:text-white tabular-nums truncate">0,00 €</div>
+                                <div id="pct-needs" class="text-[11px] font-semibold text-slateJP dark:text-slate-400 shrink-0">0%</div>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 sm:p-3 rounded-2xl bg-washi/70 dark:bg-washiDark/70 border border-stoneBorder/80 dark:border-borderDark min-w-0">
+                            <div class="flex items-center gap-1.5 text-xs font-semibold text-sumi dark:text-slate-200 mb-1">
+                                <span class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+                                <span data-i18n="pillarWants" class="truncate">Envies</span>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-1 sm:block">
+                                <div id="sum-wants" class="text-xs sm:text-sm font-extrabold text-sumi dark:text-white tabular-nums truncate">0,00 €</div>
+                                <div id="pct-wants" class="text-[11px] font-semibold text-slateJP dark:text-slate-400 shrink-0">0%</div>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 sm:p-3 rounded-2xl bg-washi/70 dark:bg-washiDark/70 border border-stoneBorder/80 dark:border-borderDark min-w-0">
+                            <div class="flex items-center gap-1.5 text-xs font-semibold text-sumi dark:text-slate-200 mb-1">
+                                <span class="w-2 h-2 rounded-full bg-indigoJP shrink-0"></span>
+                                <span data-i18n="pillarCulture" class="truncate">Culture</span>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-1 sm:block">
+                                <div id="sum-culture" class="text-xs sm:text-sm font-extrabold text-sumi dark:text-white tabular-nums truncate">0,00 €</div>
+                                <div id="pct-culture" class="text-[11px] font-semibold text-slateJP dark:text-slate-400 shrink-0">0%</div>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 sm:p-3 rounded-2xl bg-washi/70 dark:bg-washiDark/70 border border-stoneBorder/80 dark:border-borderDark min-w-0">
+                            <div class="flex items-center gap-1.5 text-xs font-semibold text-sumi dark:text-slate-200 mb-1">
+                                <span class="w-2 h-2 rounded-full bg-ochre shrink-0"></span>
+                                <span data-i18n="pillarExtra" class="truncate">Imprévus</span>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-1 sm:block">
+                                <div id="sum-extra" class="text-xs sm:text-sm font-extrabold text-sumi dark:text-white tabular-nums truncate">0,00 €</div>
+                                <div id="pct-extra" class="text-[11px] font-semibold text-slateJP dark:text-slate-400 shrink-0">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ledger / Journal des dépenses -->
+                <div id="ledgerCard" class="bg-white dark:bg-cardDark rounded-3xl p-4 sm:p-6 border border-stoneBorder dark:border-borderDark shadow-2xs">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 sm:mb-4">
+                        <div>
+                            <h3 data-i18n="ledgerTitle" class="font-serif text-base sm:text-xl font-bold text-sumi dark:text-white">Journal des dépenses</h3>
+                            <p data-i18n="ledgerDesc" class="hidden sm:block text-xs text-slateJP dark:text-slate-400">Chaque ligne est un pas vers la clarté</p>
+                        </div>
+
+                        <!-- Horizontal Scrollable Filter Pills -->
+                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="filterButtons">
+                            <button data-filter="all" data-i18n="filterAll" class="filter-btn active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sumi dark:bg-indigoJP text-white transition">Tout</button>
+                            <button data-filter="needs" data-i18n="pillarNeeds" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-washi dark:bg-washiDark text-slateJP dark:text-slate-400 hover:text-sumi dark:hover:text-white transition">Besoins</button>
+                            <button data-filter="wants" data-i18n="pillarWants" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-washi dark:bg-washiDark text-slateJP dark:text-slate-400 hover:text-sumi dark:hover:text-white transition">Envies</button>
+                            <button data-filter="culture" data-i18n="pillarCulture" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-washi dark:bg-washiDark text-slateJP dark:text-slate-400 hover:text-sumi dark:hover:text-white transition">Culture</button>
+                            <button data-filter="extra" data-i18n="pillarExtra" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-washi dark:bg-washiDark text-slateJP dark:text-slate-400 hover:text-sumi dark:hover:text-white transition">Imprévus</button>
+                        </div>
+                    </div>
+
+                    <!-- Expense List -->
+                    <div id="expenseList" class="divide-y divide-stoneBorder/70 dark:divide-borderDark lg:max-h-[430px] lg:overflow-y-auto pr-1">
+                        <!-- Dynamically rendered -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-stoneBorder dark:border-borderDark bg-white/60 dark:bg-cardDark/40 py-5 mt-8 sm:mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slateJP dark:text-slate-400 text-center sm:text-left">
+            <p data-i18n="footerNote">Méthode Kakeibō (家計簿) • Inspirée par Hani Motoko (1904) • Édition 2026 locale & privée.</p>
+            <button id="exportCsvBtn" class="inline-flex items-center gap-1.5 text-indigoJP dark:text-blue-400 hover:underline font-semibold p-2">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span data-i18n="exportCsvBtn">Exporter ce mois (CSV)</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation Bar (Safe-area aware) -->
+    <nav style="padding-bottom: max(0.4rem, env(safe-area-inset-bottom));" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-cardDark/95 backdrop-blur-xl border-t border-stoneBorder dark:border-borderDark px-2 pt-1.5 shadow-[0_-8px_30px_rgba(0,0,0,0.08)]">
+        <div class="max-w-md mx-auto grid grid-cols-3 items-center">
+            <button id="tabDashboardBtn" class="mobile-tab active flex flex-col items-center justify-center py-1.5 text-indigoJP dark:text-blue-400 font-bold transition">
+                <i data-lucide="layout-grid" class="w-5 h-5 mb-0.5"></i>
+                <span data-i18n="navLedger" class="text-[11px]">Carnet</span>
+            </button>
+
+            <div class="flex justify-center -mt-5">
+                <button id="openMobileAddSheetBtn" class="w-13 h-13 w-14 h-14 rounded-2xl bg-gradient-to-br from-indigoJP to-blue-700 active:scale-95 text-white shadow-lg shadow-indigoJP/35 flex items-center justify-center transition" aria-label="Ajouter une dépense">
+                    <i data-lucide="plus" class="w-7 h-7"></i>
+                </button>
+            </div>
+
+            <button id="tabBilanBtn" class="mobile-tab flex flex-col items-center justify-center py-1.5 text-slateJP dark:text-slate-400 hover:text-sumi font-medium transition">
+                <i data-lucide="book-open-check" class="w-5 h-5 mb-0.5"></i>
+                <span data-i18n="navReview" class="text-[11px]">Bilan</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Sheet: Quick Add Expense -->
+    <div id="mobileAddSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-sumi/60 backdrop-blur-xs lg:hidden">
+        <div id="mobileSheetBackdrop" class="flex-1"></div>
+        <div class="bg-white dark:bg-cardDark rounded-t-3xl border-t border-stoneBorder dark:border-borderDark p-5 pb-8 shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto">
+            <div class="w-10 h-1 bg-stoneBorder dark:bg-borderDark rounded-full mx-auto mb-4"></div>
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <span data-i18n="newEntryTag" class="text-[11px] font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400">Nouvelle entrée</span>
+                    <h3 data-i18n="addExpenseTitle" class="font-serif text-lg font-bold text-sumi dark:text-white">Inscrire une dépense</h3>
+                </div>
+                <button id="closeMobileSheetBtn" class="p-2 rounded-2xl bg-washi dark:bg-washiDark text-slateJP hover:text-sumi dark:hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="mobileExpenseForm" class="space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="mobExpAmount" data-i18n="amountLabel" class="block text-xs font-semibold text-slateJP dark:text-slate-400 mb-1">Montant</label>
+                        <input type="number" id="mobExpAmount" inputmode="decimal" step="0.01" min="0.01" required placeholder="0,00"
+                            class="w-full px-3.5 py-3 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/60 dark:bg-washiDark focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigoJP/30 focus:border-indigoJP text-base font-extrabold tabular-nums">
+                    </div>
+                    <div>
+                        <label for="mobExpDate" data-i18n="dateLabel" class="block text-xs font-semibold text-slateJP dark:text-slate-400 mb-1">Date</label>
+                        <input type="date" id="mobExpDate" required
+                            class="w-full px-3 py-3 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/60 dark:bg-washiDark focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigoJP/30 focus:border-indigoJP text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="mobExpDesc" data-i18n="descLabel" class="block text-xs font-semibold text-slateJP dark:text-slate-400 mb-1">Description</label>
+                    <input type="text" id="mobExpDesc" required placeholder="Ex: Boulangerie, Métro, Cinéma..."
+                        class="w-full px-3.5 py-3 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/60 dark:bg-washiDark focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigoJP/30 focus:border-indigoJP text-base">
+                </div>
+
+                <div>
+                    <label data-i18n="pillarSelectLabel" class="block text-xs font-semibold text-slateJP dark:text-slate-400 mb-2">Pilier Kakeibo</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="mobPillar" value="needs" class="peer sr-only" checked>
+                            <div class="p-3 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/40 dark:bg-washiDark/60 peer-checked:border-matcha peer-checked:bg-matcha/10 transition flex items-center gap-2.5">
+                                <span class="w-3 h-3 rounded-full bg-matcha shrink-0"></span>
+                                <span data-i18n="pillarNeeds" class="text-xs font-bold text-sumi dark:text-white">Besoins</span>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="mobPillar" value="wants" class="peer sr-only">
+                            <div class="p-3 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/40 dark:bg-washiDark/60 peer-checked:border-terracotta peer-checked:bg-terracotta/10 transition flex items-center gap-2.5">
+                                <span class="w-3 h-3 rounded-full bg-terracotta shrink-0"></span>
+                                <span data-i18n="pillarWants" class="text-xs font-bold text-sumi dark:text-white">Envies</span>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="mobPillar" value="culture" class="peer sr-only">
+                            <div class="p-3 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/40 dark:bg-washiDark/60 peer-checked:border-indigoJP peer-checked:bg-indigoJP/10 transition flex items-center gap-2.5">
+                                <span class="w-3 h-3 rounded-full bg-indigoJP shrink-0"></span>
+                                <span data-i18n="pillarCulture" class="text-xs font-bold text-sumi dark:text-white">Culture</span>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="mobPillar" value="extra" class="peer sr-only">
+                            <div class="p-3 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/40 dark:bg-washiDark/60 peer-checked:border-ochre peer-checked:bg-ochre/10 transition flex items-center gap-2.5">
+                                <span class="w-3 h-3 rounded-full bg-ochre shrink-0"></span>
+                                <span data-i18n="pillarExtra" class="text-xs font-bold text-sumi dark:text-white">Imprévus</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-4 bg-indigoJP active:scale-[0.99] text-white font-semibold text-sm rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span data-i18n="saveExpenseBtn">Enregistrer la dépense</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Configure Monthly Income, Fixed Expenses & Savings Goal -->
+    <div id="budgetModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-sumi/50 backdrop-blur-xs sm:p-4">
+        <div class="bg-white dark:bg-cardDark rounded-t-3xl sm:rounded-3xl max-w-lg w-full border border-stoneBorder dark:border-borderDark shadow-2xl overflow-hidden animate-slide-up sm:animate-none">
+            <div class="px-5 sm:px-6 py-4 border-b border-stoneBorder dark:border-borderDark flex items-center justify-between bg-washi/60 dark:bg-washiDark/60">
+                <div>
+                    <h3 data-i18n="modalTitle" class="font-serif font-bold text-lg text-sumi dark:text-white">Configuration du mois</h3>
+                    <p id="modalMonthSubtitle" class="text-xs text-slateJP dark:text-slate-400">Novembre 2026</p>
+                </div>
+                <button id="closeModalBtn" class="p-2 rounded-xl text-slateJP hover:text-sumi dark:hover:text-white hover:bg-stoneBorder/50 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="budgetSetupForm" class="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+                <!-- Income Input -->
+                <div>
+                    <label for="inputIncome" data-i18n="modalIncomeLabel" class="block text-xs font-bold text-sumi dark:text-slate-200 mb-1.5">1. Revenus nets totaux</label>
+                    <input type="number" id="inputIncome" inputmode="decimal" step="0.01" min="0" required
+                        class="w-full px-3.5 py-3 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/50 dark:bg-washiDark focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-indigoJP text-base sm:text-sm font-bold tabular-nums">
+                </div>
+
+                <!-- Fixed Expenses List -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label data-i18n="modalFixedLabel" class="block text-xs font-bold text-sumi dark:text-slate-200">2. Charges fixes mensuelles</label>
+                        <button type="button" id="addFixedRowBtn" class="text-xs font-semibold text-indigoJP dark:text-blue-400 hover:underline inline-flex items-center gap-1 p-1">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="addFixedChargeBtn">Ajouter une charge</span>
+                        </button>
+                    </div>
+                    <div id="fixedItemsContainer" class="space-y-2">
+                        <!-- Dynamic fixed expense rows -->
+                    </div>
+                </div>
+
+                <!-- Savings Goal Input -->
+                <div>
+                    <label for="inputSavings" data-i18n="modalSavingsLabel" class="block text-xs font-bold text-sumi dark:text-slate-200 mb-1.5">3. Objectif d'épargne</label>
+                    <input type="number" id="inputSavings" inputmode="decimal" step="0.01" min="0" required
+                        class="w-full px-3.5 py-3 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/50 dark:bg-washiDark focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-ochre text-base sm:text-sm font-bold tabular-nums">
+                    <p data-i18n="modalSavingsHint" class="text-[11px] text-slateJP dark:text-slate-400 mt-1.5">Dans la méthode Kakeibō, on sanctuarise l'épargne avant de dépenser.</p>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3 border-t border-stoneBorder dark:border-borderDark">
+                    <button type="button" id="cancelModalBtn" data-i18n="cancelBtn" class="px-4 py-2.5 rounded-2xl text-xs font-semibold text-slateJP hover:bg-washi dark:hover:bg-washiDark transition">Annuler</button>
+                    <button type="submit" data-i18n="saveBtn" class="px-5 py-3 rounded-2xl text-xs font-bold bg-indigoJP hover:bg-blue-600 text-white shadow-sm transition">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Kakeibō 2026 — Multilingual, Modern Bento & Mobile-First Budget Tracker
+         */
+
+        const STORAGE_KEY = 'kakeibo_app_data_v1';
+        const THEME_KEY = 'kakeibo_theme_2026';
+        const LANG_KEY = 'kakeibo_lang_2026';
+        const CURRENCY_KEY = 'kakeibo_currency_2026';
+
+        // --- Internationalization (i18n) Dictionary ---
+        const TRANSLATIONS = {
+            fr: {
+                locale: 'fr-FR',
+                defaultCurrency: 'EUR',
+                dayUnit: '/ j',
+                usedSuffix: '% utilisé',
+                headerSubtitle: 'Clarté financière & pleine conscience',
+                availableToLive: 'Reste à vivre disponible',
+                budgetBtnShort: 'Budget',
+                dailyPace: 'Rythme conseillé / jour',
+                initialBudgetLabel: 'Budget initial',
+                incomeShort: 'Revenus',
+                fixedShort: 'Fixes',
+                savingsShort: 'Épargne',
+                step1Tag: '01 • Équation du mois',
+                step1Title: 'Votre capacité de dépense consciente',
+                configureBudgetBtn: 'Configurer Revenus & Charges',
+                monthlyIncomeTitle: 'Revenus mensuels',
+                monthlyIncomeDesc: 'Salaires, primes, revenus nets',
+                fixedExpensesTitle: 'Dépenses fixes',
+                fixedExpensesDesc: 'Loyer, énergie, abonnements',
+                savingsTitle: 'Épargne sanctuarisée',
+                savingsDesc: 'Sécurisée dès le 1er du mois',
+                availableBudgetTitle: 'Reste à vivre (Budget)',
+                remainingLabel: 'Restant',
+                step2Tag: '02 • Saisie consciente',
+                newEntryTag: 'Nouvelle entrée',
+                addExpenseTitle: 'Inscrire une dépense',
+                amountLabel: 'Montant',
+                dateLabel: 'Date',
+                descLabel: 'Description',
+                descPlaceholder: 'Ex: Marché bio, Roman, Café...',
+                pillarSelectLabel: 'Pilier Kakeibō',
+                pillarNeeds: 'Besoins',
+                pillarNeedsDesc: 'Alimentation, santé, transport',
+                pillarWants: 'Envies',
+                pillarWantsDesc: 'Resto, shopping, loisirs',
+                pillarCulture: 'Culture',
+                pillarCultureDesc: 'Livres, musées, formation',
+                pillarExtra: 'Imprévus',
+                pillarExtraDesc: 'Cadeaux, réparations',
+                submitExpenseBtn: 'Inscrire dans le carnet',
+                saveExpenseBtn: 'Enregistrer la dépense',
+                step3Tag: '03 • Bilan introspectif',
+                reflectionTitle: 'Réflexions du mois',
+                saveBtn: 'Enregistrer',
+                reflectionQ1: 'De quelle dépense êtes-vous le plus satisfait ?',
+                reflectionQ1Placeholder: 'Ex: Le dîner partagé en famille, le livre de cuisine...',
+                reflectionQ2: 'Que souhaitez-vous ajuster le mois prochain ?',
+                reflectionQ2Placeholder: 'Ex: Préparer mes repas le midi au lieu d\'acheter à emporter...',
+                pillarsBreakdownTitle: 'Répartition par pilier',
+                pillarsBreakdownDesc: 'Équilibre en temps réel de vos dépenses variables',
+                totalSpentLabel: 'Total dépensé',
+                ledgerTitle: 'Journal des dépenses',
+                ledgerDesc: 'Chaque ligne est un pas vers la clarté',
+                filterAll: 'Tout',
+                emptyListTitle: 'Aucune dépense dans cette vue.',
+                emptyListSub: 'Ajoutez une entrée pour suivre votre équilibre.',
+                footerNote: 'Méthode Kakeibō (家計簿) • Inspirée par Hani Motoko (1904) • Édition 2026 locale & privée.',
+                exportCsvBtn: 'Exporter ce mois (CSV)',
+                navLedger: 'Carnet',
+                navReview: 'Bilan',
+                modalTitle: 'Configuration du mois',
+                modalIncomeLabel: '1. Revenus nets totaux',
+                modalFixedLabel: '2. Charges fixes mensuelles',
+                addFixedChargeBtn: 'Ajouter une charge',
+                fixedNamePlaceholder: 'Ex: Loyer',
+                modalSavingsLabel: '3. Objectif d\'épargne',
+                modalSavingsHint: 'Dans la méthode Kakeibō, on sanctuarise l\'épargne avant de dépenser.',
+                cancelBtn: 'Annuler',
+                toastInvalid: 'Veuillez remplir tous les champs correctement.',
+                toastAdded: 'Dépense ajoutée au carnet',
+                toastDeleted: 'Dépense supprimée',
+                toastReflectionSaved: 'Réflexions enregistrées',
+                toastReset: 'Carnet réinitialisé à vide',
+                toastCsv: 'Export CSV téléchargé',
+                toastBudgetSaved: 'Configuration mensuelle mise à jour'
+            },
+            en: {
+                locale: 'en-US',
+                defaultCurrency: 'USD',
+                dayUnit: '/ day',
+                usedSuffix: '% used',
+                headerSubtitle: 'Financial clarity & mindful spending',
+                availableToLive: 'Available to spend',
+                budgetBtnShort: 'Budget',
+                dailyPace: 'Recommended daily pace',
+                initialBudgetLabel: 'Initial budget',
+                incomeShort: 'Income',
+                fixedShort: 'Fixed',
+                savingsShort: 'Savings',
+                step1Tag: '01 • Monthly Equation',
+                step1Title: 'Your mindful spending capacity',
+                configureBudgetBtn: 'Set Income & Fixed Bills',
+                monthlyIncomeTitle: 'Monthly income',
+                monthlyIncomeDesc: 'Salaries, bonuses, net income',
+                fixedExpensesTitle: 'Fixed expenses',
+                fixedExpensesDesc: 'Rent, utilities, subscriptions',
+                savingsTitle: 'Protected savings',
+                savingsDesc: 'Set aside on day one',
+                availableBudgetTitle: 'Spending budget',
+                remainingLabel: 'Remaining',
+                step2Tag: '02 • Mindful Entry',
+                newEntryTag: 'New entry',
+                addExpenseTitle: 'Log an expense',
+                amountLabel: 'Amount',
+                dateLabel: 'Date',
+                descLabel: 'Description',
+                descPlaceholder: 'e.g. Groceries, Book, Coffee...',
+                pillarSelectLabel: 'Kakeibō Pillar',
+                pillarNeeds: 'Needs',
+                pillarNeedsDesc: 'Food, health, transport',
+                pillarWants: 'Wants',
+                pillarWantsDesc: 'Dining out, shopping, leisure',
+                pillarCulture: 'Culture',
+                pillarCultureDesc: 'Books, museums, courses',
+                pillarExtra: 'Unexpected',
+                pillarExtraDesc: 'Gifts, repairs, emergencies',
+                submitExpenseBtn: 'Add to ledger',
+                saveExpenseBtn: 'Save expense',
+                step3Tag: '03 • Mindful Review',
+                reflectionTitle: 'Monthly reflections',
+                saveBtn: 'Save',
+                reflectionQ1: 'Which expense brought you the most satisfaction?',
+                reflectionQ1Placeholder: 'e.g. Dinner with family, a great book...',
+                reflectionQ2: 'What would you like to adjust next month?',
+                reflectionQ2Placeholder: 'e.g. Cook lunch at home instead of takeout...',
+                pillarsBreakdownTitle: 'Breakdown by pillar',
+                pillarsBreakdownDesc: 'Real-time balance of your variable spending',
+                totalSpentLabel: 'Total spent',
+                ledgerTitle: 'Expense ledger',
+                ledgerDesc: 'Every entry is a step toward clarity',
+                filterAll: 'All',
+                emptyListTitle: 'No expenses in this view.',
+                emptyListSub: 'Add an entry to track your balance.',
+                footerNote: 'Kakeibō Method (家計簿) • Inspired by Hani Motoko (1904) • 2026 local & private edition.',
+                exportCsvBtn: 'Export month (CSV)',
+                navLedger: 'Ledger',
+                navReview: 'Review',
+                modalTitle: 'Monthly setup',
+                modalIncomeLabel: '1. Total net income',
+                modalFixedLabel: '2. Monthly fixed bills',
+                addFixedChargeBtn: 'Add fixed bill',
+                fixedNamePlaceholder: 'e.g. Rent',
+                modalSavingsLabel: '3. Savings goal',
+                modalSavingsHint: 'In the Kakeibō method, savings are set aside before spending.',
+                cancelBtn: 'Cancel',
+                toastInvalid: 'Please fill in all fields properly.',
+                toastAdded: 'Expense added to ledger',
+                toastDeleted: 'Expense deleted',
+                toastReflectionSaved: 'Reflections saved',
+                toastReset: 'Ledger cleared',
+                toastCsv: 'CSV export downloaded',
+                toastBudgetSaved: 'Monthly budget updated'
+            },
+            ja: {
+                locale: 'ja-JP',
+                defaultCurrency: 'JPY',
+                dayUnit: '/ 日',
+                usedSuffix: '% 使用済',
+                headerSubtitle: 'お金の流れを整える・マインドフル家計簿',
+                availableToLive: '今月使えるお金（残高）',
+                budgetBtnShort: '予算設定',
+                dailyPace: '1日の目安予算',
+                initialBudgetLabel: '初期予算',
+                incomeShort: '収入',
+                fixedShort: '固定費',
+                savingsShort: '貯蓄',
+                step1Tag: '01 • 今月の収支バランス',
+                step1Title: '意識的に使えるお金の計算',
+                configureBudgetBtn: '収入・固定費・貯蓄を設定',
+                monthlyIncomeTitle: '今月の収入',
+                monthlyIncomeDesc: '給与・賞与・手取り収入',
+                fixedExpensesTitle: '固定費',
+                fixedExpensesDesc: '家賃・光熱費・サブスク',
+                savingsTitle: '先取り貯蓄',
+                savingsDesc: '月の初めに確保する貯金',
+                availableBudgetTitle: 'やりくり予算',
+                remainingLabel: '残り',
+                step2Tag: '02 • 支出の記録',
+                newEntryTag: '新規入力',
+                addExpenseTitle: '支出を記録する',
+                amountLabel: '金額',
+                dateLabel: '日付',
+                descLabel: '内容',
+                descPlaceholder: '例：スーパー、書籍、カフェ...',
+                pillarSelectLabel: '家計簿の4つの柱',
+                pillarNeeds: '必要（生活）',
+                pillarNeedsDesc: '食費・日用品・医療・交通',
+                pillarWants: 'ほしい（娯楽）',
+                pillarWantsDesc: '外食・買い物・レジャー',
+                pillarCulture: '教養・文化',
+                pillarCultureDesc: '本・美術館・学び・映画',
+                pillarExtra: '特別費',
+                pillarExtraDesc: '交際費・ギフト・急な出費',
+                submitExpenseBtn: '家計簿に記録する',
+                saveExpenseBtn: '支出を保存',
+                step3Tag: '03 • 今月の振り返り',
+                reflectionTitle: '月末のふりかえり',
+                saveBtn: '保存',
+                reflectionQ1: '今月、最も満足度の高かった支出は何ですか？',
+                reflectionQ1Placeholder: '例：家族との食事、ずっと読みたかった本...',
+                reflectionQ2: '来月に向けて見直したいことは何ですか？',
+                reflectionQ2Placeholder: '例：平日のランチはお弁当を作る...',
+                pillarsBreakdownTitle: '4つの柱の内訳',
+                pillarsBreakdownDesc: '変動費のバランスをリアルタイムで確認',
+                totalSpentLabel: '支出合計',
+                ledgerTitle: '支出明細',
+                ledgerDesc: 'ひとつひとつの記録が安心につながります',
+                filterAll: 'すべて',
+                emptyListTitle: '記録された支出はありません。',
+                emptyListSub: '支出を追加してバランスを確認しましょう。',
+                footerNote: '家計簿メソッド (Kakeibō) • 羽仁もと子 (1904) • 2026 ローカル＆プライバシー重視版',
+                exportCsvBtn: 'CSVで書き出し',
+                navLedger: '家計簿',
+                navReview: '振り返り',
+                modalTitle: '今月の予算設定',
+                modalIncomeLabel: '1. 手取り収入の合計',
+                modalFixedLabel: '2. 毎月の固定費',
+                addFixedChargeBtn: '固定費を追加',
+                fixedNamePlaceholder: '例：家賃',
+                modalSavingsLabel: '3. 今月の貯蓄目標',
+                modalSavingsHint: '家計簿では、使う前にまず貯蓄分を取り分けます。',
+                cancelBtn: 'キャンセル',
+                toastInvalid: 'すべての項目を正しく入力してください。',
+                toastAdded: '家計簿に記録しました',
+                toastDeleted: '支出を削除しました',
+                toastReflectionSaved: '振り返りを保存しました',
+                toastReset: '今月のデータをリセットしました',
+                toastCsv: 'CSVファイルをダウンロードしました',
+                toastBudgetSaved: '今月の予算を更新しました'
+            },
+            es: {
+                locale: 'es-ES',
+                defaultCurrency: 'EUR',
+                dayUnit: '/ día',
+                usedSuffix: '% usado',
+                headerSubtitle: 'Claridad financiera y consumo consciente',
+                availableToLive: 'Disponible para gastar',
+                budgetBtnShort: 'Presupuesto',
+                dailyPace: 'Ritmo diario recomendado',
+                initialBudgetLabel: 'Presupuesto inicial',
+                incomeShort: 'Ingresos',
+                fixedShort: 'Fijos',
+                savingsShort: 'Ahorro',
+                step1Tag: '01 • Ecuación del mes',
+                step1Title: 'Tu capacidad de gasto consciente',
+                configureBudgetBtn: 'Configurar Ingresos y Gastos',
+                monthlyIncomeTitle: 'Ingresos mensuales',
+                monthlyIncomeDesc: 'Sueldos, extras, ingresos netos',
+                fixedExpensesTitle: 'Gastos fijos',
+                fixedExpensesDesc: 'Alquiler, luz, suscripciones',
+                savingsTitle: 'Ahorro protegido',
+                savingsDesc: 'Apartado el primer día del mes',
+                availableBudgetTitle: 'Presupuesto libre',
+                remainingLabel: 'Restante',
+                step2Tag: '02 • Registro consciente',
+                newEntryTag: 'Nueva entrada',
+                addExpenseTitle: 'Registrar un gasto',
+                amountLabel: 'Importe',
+                dateLabel: 'Fecha',
+                descLabel: 'Descripción',
+                descPlaceholder: 'Ej: Mercado, Libro, Café...',
+                pillarSelectLabel: 'Pilar Kakeibō',
+                pillarNeeds: 'Necesidades',
+                pillarNeedsDesc: 'Comida, salud, transporte',
+                pillarWants: 'Deseos',
+                pillarWantsDesc: 'Restaurantes, compras, ocio',
+                pillarCulture: 'Cultura',
+                pillarCultureDesc: 'Libros, museos, formación',
+                pillarExtra: 'Imprevistos',
+                pillarExtraDesc: 'Regalos, reparaciones',
+                submitExpenseBtn: 'Añadir al cuaderno',
+                saveExpenseBtn: 'Guardar gasto',
+                step3Tag: '03 • Balance introspectivo',
+                reflectionTitle: 'Reflexiones del mes',
+                saveBtn: 'Guardar',
+                reflectionQ1: '¿De qué gasto te sientes más satisfecho?',
+                reflectionQ1Placeholder: 'Ej: La cena en familia, un libro...',
+                reflectionQ2: '¿Qué te gustaría ajustar el próximo mes?',
+                reflectionQ2Placeholder: 'Ej: Preparar comida en casa en lugar de pedir...',
+                pillarsBreakdownTitle: 'Distribución por pilar',
+                pillarsBreakdownDesc: 'Equilibrio en tiempo real de tus gastos variables',
+                totalSpentLabel: 'Total gastado',
+                ledgerTitle: 'Diario de gastos',
+                ledgerDesc: 'Cada apunte es un paso hacia la claridad',
+                filterAll: 'Todo',
+                emptyListTitle: 'No hay gastos en esta vista.',
+                emptyListSub: 'Añade un gasto para seguir tu equilibrio.',
+                footerNote: 'Método Kakeibō (家計簿) • Inspirado por Hani Motoko (1904) • Edición 2026 local y privada.',
+                exportCsvBtn: 'Exportar este mes (CSV)',
+                navLedger: 'Cuaderno',
+                navReview: 'Balance',
+                modalTitle: 'Configuración del mes',
+                modalIncomeLabel: '1. Ingresos netos totales',
+                modalFixedLabel: '2. Gastos fijos mensuales',
+                addFixedChargeBtn: 'Añadir gasto fijo',
+                fixedNamePlaceholder: 'Ej: Alquiler',
+                modalSavingsLabel: '3. Objetivo de ahorro',
+                modalSavingsHint: 'En el método Kakeibō, el ahorro se aparta antes de gastar.',
+                cancelBtn: 'Cancelar',
+                toastInvalid: 'Por favor, rellena todos los campos correctamente.',
+                toastAdded: 'Gasto añadido al cuaderno',
+                toastDeleted: 'Gasto eliminado',
+                toastReflectionSaved: 'Reflexiones guardadas',
+                toastReset: 'Cuaderno vaciado',
+                toastCsv: 'Archivo CSV descargado',
+                toastBudgetSaved: 'Configuración mensual actualizada'
+            },
+            de: {
+                locale: 'de-DE',
+                defaultCurrency: 'EUR',
+                dayUnit: '/ Tag',
+                usedSuffix: '% verbraucht',
+                headerSubtitle: 'Finanzielle Klarheit & bewusstes Ausgeben',
+                availableToLive: 'Verfügbares Budget',
+                budgetBtnShort: 'Budget',
+                dailyPace: 'Empfohlenes Tagesbudget',
+                initialBudgetLabel: 'Startbudget',
+                incomeShort: 'Einkommen',
+                fixedShort: 'Fixkosten',
+                savingsShort: 'Sparen',
+                step1Tag: '01 • Monatsgleichung',
+                step1Title: 'Ihr bewusster Ausgabenspielraum',
+                configureBudgetBtn: 'Einkommen & Fixkosten festlegen',
+                monthlyIncomeTitle: 'Monatliches Einkommen',
+                monthlyIncomeDesc: 'Gehalt, Boni, Nettoeinkommen',
+                fixedExpensesTitle: 'Fixkosten',
+                fixedExpensesDesc: 'Miete, Strom, Abonnements',
+                savingsTitle: 'Gesichertes Sparziel',
+                savingsDesc: 'Direkt am Monatsanfang zurückgelegt',
+                availableBudgetTitle: 'Restbudget zum Leben',
+                remainingLabel: 'Verbleibend',
+                step2Tag: '02 • Bewusste Erfassung',
+                newEntryTag: 'Neuer Eintrag',
+                addExpenseTitle: 'Ausgabe eintragen',
+                amountLabel: 'Betrag',
+                dateLabel: 'Datum',
+                descLabel: 'Beschreibung',
+                descPlaceholder: 'z.B. Supermarkt, Buch, Kaffee...',
+                pillarSelectLabel: 'Kakeibō-Säule',
+                pillarNeeds: 'Grundbedarf',
+                pillarNeedsDesc: 'Lebensmittel, Gesundheit, Fahrt',
+                pillarWants: 'Wünsche',
+                pillarWantsDesc: 'Restaurant, Shopping, Freizeit',
+                pillarCulture: 'Kultur',
+                pillarCultureDesc: 'Bücher, Museen, Bildung',
+                pillarExtra: 'Ungeplantes',
+                pillarExtraDesc: 'Geschenke, Reparaturen',
+                submitExpenseBtn: 'Ins Haushaltsbuch eintragen',
+                saveExpenseBtn: 'Ausgabe speichern',
+                step3Tag: '03 • Monatsrückblick',
+                reflectionTitle: 'Reflexion des Monats',
+                saveBtn: 'Speichern',
+                reflectionQ1: 'Mit welcher Ausgabe sind Sie am zufriedensten?',
+                reflectionQ1Placeholder: 'z.B. Abendessen mit der Familie, ein gutes Buch...',
+                reflectionQ2: 'Was möchten Sie nächsten Monat anpassen?',
+                reflectionQ2Placeholder: 'z.B. Mittagessen selbst kochen statt bestellen...',
+                pillarsBreakdownTitle: 'Verteilung nach Säulen',
+                pillarsBreakdownDesc: 'Echtzeit-Balance Ihrer variablen Ausgaben',
+                totalSpentLabel: 'Gesamtausgaben',
+                ledgerTitle: 'Ausgabenjournal',
+                ledgerDesc: 'Jeder Eintrag ist ein Schritt zu mehr Klarheit',
+                filterAll: 'Alle',
+                emptyListTitle: 'Keine Ausgaben in dieser Ansicht.',
+                emptyListSub: 'Fügen Sie einen Eintrag hinzu, um Ihre Balance zu verfolgen.',
+                footerNote: 'Kakeibō-Methode (家計簿) • Inspiriert von Hani Motoko (1904) • 2026 lokal & privat.',
+                exportCsvBtn: 'Monat exportieren (CSV)',
+                navLedger: 'Buch',
+                navReview: 'Bilanz',
+                modalTitle: 'Monatseinrichtung',
+                modalIncomeLabel: '1. Gesamtes Nettoeinkommen',
+                modalFixedLabel: '2. Monatliche Fixkosten',
+                addFixedChargeBtn: 'Fixkosten hinzufügen',
+                fixedNamePlaceholder: 'z.B. Miete',
+                modalSavingsLabel: '3. Sparziel',
+                modalSavingsHint: 'Bei der Kakeibō-Methode wird das Sparziel vor dem Ausgeben gesichert.',
+                cancelBtn: 'Abbrechen',
+                toastInvalid: 'Bitte füllen Sie alle Felder korrekt aus.',
+                toastAdded: 'Ausgabe hinzugefügt',
+                toastDeleted: 'Ausgabe gelöscht',
+                toastReflectionSaved: 'Reflexion gespeichert',
+                toastReset: 'Monat zurückgesetzt',
+                toastCsv: 'CSV-Datei heruntergeladen',
+                toastBudgetSaved: 'Monatseinstellungen aktualisiert'
+            },
+            pt: {
+                locale: 'pt-BR',
+                defaultCurrency: 'BRL',
+                dayUnit: '/ dia',
+                usedSuffix: '% usado',
+                headerSubtitle: 'Clareza financeira e consumo consciente',
+                availableToLive: 'Saldo disponível para gastar',
+                budgetBtnShort: 'Orçamento',
+                dailyPace: 'Ritmo diário recomendado',
+                initialBudgetLabel: 'Orçamento inicial',
+                incomeShort: 'Receitas',
+                fixedShort: 'Fixos',
+                savingsShort: 'Poupança',
+                step1Tag: '01 • Equação do mês',
+                step1Title: 'Sua capacidade de gasto consciente',
+                configureBudgetBtn: 'Configurar Receitas e Contas',
+                monthlyIncomeTitle: 'Receita mensal',
+                monthlyIncomeDesc: 'Salários, bônus, renda líquida',
+                fixedExpensesTitle: 'Despesas fixas',
+                fixedExpensesDesc: 'Aluguel, luz, assinaturas',
+                savingsTitle: 'Poupança protegida',
+                savingsDesc: 'Separada no primeiro dia do mês',
+                availableBudgetTitle: 'Orçamento livre',
+                remainingLabel: 'Restante',
+                step2Tag: '02 • Registro consciente',
+                newEntryTag: 'Novo lançamento',
+                addExpenseTitle: 'Registrar despesa',
+                amountLabel: 'Valor',
+                dateLabel: 'Data',
+                descLabel: 'Descrição',
+                descPlaceholder: 'Ex: Mercado, Livro, Café...',
+                pillarSelectLabel: 'Pilar Kakeibō',
+                pillarNeeds: 'Necessidades',
+                pillarNeedsDesc: 'Alimentação, saúde, transporte',
+                pillarWants: 'Desejos',
+                pillarWantsDesc: 'Restaurante, compras, lazer',
+                pillarCulture: 'Cultura',
+                pillarCultureDesc: 'Livros, museus, cursos',
+                pillarExtra: 'Imprevistos',
+                pillarExtraDesc: 'Presentes, reparos',
+                submitExpenseBtn: 'Adicionar ao caderno',
+                saveExpenseBtn: 'Salvar despesa',
+                step3Tag: '03 • Balanço introspectivo',
+                reflectionTitle: 'Reflexões do mês',
+                saveBtn: 'Salvar',
+                reflectionQ1: 'Com qual gasto você ficou mais satisfeito?',
+                reflectionQ1Placeholder: 'Ex: Jantar em família, um bom livro...',
+                reflectionQ2: 'O que você gostaria de ajustar no próximo mês?',
+                reflectionQ2Placeholder: 'Ex: Preparar marmita em vez de pedir comida...',
+                pillarsBreakdownTitle: 'Distribuição por pilar',
+                pillarsBreakdownDesc: 'Equilíbrio em tempo real dos seus gastos variáveis',
+                totalSpentLabel: 'Total gasto',
+                ledgerTitle: 'Diário de despesas',
+                ledgerDesc: 'Cada registro é um passo rumo à clareza',
+                filterAll: 'Todos',
+                emptyListTitle: 'Nenhuma despesa nesta visualização.',
+                emptyListSub: 'Adicione um lançamento para acompanhar seu saldo.',
+                footerNote: 'Método Kakeibō (家計簿) • Inspirado por Hani Motoko (1904) • Edição 2026 local e privada.',
+                exportCsvBtn: 'Exportar este mês (CSV)',
+                navLedger: 'Caderno',
+                navReview: 'Balanço',
+                modalTitle: 'Configuração do mês',
+                modalIncomeLabel: '1. Renda líquida total',
+                modalFixedLabel: '2. Despesas fixas mensais',
+                addFixedChargeBtn: 'Adicionar conta fixa',
+                fixedNamePlaceholder: 'Ex: Aluguel',
+                modalSavingsLabel: '3. Meta de poupança',
+                modalSavingsHint: 'No método Kakeibō, a poupança é separada antes de gastar.',
+                cancelBtn: 'Cancelar',
+                toastInvalid: 'Por favor, preencha todos os campos corretamente.',
+                toastAdded: 'Despesa adicionada ao caderno',
+                toastDeleted: 'Despesa removida',
+                toastReflectionSaved: 'Reflexões salvas',
+                toastReset: 'Caderno zerado',
+                toastCsv: 'Arquivo CSV baixado',
+                toastBudgetSaved: 'Configuração mensal atualizada'
+            },
+            zh: {
+                locale: 'zh-CN',
+                defaultCurrency: 'CNY',
+                dayUnit: '/ 天',
+                usedSuffix: '% 已用',
+                headerSubtitle: '清晰财务与正念消费记账法',
+                availableToLive: '本月可用生活预算',
+                budgetBtnShort: '预算设置',
+                dailyPace: '建议每日消费节奏',
+                initialBudgetLabel: '初始预算',
+                incomeShort: '收入',
+                fixedShort: '固定支出',
+                savingsShort: '储蓄',
+                step1Tag: '01 • 月度收支公式',
+                step1Title: '您的有意识消费额度',
+                configureBudgetBtn: '设置收入与固定支出',
+                monthlyIncomeTitle: '月度总收入',
+                monthlyIncomeDesc: '工资、奖金及税后净收入',
+                fixedExpensesTitle: '固定支出',
+                fixedExpensesDesc: '房租、水电网络、会员订阅',
+                savingsTitle: '优先储蓄目标',
+                savingsDesc: '月初第一时间存入的储蓄',
+                availableBudgetTitle: '可支配生活预算',
+                remainingLabel: '剩余',
+                step2Tag: '02 • 正念记账',
+                newEntryTag: '新增记录',
+                addExpenseTitle: '记录一笔支出',
+                amountLabel: '金额',
+                dateLabel: '日期',
+                descLabel: '备注说明',
+                descPlaceholder: '例如：超市买菜、书籍、咖啡...',
+                pillarSelectLabel: 'Kakeibō 四大消费支柱',
+                pillarNeeds: '生存必需',
+                pillarNeedsDesc: '饮食、医疗、日常交通',
+                pillarWants: '生活享受',
+                pillarWantsDesc: '聚餐、购物、娱乐休闲',
+                pillarCulture: '文化自我',
+                pillarCultureDesc: '书籍、展览、学习成长',
+                pillarExtra: '意外支出',
+                pillarExtraDesc: '人情礼金、维修、突发开支',
+                submitExpenseBtn: '记入账本',
+                saveExpenseBtn: '保存支出',
+                step3Tag: '03 • 月末复盘反思',
+                reflectionTitle: '本月消费反思',
+                saveBtn: '保存',
+                reflectionQ1: '本月哪一笔消费让您感到最满意？',
+                reflectionQ1Placeholder: '例如：和家人共享的晚餐、一本好书...',
+                reflectionQ2: '下个月您希望在哪些方面做出调整？',
+                reflectionQ2Placeholder: '例如：工作日自己带午饭，减少外卖...',
+                pillarsBreakdownTitle: '四大支柱占比',
+                pillarsBreakdownDesc: '实时掌握各类日常消费平衡',
+                totalSpentLabel: '累计已支出',
+                ledgerTitle: '支出明细账',
+                ledgerDesc: '每一笔记录都是迈向财务清晰的一步',
+                filterAll: '全部',
+                emptyListTitle: '当前分类下暂无支出记录。',
+                emptyListSub: '添加一笔支出，开始追踪您的消费平衡。',
+                footerNote: 'Kakeibō 家计簿记账法 • 源自羽仁もと子 (1904) • 2026 本地隐私版',
+                exportCsvBtn: '导出本月账单 (CSV)',
+                navLedger: '账本',
+                navReview: '复盘',
+                modalTitle: '本月预算配置',
+                modalIncomeLabel: '1. 本月税后总收入',
+                modalFixedLabel: '2. 每月固定开支',
+                addFixedChargeBtn: '添加固定开支',
+                fixedNamePlaceholder: '例如：房租',
+                modalSavingsLabel: '3. 本月储蓄目标',
+                modalSavingsHint: '在 Kakeibō 记账法中，我们在消费前先将储蓄单独留出。',
+                cancelBtn: '取消',
+                toastInvalid: '请完整并正确填写所有内容。',
+                toastAdded: '支出已记入账本',
+                toastDeleted: '支出已删除',
+                toastReflectionSaved: '月度反思已保存',
+                toastReset: '本月账本已清空',
+                toastCsv: 'CSV 账单已下载',
+                toastBudgetSaved: '月度预算设置已更新'
+            },
+            ar: {
+                locale: 'ar-AE',
+                defaultCurrency: 'AED',
+                dir: 'rtl',
+                dayUnit: '/ يوم',
+                usedSuffix: '% مستخدم',
+                headerSubtitle: 'وضوح مالي وإنفاق واعٍ',
+                availableToLive: 'الميزانية المتاحة للإنفاق',
+                budgetBtnShort: 'الميزانية',
+                dailyPace: 'المعدل اليومي الموصى به',
+                initialBudgetLabel: 'الميزانية الأولية',
+                incomeShort: 'الدخل',
+                fixedShort: 'الثابتة',
+                savingsShort: 'الادخار',
+                step1Tag: '01 • معادلة الشهر',
+                step1Title: 'قدرتك على الإنفاق الواعي',
+                configureBudgetBtn: 'إعداد الدخل والالتزامات الثابتة',
+                monthlyIncomeTitle: 'الدخل الشهري',
+                monthlyIncomeDesc: 'الرواتب والمكافآت وصافي الدخل',
+                fixedExpensesTitle: 'المصاريف الثابتة',
+                fixedExpensesDesc: 'الإيجار، الفواتير، الاشتراكات',
+                savingsTitle: 'الادخار المحمي',
+                savingsDesc: 'يُقتطع في اليوم الأول من الشهر',
+                availableBudgetTitle: 'ميزانية المعيشة المتاحة',
+                remainingLabel: 'المتبقي',
+                step2Tag: '02 • تسجيل واعٍ',
+                newEntryTag: 'إدخال جديد',
+                addExpenseTitle: 'تسجيل مصروف',
+                amountLabel: 'المبلغ',
+                dateLabel: 'التاريخ',
+                descLabel: 'الوصف',
+                descPlaceholder: 'مثال: بقالة، كتاب، قهوة...',
+                pillarSelectLabel: 'ركيزة كاكيبو',
+                pillarNeeds: 'الاحتياجات',
+                pillarNeedsDesc: 'الطعام، الصحة، المواصلات',
+                pillarWants: 'الرغبات',
+                pillarWantsDesc: 'المطاعم، التسوق، الترفيه',
+                pillarCulture: 'الثقافة',
+                pillarCultureDesc: 'الكتب، المتاحف، الدورات',
+                pillarExtra: 'الطوارئ',
+                pillarExtraDesc: 'الهدايا، الإصلاحات',
+                submitExpenseBtn: 'إضافة إلى الدفتر',
+                saveExpenseBtn: 'حفظ المصروف',
+                step3Tag: '03 • مراجعة الشهر',
+                reflectionTitle: 'تأملات الشهر',
+                saveBtn: 'حفظ',
+                reflectionQ1: 'ما هو المصروف الذي شعرت بأكبر قدر من الرضا تجاهه؟',
+                reflectionQ1Placeholder: 'مثال: عشاء عائلي، كتاب مفيد...',
+                reflectionQ2: 'ما الذي ترغب في تحسينه الشهر القادم؟',
+                reflectionQ2Placeholder: 'مثال: تحضير الغداء في المنزل بدل الطلب الخارجي...',
+                pillarsBreakdownTitle: 'التوزيع حسب الركائز',
+                pillarsBreakdownDesc: 'توازن مصاريفك المتغيرة في الوقت الفعلي',
+                totalSpentLabel: 'إجمالي المصروفات',
+                ledgerTitle: 'سجل المصروفات',
+                ledgerDesc: 'كل سطر هو خطوة نحو الوضوح المالي',
+                filterAll: 'الكل',
+                emptyListTitle: 'لا توجد مصروفات في هذا العرض.',
+                emptyListSub: 'أضف مصروفاً لمتابعة توازن ميزانيتك.',
+                footerNote: 'طريقة كاكيبو (家計簿) • مستوحاة من هاني موتوكو (1904) • إصدار 2026 محلي وخاص.',
+                exportCsvBtn: 'تصدير هذا الشهر (CSV)',
+                navLedger: 'الدفتر',
+                navReview: 'المراجعة',
+                modalTitle: 'إعدادات الشهر',
+                modalIncomeLabel: '1. إجمالي صافي الدخل',
+                modalFixedLabel: '2. الالتزامات الشهرية الثابتة',
+                addFixedChargeBtn: 'إضافة التزام ثابت',
+                fixedNamePlaceholder: 'مثال: الإيجار',
+                modalSavingsLabel: '3. هدف الادخار',
+                modalSavingsHint: 'في طريقة كاكيبو، يتم تأمين الادخار أولاً قبل البدء في الإنفاق.',
+                cancelBtn: 'إلغاء',
+                toastInvalid: 'يرجى ملء جميع الحقول بشكل صحيح.',
+                toastAdded: 'تمت إضافة المصروف إلى الدفتر',
+                toastDeleted: 'تم حذف المصروف',
+                toastReflectionSaved: 'تم حفظ التأملات',
+                toastReset: 'تم مسح بيانات الشهر',
+                toastCsv: 'تم تنزيل ملف CSV',
+                toastBudgetSaved: 'تم تحديث ميزانية الشهر'
+            },
+            th: {
+                locale: 'th-TH',
+                defaultCurrency: 'THB',
+                dayUnit: '/ วัน',
+                usedSuffix: '% ใช้ไป',
+                headerSubtitle: 'ความชัดเจนทางการเงินและการใช้จ่ายอย่างมีสติ',
+                availableToLive: 'งบประมาณคงเหลือที่ใช้ได้',
+                budgetBtnShort: 'งบประมาณ',
+                dailyPace: 'งบแนะนำต่อวัน',
+                initialBudgetLabel: 'งบเริ่มต้น',
+                incomeShort: 'รายรับ',
+                fixedShort: 'ค่าใช้จ่ายคงที่',
+                savingsShort: 'เงินออม',
+                step1Tag: '01 • สมการประจำเดือน',
+                step1Title: 'ความสามารถในการใช้จ่ายอย่างมีสติของคุณ',
+                configureBudgetBtn: 'ตั้งค่ารายรับและค่าใช้จ่ายคงที่',
+                monthlyIncomeTitle: 'รายรับต่อเดือน',
+                monthlyIncomeDesc: 'เงินเดือน โบนัส รายได้สุทธิ',
+                fixedExpensesTitle: 'ค่าใช้จ่ายคงที่',
+                fixedExpensesDesc: 'ค่าเช่า ค่าน้ำไฟ ค่าสมาชิก',
+                savingsTitle: 'เงินออมที่กันไว้',
+                savingsDesc: 'เก็บออมทันทีตั้งแต่วันแรกของเดือน',
+                availableBudgetTitle: 'งบประมาณสำหรับใช้จ่าย',
+                remainingLabel: 'คงเหลือ',
+                step2Tag: '02 • บันทึกอย่างมีสติ',
+                newEntryTag: 'รายการใหม่',
+                addExpenseTitle: 'บันทึกรายจ่าย',
+                amountLabel: 'จำนวนเงิน',
+                dateLabel: 'วันที่',
+                descLabel: 'รายละเอียด',
+                descPlaceholder: 'เช่น ซื้อของสด, หนังสือ, กาแฟ...',
+                pillarSelectLabel: '4 เสาหลัก Kakeibō',
+                pillarNeeds: 'สิ่งจำเป็น',
+                pillarNeedsDesc: 'อาหาร สุขภาพ การเดินทาง',
+                pillarWants: 'ความต้องการ',
+                pillarWantsDesc: 'ร้านอาหาร ช้อปปิ้ง บันเทิง',
+                pillarCulture: 'วัฒนธรรม',
+                pillarCultureDesc: 'หนังสือ พิพิธภัณฑ์ คอร์สเรียน',
+                pillarExtra: 'เหตุไม่คาดคิด',
+                pillarExtraDesc: 'ของขวัญ ค่าซ่อมแซม',
+                submitExpenseBtn: 'บันทึกลงสมุด',
+                saveExpenseBtn: 'บันทึกรายจ่าย',
+                step3Tag: '03 • ทบทวนประจำเดือน',
+                reflectionTitle: 'บททบทวนประจำเดือน',
+                saveBtn: 'บันทึก',
+                reflectionQ1: 'รายจ่ายใดที่คุณรู้สึกพึงพอใจมากที่สุดในเดือนนี้?',
+                reflectionQ1Placeholder: 'เช่น มื้ออาหารกับครอบครัว, หนังสือเล่มโปรด...',
+                reflectionQ2: 'เดือนหน้าคุณอยากปรับปรุงเรื่องใดบ้าง?',
+                reflectionQ2Placeholder: 'เช่น ทำอาหารกลางวันไปทานเองแทนการสั่ง...',
+                pillarsBreakdownTitle: 'สัดส่วนตามเสาหลัก',
+                pillarsBreakdownDesc: 'สมดุลรายจ่ายผันแปรแบบเรียลไทม์',
+                totalSpentLabel: 'ใช้จ่ายรวม',
+                ledgerTitle: 'สมุดบันทึกรายจ่าย',
+                ledgerDesc: 'ทุกบรรทัดคือก้าวสู่ความชัดเจนทางการเงิน',
+                filterAll: 'ทั้งหมด',
+                emptyListTitle: 'ยังไม่มีรายจ่ายในมุมมองนี้',
+                emptyListSub: 'เพิ่มรายการเพื่อติดตามสมดุลการใช้จ่ายของคุณ',
+                footerNote: 'วิธี Kakeibō (家計簿) • แรงบันดาลใจจาก ฮานิ โมโตโกะ (1904) • รุ่นปี 2026 ส่วนตัวและปลอดภัย',
+                exportCsvBtn: 'ส่งออกข้อมูลเดือนนี้ (CSV)',
+                navLedger: 'สมุดบัญชี',
+                navReview: 'ทบทวน',
+                modalTitle: 'ตั้งค่าประจำเดือน',
+                modalIncomeLabel: '1. รายรับสุทธิทั้งหมด',
+                modalFixedLabel: '2. ค่าใช้จ่ายคงที่รายเดือน',
+                addFixedChargeBtn: 'เพิ่มค่าใช้จ่ายคงที่',
+                fixedNamePlaceholder: 'เช่น ค่าเช่าบ้าน',
+                modalSavingsLabel: '3. เป้าหมายการออม',
+                modalSavingsHint: 'ตามหลัก Kakeibō เราจะกันเงินออมไว้ก่อนเริ่มใช้จ่ายเสมอ',
+                cancelBtn: 'ยกเลิก',
+                toastInvalid: 'กรุณากรอกข้อมูลให้ครบถ้วนและถูกต้อง',
+                toastAdded: 'บันทึกรายจ่ายเรียบร้อยแล้ว',
+                toastDeleted: 'ลบรายการเรียบร้อยแล้ว',
+                toastReflectionSaved: 'บันทึกบททบทวนแล้ว',
+                toastReset: 'ล้างข้อมูลเดือนนี้แล้ว',
+                toastCsv: 'ดาวน์โหลดไฟล์ CSV เรียบร้อยแล้ว',
+                toastBudgetSaved: 'อัปเดตงบประมาณประจำเดือนแล้ว'
+            }
+        };
+
+        const PILLAR_META = {
+            needs: { key: 'pillarNeeds', color: 'bg-matcha', text: 'text-matcha', badgeBg: 'bg-matcha/10' },
+            wants: { key: 'pillarWants', color: 'bg-terracotta', text: 'text-terracotta', badgeBg: 'bg-terracotta/10' },
+            culture: { key: 'pillarCulture', color: 'bg-indigoJP', text: 'text-indigoJP dark:text-blue-400', badgeBg: 'bg-indigoJP/10' },
+            extra: { key: 'pillarExtra', color: 'bg-ochre', text: 'text-ochre', badgeBg: 'bg-ochre/10' }
+        };
+
+        // --- Application State ---
+        const now = new Date();
+        let currentYear = now.getFullYear();
+        let currentMonth = now.getMonth();
+        let activeFilter = 'all';
+        let activeMobileTab = 'dashboard';
+        let currentLang = 'fr';
+        let currentCurrency = 'EUR';
+        let appData = {};
+
+        function t(key) {
+            return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.fr[key] || key;
+        }
+
+        function initLanguageAndCurrency() {
+            const savedLang = localStorage.getItem(LANG_KEY);
+            if (savedLang && TRANSLATIONS[savedLang]) {
+                currentLang = savedLang;
+            } else {
+                const navLang = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+                currentLang = TRANSLATIONS[navLang] ? navLang : 'fr';
+            }
+            document.getElementById('langSelector').value = currentLang;
+
+            const savedCurrency = localStorage.getItem(CURRENCY_KEY);
+            if (savedCurrency) {
+                currentCurrency = savedCurrency;
+            } else {
+                const fullLocale = (navigator.language || '').toUpperCase();
+                if (fullLocale.includes('CH')) currentCurrency = 'CHF';
+                else if (fullLocale.includes('GB')) currentCurrency = 'GBP';
+                else if (fullLocale.includes('CA')) currentCurrency = 'CAD';
+                else if (fullLocale.includes('AU')) currentCurrency = 'AUD';
+                else if (fullLocale.includes('NZ')) currentCurrency = 'NZD';
+                else if (fullLocale.includes('AE')) currentCurrency = 'AED';
+                else if (fullLocale.includes('SA')) currentCurrency = 'SAR';
+                else if (fullLocale.includes('MA')) currentCurrency = 'MAD';
+                else if (fullLocale.includes('TH')) currentCurrency = 'THB';
+                else if (fullLocale.includes('BR')) currentCurrency = 'BRL';
+                else if (fullLocale.includes('CN')) currentCurrency = 'CNY';
+                else if (fullLocale.includes('US')) currentCurrency = 'USD';
+                else if (fullLocale.includes('JP')) currentCurrency = 'JPY';
+                else currentCurrency = TRANSLATIONS[currentLang].defaultCurrency || 'EUR';
+            }
+            document.getElementById('currencySelector').value = currentCurrency;
+
+            applyLanguageTexts();
+        }
+
+        function applyLanguageTexts() {
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = TRANSLATIONS[currentLang].dir || 'ltr';
+            document.getElementById('headerSubtitle').textContent = t('headerSubtitle');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.textContent = t(key);
+            });
+
+            document.getElementById('expDesc').placeholder = t('descPlaceholder');
+            document.getElementById('mobExpDesc').placeholder = t('descPlaceholder');
+            document.getElementById('reflectionGood').placeholder = t('reflectionQ1Placeholder');
+            document.getElementById('reflectionImprove').placeholder = t('reflectionQ2Placeholder');
+        }
+
+        document.getElementById('langSelector').addEventListener('change', (e) => {
+            currentLang = e.target.value;
+            localStorage.setItem(LANG_KEY, currentLang);
+            applyLanguageTexts();
+            renderAll();
+        });
+
+        document.getElementById('currencySelector').addEventListener('change', (e) => {
+            currentCurrency = e.target.value;
+            localStorage.setItem(CURRENCY_KEY, currentCurrency);
+            renderAll();
+        });
+
+        // --- Theme Handling (2026 Adaptive Dark/Light) ---
+        function initTheme() {
+            const saved = localStorage.getItem(THEME_KEY);
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        }
+
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        });
+
+        // --- Helper Functions ---
+        function getMonthKey(year, month) {
+            return `${year}-${String(month + 1).padStart(2, '0')}`;
+        }
+
+        function formatCurrency(amount) {
+            const cfg = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
+            const isZeroDecimal = currentCurrency === 'JPY';
+            return new Intl.NumberFormat(cfg.locale, {
+                style: 'currency',
+                currency: currentCurrency,
+                maximumFractionDigits: isZeroDecimal ? 0 : 2
+            }).format(amount || 0);
+        }
+
+        function formatCompactCurrency(amount) {
+            const cfg = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
+            return new Intl.NumberFormat(cfg.locale, {
+                style: 'currency',
+                currency: currentCurrency,
+                maximumFractionDigits: 0
+            }).format(amount || 0);
+        }
+
+        function formatMonthTitle(year, month) {
+            const cfg = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
+            const date = new Date(year, month, 1);
+            return date.toLocaleDateString(cfg.locale, { month: 'long', year: 'numeric' });
+        }
+
+        function calculateDailyAllowance(remaining, year, month) {
+            if (remaining <= 0) return 0;
+            const today = new Date();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            let remainingDays = daysInMonth;
+
+            if (today.getFullYear() === year && today.getMonth() === month) {
+                remainingDays = Math.max(1, daysInMonth - today.getDate() + 1);
+            }
+            return remaining / remainingDays;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-terracotta' : 'bg-sumi dark:bg-indigoJP';
+            toast.className = `${bgClass} text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- Default / Empty Month Data (Ready for Production / Google Play) ---
+        function createEmptyMonthData() {
+            return {
+                income: 0,
+                fixedExpenses: [],
+                savingsGoal: 0,
+                expenses: [],
+                reflectionGood: '',
+                reflectionImprove: ''
+            };
+        }
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    appData = JSON.parse(raw);
+                } else {
+                    const initialKey = getMonthKey(currentYear, currentMonth);
+                    appData = {
+                        [initialKey]: createEmptyMonthData()
+                    };
+                    saveData();
+                }
+            } catch (e) {
+                console.error('Erreur de chargement localStorage:', e);
+                appData = {};
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                console.error('Erreur de sauvegarde localStorage:', e);
+            }
+        }
+
+        function getCurrentMonthData() {
+            const key = getMonthKey(currentYear, currentMonth);
+            if (!appData[key]) {
+                const prevMonth = currentMonth === 0 ? 11 : currentMonth - 1;
+                const prevYear = currentMonth === 0 ? currentYear - 1 : currentYear;
+                const prevData = appData[getMonthKey(prevYear, prevMonth)];
+
+                appData[key] = {
+                    income: prevData ? prevData.income : 0,
+                    fixedExpenses: prevData ? JSON.parse(JSON.stringify(prevData.fixedExpenses)) : [],
+                    savingsGoal: prevData ? prevData.savingsGoal : 0,
+                    expenses: [],
+                    reflectionGood: '',
+                    reflectionImprove: ''
+                };
+                saveData();
+            }
+            return appData[key];
+        }
+
+        // --- UI Rendering ---
+        function renderAll() {
+            const data = getCurrentMonthData();
+            const monthLabel = formatMonthTitle(currentYear, currentMonth);
+            document.getElementById('currentMonthLabel').textContent = monthLabel;
+            const desktopMonthEl = document.getElementById('currentMonthLabelDesktop');
+            if (desktopMonthEl) desktopMonthEl.textContent = monthLabel;
+            const yearBadgeEl = document.getElementById('headerYearBadge');
+            if (yearBadgeEl) yearBadgeEl.textContent = String(currentYear);
+            document.getElementById('modalMonthSubtitle').textContent = monthLabel;
+
+            const defaultDay = new Date().getDate();
+            const maxDay = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const safeDay = String(Math.min(defaultDay, maxDay)).padStart(2, '0');
+            const defaultDateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${safeDay}`;
+            document.getElementById('expDate').value = defaultDateStr;
+            document.getElementById('mobExpDate').value = defaultDateStr;
+
+            // 1. Calculate Equation
+            const totalFixed = data.fixedExpenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+            const availableBudget = Math.max(0, Number(data.income) - totalFixed - Number(data.savingsGoal));
+
+            const pillarTotals = { needs: 0, wants: 0, culture: 0, extra: 0 };
+            data.expenses.forEach(exp => {
+                if (pillarTotals[exp.pillar] !== undefined) {
+                    pillarTotals[exp.pillar] += Number(exp.amount || 0);
+                }
+            });
+
+            const totalSpent = Object.values(pillarTotals).reduce((a, b) => a + b, 0);
+            const remaining = availableBudget - totalSpent;
+            const dailyAllowance = calculateDailyAllowance(remaining, currentYear, currentMonth);
+            const percentUsed = availableBudget > 0
+                ? Math.min(100, Math.round((totalSpent / availableBudget) * 100))
+                : (totalSpent > 0 ? 100 : 0);
+
+            // Update Desktop Cards
+            document.getElementById('displayIncome').textContent = formatCurrency(data.income);
+            document.getElementById('displayFixed').textContent = `- ${formatCurrency(totalFixed)}`;
+            document.getElementById('displaySavings').textContent = `- ${formatCurrency(data.savingsGoal)}`;
+            document.getElementById('displayAvailable').textContent = formatCurrency(availableBudget);
+            document.getElementById('displayRemaining').textContent = formatCurrency(remaining);
+            document.getElementById('displayPercentUsed').textContent = `${percentUsed}${t('usedSuffix')}`;
+            document.getElementById('desktopDailyBadge').textContent = `${formatCompactCurrency(dailyAllowance)} ${t('dayUnit')}`;
+
+            // Update Mobile Hero Card
+            document.getElementById('mobileDisplayRemaining').textContent = formatCurrency(remaining);
+            document.getElementById('mobileDisplayAvailable').textContent = formatCurrency(availableBudget);
+            document.getElementById('mobileDisplayPercentUsed').textContent = `${percentUsed}${t('usedSuffix')}`;
+            document.getElementById('mobileDisplayIncome').textContent = formatCompactCurrency(data.income);
+            document.getElementById('mobileDisplayFixed').textContent = `- ${formatCompactCurrency(totalFixed)}`;
+            document.getElementById('mobileDisplaySavings').textContent = `- ${formatCompactCurrency(data.savingsGoal)}`;
+            document.getElementById('mobileDailyAllowance').textContent = `${formatCurrency(dailyAllowance)} ${t('dayUnit')}`;
+
+            const progressBar = document.getElementById('budgetProgressBar');
+            const mobileProgressBar = document.getElementById('mobileBudgetProgressBar');
+            progressBar.style.width = `${percentUsed}%`;
+            mobileProgressBar.style.width = `${percentUsed}%`;
+
+            let barColorClass = 'bg-emerald-400';
+            if (remaining < 0) {
+                barColorClass = 'bg-rose-400';
+            } else if (percentUsed > 80) {
+                barColorClass = 'bg-amber-300';
+            }
+            progressBar.className = `${barColorClass} h-1.5 rounded-full transition-all duration-500`;
+            mobileProgressBar.className = `${barColorClass} h-2 rounded-full transition-all duration-500`;
+
+            // 2. Update Pillars Breakdown
+            document.getElementById('totalSpentBadge').textContent = formatCurrency(totalSpent);
+
+            ['needs', 'wants', 'culture', 'extra'].forEach(key => {
+                const val = pillarTotals[key];
+                const pct = totalSpent > 0 ? Math.round((val / totalSpent) * 100) : 0;
+                document.getElementById(`sum-${key}`).textContent = formatCurrency(val);
+                document.getElementById(`pct-${key}`).textContent = `${pct}%`;
+                document.getElementById(`bar-${key}`).style.width = `${pct}%`;
+            });
+
+            // 3. Render Expense List
+            renderExpenseList(data.expenses);
+
+            // 4. Populate Reflections
+            document.getElementById('reflectionGood').value = data.reflectionGood || '';
+            document.getElementById('reflectionImprove').value = data.reflectionImprove || '';
+
+            // 5. Sync Mobile Tab Visibility
+            applyMobileTabView();
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        function applyMobileTabView() {
+            const isMobile = window.innerWidth < 1024;
+            const reflectionCard = document.getElementById('reflectionCard');
+            const pillarsCard = document.getElementById('pillarsCard');
+            const ledgerCard = document.getElementById('ledgerCard');
+
+            if (!isMobile) {
+                reflectionCard.classList.remove('hidden');
+                pillarsCard.classList.remove('hidden');
+                ledgerCard.classList.remove('hidden');
+                return;
+            }
+
+            if (activeMobileTab === 'dashboard') {
+                reflectionCard.classList.add('hidden');
+                pillarsCard.classList.remove('hidden');
+                ledgerCard.classList.remove('hidden');
+            } else {
+                reflectionCard.classList.remove('hidden');
+                pillarsCard.classList.remove('hidden');
+                ledgerCard.classList.add('hidden');
+            }
+        }
+
+        window.addEventListener('resize', applyMobileTabView);
+
+        function renderExpenseList(expenses) {
+            const container = document.getElementById('expenseList');
+            const filtered = activeFilter === 'all'
+                ? expenses
+                : expenses.filter(e => e.pillar === activeFilter);
+
+            const sorted = [...filtered].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (sorted.length === 0) {
+                container.innerHTML = `
+                    <div class="py-10 text-center">
+                        <p class="text-sm font-semibold text-slateJP dark:text-slate-400">${t('emptyListTitle')}</p>
+                        <p class="text-xs text-slateJP/70 mt-1">${t('emptyListSub')}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const cfg = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
+            container.innerHTML = sorted.map(exp => {
+                const meta = PILLAR_META[exp.pillar] || PILLAR_META.needs;
+                const formattedDate = new Date(exp.date + 'T00:00:00').toLocaleDateString(cfg.locale, {
+                    day: '2-digit',
+                    month: 'short'
+                });
+
+                return `
+                    <div class="py-3.5 flex items-center justify-between gap-3 group hover:bg-washi/60 dark:hover:bg-washiDark/60 px-2.5 rounded-2xl transition">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-2.5 h-2.5 rounded-full ${meta.color} shrink-0"></span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-sumi dark:text-white truncate">${escapeHtml(exp.desc)}</p>
+                                <div class="flex items-center gap-2 mt-0.5">
+                                    <span class="text-[11px] text-slateJP dark:text-slate-400">${formattedDate}</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${meta.badgeBg} ${meta.text}">${t(meta.key)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="text-sm font-bold text-sumi dark:text-white tabular-nums">${formatCurrency(exp.amount)}</span>
+                            <button onclick="deleteExpense('${exp.id}')" class="p-2 text-slateJP hover:text-terracotta rounded-xl hover:bg-terracotta/10 transition opacity-80 lg:opacity-0 group-hover:opacity-100">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // --- Actions & Event Handlers ---
+        function handleAddExpense(amount, date, desc, pillar) {
+            if (!amount || amount <= 0 || !desc || !date) {
+                showToast(t('toastInvalid'), 'error');
+                return false;
+            }
+
+            const data = getCurrentMonthData();
+            data.expenses.push({
+                id: 'exp_' + Date.now(),
+                amount,
+                date,
+                desc,
+                pillar
+            });
+
+            saveData();
+            renderAll();
+            showToast(t('toastAdded'));
+            return true;
+        }
+
+        window.deleteExpense = function(id) {
+            const data = getCurrentMonthData();
+            data.expenses = data.expenses.filter(e => e.id !== id);
+            saveData();
+            renderAll();
+            showToast(t('toastDeleted'));
+        };
+
+        document.getElementById('expenseForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('expAmount').value);
+            const date = document.getElementById('expDate').value;
+            const desc = document.getElementById('expDesc').value.trim();
+            const pillar = document.querySelector('input[name="pillar"]:checked').value;
+
+            if (handleAddExpense(amount, date, desc, pillar)) {
+                document.getElementById('expAmount').value = '';
+                document.getElementById('expDesc').value = '';
+            }
+        });
+
+        const mobileAddSheet = document.getElementById('mobileAddSheet');
+
+        function openMobileAddSheet() {
+            mobileAddSheet.classList.remove('hidden');
+            mobileAddSheet.classList.add('flex');
+            setTimeout(() => document.getElementById('mobExpAmount').focus(), 100);
+        }
+
+        function closeMobileAddSheet() {
+            mobileAddSheet.classList.add('hidden');
+            mobileAddSheet.classList.remove('flex');
+        }
+
+        document.getElementById('openMobileAddSheetBtn').addEventListener('click', openMobileAddSheet);
+        document.getElementById('closeMobileSheetBtn').addEventListener('click', closeMobileAddSheet);
+        document.getElementById('mobileSheetBackdrop').addEventListener('click', closeMobileAddSheet);
+
+        document.getElementById('mobileExpenseForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('mobExpAmount').value);
+            const date = document.getElementById('mobExpDate').value;
+            const desc = document.getElementById('mobExpDesc').value.trim();
+            const pillar = document.querySelector('input[name="mobPillar"]:checked').value;
+
+            if (handleAddExpense(amount, date, desc, pillar)) {
+                document.getElementById('mobExpAmount').value = '';
+                document.getElementById('mobExpDesc').value = '';
+                closeMobileAddSheet();
+            }
+        });
+
+        const tabDashboardBtn = document.getElementById('tabDashboardBtn');
+        const tabBilanBtn = document.getElementById('tabBilanBtn');
+
+        tabDashboardBtn.addEventListener('click', () => {
+            activeMobileTab = 'dashboard';
+            tabDashboardBtn.classList.add('text-indigoJP', 'dark:text-blue-400', 'font-bold');
+            tabDashboardBtn.classList.remove('text-slateJP', 'dark:text-slate-400', 'font-medium');
+            tabBilanBtn.classList.remove('text-indigoJP', 'dark:text-blue-400', 'font-bold');
+            tabBilanBtn.classList.add('text-slateJP', 'dark:text-slate-400', 'font-medium');
+            applyMobileTabView();
+        });
+
+        tabBilanBtn.addEventListener('click', () => {
+            activeMobileTab = 'bilan';
+            tabBilanBtn.classList.add('text-indigoJP', 'dark:text-blue-400', 'font-bold');
+            tabBilanBtn.classList.remove('text-slateJP', 'dark:text-slate-400', 'font-medium');
+            tabDashboardBtn.classList.remove('text-indigoJP', 'dark:text-blue-400', 'font-bold');
+            tabDashboardBtn.classList.add('text-slateJP', 'dark:text-slate-400', 'font-medium');
+            applyMobileTabView();
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-sumi', 'dark:bg-indigoJP', 'text-white');
+                    b.classList.add('bg-washi', 'dark:bg-washiDark', 'text-slateJP', 'dark:text-slate-400');
+                });
+                btn.classList.remove('bg-washi', 'dark:bg-washiDark', 'text-slateJP', 'dark:text-slate-400');
+                btn.classList.add('bg-sumi', 'dark:bg-indigoJP', 'text-white');
+                activeFilter = btn.dataset.filter;
+                renderExpenseList(getCurrentMonthData().expenses);
+            });
+        });
+
+        function goToPrevMonth() {
+            if (currentMonth === 0) {
+                currentMonth = 11;
+                currentYear--;
+            } else {
+                currentMonth--;
+            }
+            renderAll();
+        }
+
+        function goToNextMonth() {
+            if (currentMonth === 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else {
+                currentMonth++;
+            }
+            renderAll();
+        }
+
+        document.getElementById('prevMonthBtn').addEventListener('click', goToPrevMonth);
+        document.getElementById('nextMonthBtn').addEventListener('click', goToNextMonth);
+        const prevMonthDesktop = document.getElementById('prevMonthBtnDesktop');
+        const nextMonthDesktop = document.getElementById('nextMonthBtnDesktop');
+        if (prevMonthDesktop) prevMonthDesktop.addEventListener('click', goToPrevMonth);
+        if (nextMonthDesktop) nextMonthDesktop.addEventListener('click', goToNextMonth);
+
+        document.getElementById('saveReflectionBtn').addEventListener('click', () => {
+            const data = getCurrentMonthData();
+            data.reflectionGood = document.getElementById('reflectionGood').value.trim();
+            data.reflectionImprove = document.getElementById('reflectionImprove').value.trim();
+            saveData();
+            showToast(t('toastReflectionSaved'));
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+            const data = getCurrentMonthData();
+            const headers = [t('dateLabel'), t('descLabel'), t('pillarSelectLabel'), t('amountLabel')];
+            const rows = data.expenses.map(e => [
+                e.date,
+                `"${e.desc.replace(/"/g, '""')}"`,
+                t(PILLAR_META[e.pillar]?.key || 'pillarNeeds'),
+                e.amount.toFixed(2)
+            ]);
+
+            const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', `kakeibo_${getMonthKey(currentYear, currentMonth)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast(t('toastCsv'));
+        });
+
+        // --- Modal Logic (Budget Setup) ---
+        const budgetModal = document.getElementById('budgetModal');
+        const fixedItemsContainer = document.getElementById('fixedItemsContainer');
+
+        function addFixedRow(name = '', amount = '') {
+            const row = document.createElement('div');
+            row.className = 'flex items-center gap-2 fixed-row';
+            row.innerHTML = `
+                <input type="text" placeholder="${t('fixedNamePlaceholder')}" value="${escapeHtml(name)}" required
+                    class="fixed-name flex-1 px-3.5 py-2.5 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/50 dark:bg-washiDark text-xs focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-indigoJP">
+                <input type="number" step="0.01" min="0" placeholder="0.00" value="${amount}" required
+                    class="fixed-amount w-28 px-3.5 py-2.5 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/50 dark:bg-washiDark text-xs font-bold tabular-nums focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-indigoJP">
+                <button type="button" class="remove-fixed-btn p-2 text-slateJP hover:text-terracotta rounded-xl transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            `;
+            row.querySelector('.remove-fixed-btn').addEventListener('click', () => row.remove());
+            fixedItemsContainer.appendChild(row);
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        function openBudgetModal() {
+            const data = getCurrentMonthData();
+            document.getElementById('inputIncome').value = data.income;
+            document.getElementById('inputSavings').value = data.savingsGoal;
+
+            fixedItemsContainer.innerHTML = '';
+            if (data.fixedExpenses.length === 0) {
+                addFixedRow('', '');
+            } else {
+                data.fixedExpenses.forEach(f => addFixedRow(f.name, f.amount));
+            }
+
+            budgetModal.classList.remove('hidden');
+            budgetModal.classList.add('flex');
+        }
+
+        document.getElementById('editBudgetBtn').addEventListener('click', openBudgetModal);
+        document.getElementById('mobileEditBudgetBtn').addEventListener('click', openBudgetModal);
+
+        function closeBudgetModal() {
+            budgetModal.classList.add('hidden');
+            budgetModal.classList.remove('flex');
+        }
+
+        document.getElementById('closeModalBtn').addEventListener('click', closeBudgetModal);
+        document.getElementById('cancelModalBtn').addEventListener('click', closeBudgetModal);
+        document.getElementById('addFixedRowBtn').addEventListener('click', () => addFixedRow('', ''));
+
+        document.getElementById('budgetSetupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const data = getCurrentMonthData();
+            data.income = parseFloat(document.getElementById('inputIncome').value) || 0;
+            data.savingsGoal = parseFloat(document.getElementById('inputSavings').value) || 0;
+
+            const updatedFixed = [];
+            document.querySelectorAll('.fixed-row').forEach((row, idx) => {
+                const name = row.querySelector('.fixed-name').value.trim();
+                const amount = parseFloat(row.querySelector('.fixed-amount').value) || 0;
+                if (name) {
+                    updatedFixed.push({ id: 'f_' + idx + '_' + Date.now(), name, amount });
+                }
+            });
+            data.fixedExpenses = updatedFixed;
+
+            saveData();
+            closeBudgetModal();
+            renderAll();
+            showToast(t('toastBudgetSaved'));
+        });
+
+        // --- PWA Service Worker Registration ---
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => console.log('Service Worker Kakeibo enregistré'))
+                    .catch(err => console.warn('Erreur Service Worker:', err));
+            });
+        }
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initLanguageAndCurrency();
+            loadData();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
