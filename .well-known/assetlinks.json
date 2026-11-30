@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.singular_cranachan_f74397.twa",
+        "sha256_cert_fingerprints": ["F9:A7:13:D1:1D:D5:9A:24:09:04:15:6C:52:B9:95:6F:67:8D:25:5E:F7:3D:3C:45:EE:20:C5:C7:82:ED:DF:D5"]
+      }
+    }]
