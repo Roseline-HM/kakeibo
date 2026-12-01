@@ -219,7 +219,10 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-8 overflow-x-hidden">
 
         <!-- Mobile-First Hero Card -->
-        <section id="mobileHeroSection" class="lg:hidden space-y-3 w-full" aria-label="Résumé mobile">
+        <section id="mobileHeroSection" class="lg:hidden space-y-2.5 w-full" aria-label="Résumé mobile">
+            <div class="px-1">
+                <span data-i18n="step1Tag" class="text-[11px] font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400">01 • Équation du mois</span>
+            </div>
             <div class="mesh-hero text-white rounded-3xl p-4 sm:p-5 shadow-xl shadow-indigoJP/15 relative overflow-hidden border border-white/10 w-full">
                 <div class="absolute -right-2 -bottom-5 opacity-10 font-serif text-8xl select-none pointer-events-none">円</div>
                 <div class="flex items-start justify-between gap-2 mb-3">
@@ -276,11 +279,11 @@
                     </div>
                     <div class="border-x border-white/15 min-w-0 px-0.5">
                         <span data-i18n="fixedShort" class="block text-[10px] uppercase tracking-wider text-blue-200 truncate">Fixes</span>
-                        <span id="mobileDisplayFixed" class="text-xs font-bold tabular-nums block truncate">- 0 €</span>
+                        <span id="mobileDisplayFixed" class="text-xs font-bold tabular-nums block truncate">0 €</span>
                     </div>
                     <div class="min-w-0 px-0.5">
                         <span data-i18n="savingsShort" class="block text-[10px] uppercase tracking-wider text-blue-200 truncate">Épargne</span>
-                        <span id="mobileDisplaySavings" class="text-xs font-bold text-amber-300 tabular-nums block truncate">- 0 €</span>
+                        <span id="mobileDisplaySavings" class="text-xs font-bold text-amber-300 tabular-nums block truncate">0 €</span>
                     </div>
                 </div>
             </div>
@@ -340,7 +343,7 @@
                         </span>
                     </div>
                     <div>
-                        <div id="displayFixed" class="text-2xl font-extrabold text-sumi dark:text-white tabular-nums">- 0,00 €</div>
+                        <div id="displayFixed" class="text-2xl font-extrabold text-sumi dark:text-white tabular-nums">0,00 €</div>
                         <p data-i18n="fixedExpensesDesc" class="text-xs text-slateJP dark:text-slate-400 mt-1">Loyer, énergie, abonnements</p>
                     </div>
                 </div>
@@ -358,7 +361,7 @@
                         </span>
                     </div>
                     <div>
-                        <div id="displaySavings" class="text-2xl font-extrabold text-ochre tabular-nums">- 0,00 €</div>
+                        <div id="displaySavings" class="text-2xl font-extrabold text-ochre tabular-nums">0,00 €</div>
                         <p id="savingsGoalNote" data-i18n="savingsDesc" class="text-xs text-slateJP dark:text-slate-400 mt-1">Sécurisée dès le 1er du mois</p>
                     </div>
                 </div>
@@ -668,7 +671,8 @@
             <div class="w-10 h-1 bg-stoneBorder dark:bg-borderDark rounded-full mx-auto mb-4"></div>
             <div class="flex items-center justify-between mb-4">
                 <div>
-                    <span id="mobileSheetTag" data-i18n="newEntryTag" class="text-[11px] font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400">Nouvelle entrée</span>
+                    <span data-i18n="step2Tag" class="block text-[10px] font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400 mb-0.5">02 • Saisie consciente</span>
+                    <span id="mobileSheetTag" data-i18n="newEntryTag" class="text-[11px] font-bold uppercase tracking-widest text-slateJP dark:text-slate-400">Nouvelle entrée</span>
                     <h3 id="mobileSheetTitle" data-i18n="addExpenseTitle" class="font-serif text-lg font-bold text-sumi dark:text-white">Inscrire une dépense</h3>
                 </div>
                 <button id="closeMobileSheetBtn" class="p-2 rounded-2xl bg-washi dark:bg-washiDark text-slateJP hover:text-sumi dark:hover:text-white">
@@ -1724,15 +1728,6 @@
             }).format(amount || 0);
         }
 
-        function formatCompactCurrency(amount) {
-            const cfg = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
-            return new Intl.NumberFormat(cfg.locale, {
-                style: 'currency',
-                currency: currentCurrency,
-                maximumFractionDigits: 0
-            }).format(amount || 0);
-        }
-
         function formatMonthTitle(year, month) {
             const cfg = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
             const date = new Date(year, month, 1);
@@ -1881,20 +1876,20 @@
 
             // Update Desktop Cards
             document.getElementById('displayIncome').textContent = formatCurrency(data.income);
-            document.getElementById('displayFixed').textContent = `- ${formatCurrency(totalFixed)}`;
-            document.getElementById('displaySavings').textContent = `- ${formatCurrency(data.savingsGoal)}`;
+            document.getElementById('displayFixed').textContent = formatCurrency(totalFixed);
+            document.getElementById('displaySavings').textContent = formatCurrency(data.savingsGoal);
             document.getElementById('displayAvailable').textContent = formatCurrency(availableBudget);
             document.getElementById('displayRemaining').textContent = formatCurrency(remaining);
             document.getElementById('displayPercentUsed').textContent = `${percentUsed}${t('usedSuffix')}`;
-            document.getElementById('desktopDailyBadge').textContent = `${formatCompactCurrency(dailyAllowance)} ${t('dayUnit')}`;
+            document.getElementById('desktopDailyBadge').textContent = `${formatCurrency(dailyAllowance)} ${t('dayUnit')}`;
 
             // Update Mobile Hero Card
             document.getElementById('mobileDisplayRemaining').textContent = formatCurrency(remaining);
             document.getElementById('mobileDisplayAvailable').textContent = formatCurrency(availableBudget);
             document.getElementById('mobileDisplayPercentUsed').textContent = `${percentUsed}${t('usedSuffix')}`;
-            document.getElementById('mobileDisplayIncome').textContent = formatCompactCurrency(data.income);
-            document.getElementById('mobileDisplayFixed').textContent = `- ${formatCompactCurrency(totalFixed)}`;
-            document.getElementById('mobileDisplaySavings').textContent = `- ${formatCompactCurrency(data.savingsGoal)}`;
+            document.getElementById('mobileDisplayIncome').textContent = formatCurrency(data.income);
+            document.getElementById('mobileDisplayFixed').textContent = formatCurrency(totalFixed);
+            document.getElementById('mobileDisplaySavings').textContent = formatCurrency(data.savingsGoal);
             document.getElementById('mobileDailyAllowance').textContent = `${formatCurrency(dailyAllowance)} ${t('dayUnit')}`;
 
             const progressBar = document.getElementById('budgetProgressBar');
