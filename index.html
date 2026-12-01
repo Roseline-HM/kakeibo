@@ -623,28 +623,45 @@
                         </div>
                     </div>
 
-                    <!-- Expense List -->
+                   <!-- Expense List -->
                     <div id="expenseList" class="divide-y divide-stoneBorder/70 dark:divide-borderDark lg:max-h-[430px] lg:overflow-y-auto pr-1">
                         <!-- Dynamically rendered -->
+                    </div>
+
+                    <div id="ledgerToggleWrapper" class="mt-3 hidden text-center">
+                        <button type="button" id="toggleLedgerExpandBtn"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-semibold bg-washi dark:bg-washiDark hover:bg-stoneBorder/60 dark:hover:bg-slate-800 text-sumi dark:text-white border border-stoneBorder dark:border-borderDark transition">
+                            <span id="toggleLedgerExpandText">Afficher la suite</span>
+                        </button>
                     </div>
                 </div>
 
             </div>
         </section>
     </main>
-
     <!-- Footer -->
     <footer class="border-t border-stoneBorder dark:border-borderDark bg-white/60 dark:bg-cardDark/40 py-5 mt-8 sm:mt-12">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slateJP dark:text-slate-400 text-center sm:text-left">
             <p data-i18n="footerNote">Méthode Kakeibō (家計簿) • Inspirée par Hani Motoko (1904) • Édition 2026 locale & privée.</p>
-            <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 text-indigoJP dark:text-blue-400 hover:underline font-semibold p-2">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                <span data-i18n="exportCsvBtn">Exporter ce mois (CSV)</span>
-            </button>
+            <div class="flex items-center gap-2">
+                <input type="file" id="importCsvInput" accept=".csv,text/csv" class="hidden">
+                <button id="importCsvBtn" type="button" class="inline-flex items-center gap-1.5 text-indigoJP dark:text-blue-400 hover:underline font-semibold p-2">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span>Importer un CSV</span>
+                </button>
+                <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 text-indigoJP dark:text-blue-400 hover:underline font-semibold p-2">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span data-i18n="exportCsvBtn">Exporter ce mois (CSV)</span>
+                </button>
+            </div>
         </div>
     </footer>
 
@@ -1789,6 +1806,8 @@
         let currentYear = now.getFullYear();
         let currentMonth = now.getMonth();
         let activeFilter = 'all';
+        let isLedgerExpanded = false;
+        const LEDGER_PREVIEW_LIMIT = 4;
         let activeMobileTab = 'dashboard';
         let currentLang = 'fr';
         let currentCurrency = 'EUR';
@@ -2165,6 +2184,9 @@
 
         function renderExpenseList(expenses) {
             const container = document.getElementById('expenseList');
+            const toggleWrapper = document.getElementById('ledgerToggleWrapper');
+            const toggleText = document.getElementById('toggleLedgerExpandText');
+
             const filtered = activeFilter === 'all'
                 ? expenses
                 : expenses.filter(e => e.pillar === activeFilter);
@@ -2172,6 +2194,7 @@
             const sorted = [...filtered].sort((a, b) => new Date(b.date) - new Date(a.date));
 
             if (sorted.length === 0) {
+                if (toggleWrapper) toggleWrapper.classList.add('hidden');
                 container.innerHTML = `
                     <div class="py-10 text-center">
                         <p class="text-sm font-semibold text-slateJP dark:text-slate-400">${t('emptyListTitle')}</p>
@@ -2181,8 +2204,24 @@
                 return;
             }
 
+            const hasMore = sorted.length > LEDGER_PREVIEW_LIMIT;
+            const visibleItems = (!isLedgerExpanded && hasMore)
+                ? sorted.slice(0, LEDGER_PREVIEW_LIMIT)
+                : sorted;
+
+            if (toggleWrapper && toggleText) {
+                if (hasMore) {
+                    toggleWrapper.classList.remove('hidden');
+                    toggleText.textContent = isLedgerExpanded
+                        ? `Réduire (${LEDGER_PREVIEW_LIMIT} premières lignes)`
+                        : `Afficher la suite (${sorted.length - LEDGER_PREVIEW_LIMIT} de plus)`;
+                } else {
+                    toggleWrapper.classList.add('hidden');
+                }
+            }
+
             const cfg = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
-            container.innerHTML = sorted.map(exp => {
+            container.innerHTML = visibleItems.map(exp => {
                 const meta = PILLAR_META[exp.pillar] || PILLAR_META.needs;
                 const formattedDate = new Date(exp.date + 'T00:00:00').toLocaleDateString(cfg.locale, {
                     day: '2-digit',
@@ -2498,7 +2537,108 @@
             document.body.removeChild(link);
             showToast(t('toastCsv'));
         });
+        const toggleLedgerExpandBtn = document.getElementById('toggleLedgerExpandBtn');
+        if (toggleLedgerExpandBtn) {
+            toggleLedgerExpandBtn.addEventListener('click', () => {
+                isLedgerExpanded = !isLedgerExpanded;
+                renderExpenseList(getCurrentMonthData().expenses);
+            });
+        }
 
+        function detectPillarFromLabel(rawPillar) {
+            const clean = (rawPillar || '').trim().toLowerCase();
+            if (['needs', 'besoins', 'necessidades', 'grundbedarf', 'สิ่งจำเป็น', '生存必需', 'الاحتياجات', '必要（生活）'].includes(clean)) return 'needs';
+            if (['wants', 'envies', 'deseos', 'wünsche', 'wuensche', 'ความต้องการ', '生活享受', 'الرغبات', 'ほしい（娯楽）'].includes(clean)) return 'wants';
+            if (['culture', '教養・文化', '文化自我', 'วัฒนธรรม', 'الثقافة'].includes(clean)) return 'culture';
+            if (['extra', 'imprévus', 'imprevus', 'unexpected', 'imprevistos', 'ungeplantes', 'เหตุไม่คาดคิด', '意外支出', 'الطوارئ', '特別費'].includes(clean)) return 'extra';
+            return 'needs';
+        }
+
+        function parseCsvLine(line, delimiter) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < line.length; i++) {
+                const char = line[i];
+                if (char === '"') {
+                    if (inQuotes && line[i + 1] === '"') {
+                        current += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if (char === delimiter && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            result.push(current.trim());
+            return result;
+        }
+
+        const importCsvBtn = document.getElementById('importCsvBtn');
+        const importCsvInput = document.getElementById('importCsvInput');
+
+        if (importCsvBtn && importCsvInput) {
+            importCsvBtn.addEventListener('click', () => importCsvInput.click());
+
+            importCsvInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const text = String(event.target.result || '').replace(/^\uFEFF/, '');
+                    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                    if (lines.length === 0) {
+                        showToast(t('toastInvalid'), 'error');
+                        return;
+                    }
+
+                    const delimiter = lines[0].includes(';') && !lines[0].includes(',') ? ';' : ',';
+                    let importedCount = 0;
+
+                    lines.forEach((line, index) => {
+                        const cols = parseCsvLine(line, delimiter);
+                        if (cols.length < 4) return;
+
+                        const dateStr = cols[0];
+                        const descStr = cols[1];
+                        const pillarStr = cols[2];
+                        const amountNum = parseFloat(cols[3].replace(',', '.').replace(/[^\d.-]/g, ''));
+
+                        if (index === 0 && (Number.isNaN(amountNum) || amountNum <= 0)) return;
+                        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr) || !descStr || Number.isNaN(amountNum) || amountNum <= 0) return;
+
+                        const targetMonthKey = dateStr.slice(0, 7);
+                        const targetData = getMonthDataByKey(targetMonthKey);
+
+                        targetData.expenses.push({
+                            id: 'exp_' + Date.now() + '_' + importedCount,
+                            amount: amountNum,
+                            date: dateStr,
+                            desc: descStr,
+                            pillar: detectPillarFromLabel(pillarStr)
+                        });
+                        importedCount++;
+                    });
+
+                    if (importedCount > 0) {
+                        saveData();
+                        renderAll();
+                        showToast(`${importedCount} ligne(s) importée(s)`);
+                    } else {
+                        showToast(t('toastInvalid'), 'error');
+                    }
+
+                    importCsvInput.value = '';
+                };
+                reader.readAsText(file, 'UTF-8');
+            });
+        }
         // --- Modal Logic (Budget Setup) ---
         const budgetModal = document.getElementById('budgetModal');
         const fixedItemsContainer = document.getElementById('fixedItemsContainer');
