@@ -221,7 +221,7 @@
         <!-- Mobile-First Hero Card -->
         <section id="mobileHeroSection" class="lg:hidden space-y-2.5 w-full" aria-label="Résumé mobile">
             <div class="px-1">
-                <span data-i18n="step1Tag" class="text-[11px] font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400">01 • Équation du mois</span>
+                <span data-i18n="step1Tag" class="text-xs font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400">01 • Équation du mois</span>
             </div>
             <div class="mesh-hero text-white rounded-3xl p-4 sm:p-5 shadow-xl shadow-indigoJP/15 relative overflow-hidden border border-white/10 w-full">
                 <div class="absolute -right-2 -bottom-5 opacity-10 font-serif text-8xl select-none pointer-events-none">円</div>
@@ -671,8 +671,7 @@
             <div class="w-10 h-1 bg-stoneBorder dark:bg-borderDark rounded-full mx-auto mb-4"></div>
             <div class="flex items-center justify-between mb-4">
                 <div>
-                    <span data-i18n="step2Tag" class="block text-[10px] font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400 mb-0.5">02 • Saisie consciente</span>
-                    <span id="mobileSheetTag" data-i18n="newEntryTag" class="text-[11px] font-bold uppercase tracking-widest text-slateJP dark:text-slate-400">Nouvelle entrée</span>
+                    <span data-i18n="step2Tag" class="block text-xs font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400 mb-0.5">02 • Saisie consciente</span>
                     <h3 id="mobileSheetTitle" data-i18n="addExpenseTitle" class="font-serif text-lg font-bold text-sumi dark:text-white">Inscrire une dépense</h3>
                 </div>
                 <button id="closeMobileSheetBtn" class="p-2 rounded-2xl bg-washi dark:bg-washiDark text-slateJP hover:text-sumi dark:hover:text-white">
@@ -1661,11 +1660,9 @@
                 cancelDesktopEditBtn.classList.toggle('hidden', !isEditing);
             }
 
-            const mobileTag = document.getElementById('mobileSheetTag');
             const mobileTitle = document.getElementById('mobileSheetTitle');
             const mobileSubmitText = document.getElementById('mobileSubmitExpenseText');
 
-            if (mobileTag) mobileTag.textContent = isEditing ? t('editEntryTag') : t('newEntryTag');
             if (mobileTitle) mobileTitle.textContent = isEditing ? t('editExpenseTitle') : t('addExpenseTitle');
             if (mobileSubmitText) mobileSubmitText.textContent = isEditing ? t('updateExpenseBtn') : t('saveExpenseBtn');
         }
