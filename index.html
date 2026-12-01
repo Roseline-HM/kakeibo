@@ -335,10 +335,17 @@
             
             <!-- Left Column: Add Expense & Reflection -->
             <div id="leftColumnWrapper" class="lg:col-span-5 space-y-6">
-                <!-- New Expense Card (Desktop) -->
+                <!-- New / Edit Expense Card (Desktop) -->
                 <div id="desktopExpenseFormCard" class="hidden lg:block bg-white dark:bg-cardDark rounded-3xl p-6 border border-stoneBorder dark:border-borderDark shadow-2xs">
-                    <span data-i18n="step2Tag" class="text-xs font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400">02 • Saisie consciente</span>
-                    <h3 data-i18n="addExpenseTitle" class="font-serif text-xl font-bold text-sumi dark:text-white mt-0.5 mb-4">Inscrire une dépense</h3>
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span id="desktopFormTag" data-i18n="step2Tag" class="text-xs font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400">02 • Saisie consciente</span>
+                            <h3 id="desktopFormTitle" data-i18n="addExpenseTitle" class="font-serif text-xl font-bold text-sumi dark:text-white mt-0.5 mb-4">Inscrire une dépense</h3>
+                        </div>
+                        <button type="button" id="cancelDesktopEditBtn" class="hidden text-xs font-semibold text-slateJP hover:text-sumi dark:hover:text-white px-3 py-1.5 rounded-xl bg-washi dark:bg-washiDark transition">
+                            <span data-i18n="cancelBtn">Annuler</span>
+                        </button>
+                    </div>
 
                     <form id="expenseForm" class="space-y-4">
                         <div class="grid grid-cols-2 gap-3">
@@ -410,9 +417,13 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="w-full py-3.5 px-4 bg-sumi dark:bg-indigoJP hover:bg-indigoJP dark:hover:bg-blue-600 text-white font-semibold text-sm rounded-2xl shadow-sm transition flex items-center justify-center gap-2">
-                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                            <span data-i18n="submitExpenseBtn">Inscrire dans le carnet</span>
+                        <button type="submit" id="desktopSubmitExpenseBtn" class="w-full py-3.5 px-4 bg-sumi dark:bg-indigoJP hover:bg-indigoJP dark:hover:bg-blue-600 text-white font-semibold text-sm rounded-2xl shadow-sm transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="16"></line>
+                                <line x1="8" y1="12" x2="16" y2="12"></line>
+                            </svg>
+                            <span id="desktopSubmitExpenseText" data-i18n="submitExpenseBtn">Inscrire dans le carnet</span>
                         </button>
                     </form>
                 </div>
@@ -576,18 +587,21 @@
         </div>
     </nav>
 
-    <!-- Mobile Bottom Sheet: Quick Add Expense -->
+    <!-- Mobile Bottom Sheet: Quick Add / Edit Expense -->
     <div id="mobileAddSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-sumi/60 backdrop-blur-xs lg:hidden">
         <div id="mobileSheetBackdrop" class="flex-1"></div>
         <div class="bg-white dark:bg-cardDark rounded-t-3xl border-t border-stoneBorder dark:border-borderDark p-5 pb-8 shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto">
             <div class="w-10 h-1 bg-stoneBorder dark:bg-borderDark rounded-full mx-auto mb-4"></div>
             <div class="flex items-center justify-between mb-4">
                 <div>
-                    <span data-i18n="newEntryTag" class="text-[11px] font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400">Nouvelle entrée</span>
-                    <h3 data-i18n="addExpenseTitle" class="font-serif text-lg font-bold text-sumi dark:text-white">Inscrire une dépense</h3>
+                    <span id="mobileSheetTag" data-i18n="newEntryTag" class="text-[11px] font-bold uppercase tracking-widest text-indigoJP dark:text-blue-400">Nouvelle entrée</span>
+                    <h3 id="mobileSheetTitle" data-i18n="addExpenseTitle" class="font-serif text-lg font-bold text-sumi dark:text-white">Inscrire une dépense</h3>
                 </div>
                 <button id="closeMobileSheetBtn" class="p-2 rounded-2xl bg-washi dark:bg-washiDark text-slateJP hover:text-sumi dark:hover:text-white">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                 </button>
             </div>
 
@@ -648,9 +662,12 @@
                     </div>
                 </div>
 
-                <button type="submit" class="w-full py-3.5 px-4 bg-indigoJP active:scale-[0.99] text-white font-semibold text-sm rounded-2xl shadow-md transition flex items-center justify-center gap-2">
-                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                    <span data-i18n="saveExpenseBtn">Enregistrer la dépense</span>
+                <button type="submit" id="mobileSubmitExpenseBtn" class="w-full py-3.5 px-4 bg-indigoJP active:scale-[0.99] text-white font-semibold text-sm rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <span id="mobileSubmitExpenseText" data-i18n="saveExpenseBtn">Enregistrer la dépense</span>
                 </button>
             </form>
         </div>
@@ -745,7 +762,11 @@
                 remainingLabel: 'Restant',
                 step2Tag: '02 • Saisie consciente',
                 newEntryTag: 'Nouvelle entrée',
+                editEntryTag: 'Modifier l\'entrée',
                 addExpenseTitle: 'Inscrire une dépense',
+                editExpenseTitle: 'Modifier une dépense',
+                editBtnLabel: 'Modifier',
+                deleteBtnLabel: 'Supprimer',
                 amountLabel: 'Montant',
                 dateLabel: 'Date',
                 descLabel: 'Description',
@@ -761,6 +782,7 @@
                 pillarExtraDesc: 'Cadeaux, réparations',
                 submitExpenseBtn: 'Inscrire dans le carnet',
                 saveExpenseBtn: 'Enregistrer la dépense',
+                updateExpenseBtn: 'Mettre à jour la dépense',
                 step3Tag: '03 • Bilan introspectif',
                 reflectionTitle: 'Réflexions du mois',
                 saveBtn: 'Enregistrer',
@@ -790,6 +812,7 @@
                 cancelBtn: 'Annuler',
                 toastInvalid: 'Veuillez remplir tous les champs correctement.',
                 toastAdded: 'Dépense ajoutée au carnet',
+                toastUpdated: 'Dépense mise à jour',
                 toastDeleted: 'Dépense supprimée',
                 toastReflectionSaved: 'Réflexions enregistrées',
                 toastReset: 'Carnet réinitialisé à vide',
@@ -822,7 +845,11 @@
                 remainingLabel: 'Remaining',
                 step2Tag: '02 • Mindful Entry',
                 newEntryTag: 'New entry',
+                editEntryTag: 'Edit entry',
                 addExpenseTitle: 'Log an expense',
+                editExpenseTitle: 'Edit expense',
+                editBtnLabel: 'Edit',
+                deleteBtnLabel: 'Delete',
                 amountLabel: 'Amount',
                 dateLabel: 'Date',
                 descLabel: 'Description',
@@ -838,6 +865,7 @@
                 pillarExtraDesc: 'Gifts, repairs, emergencies',
                 submitExpenseBtn: 'Add to ledger',
                 saveExpenseBtn: 'Save expense',
+                updateExpenseBtn: 'Update expense',
                 step3Tag: '03 • Mindful Review',
                 reflectionTitle: 'Monthly reflections',
                 saveBtn: 'Save',
@@ -867,6 +895,7 @@
                 cancelBtn: 'Cancel',
                 toastInvalid: 'Please fill in all fields properly.',
                 toastAdded: 'Expense added to ledger',
+                toastUpdated: 'Expense updated',
                 toastDeleted: 'Expense deleted',
                 toastReflectionSaved: 'Reflections saved',
                 toastReset: 'Ledger cleared',
@@ -899,7 +928,11 @@
                 remainingLabel: '残り',
                 step2Tag: '02 • 支出の記録',
                 newEntryTag: '新規入力',
+                editEntryTag: '記録の編集',
                 addExpenseTitle: '支出を記録する',
+                editExpenseTitle: '支出を編集する',
+                editBtnLabel: '編集',
+                deleteBtnLabel: '削除',
                 amountLabel: '金額',
                 dateLabel: '日付',
                 descLabel: '内容',
@@ -915,6 +948,7 @@
                 pillarExtraDesc: '交際費・ギフト・急な出費',
                 submitExpenseBtn: '家計簿に記録する',
                 saveExpenseBtn: '支出を保存',
+                updateExpenseBtn: '支出を更新する',
                 step3Tag: '03 • 今月の振り返り',
                 reflectionTitle: '月末のふりかえり',
                 saveBtn: '保存',
@@ -944,6 +978,7 @@
                 cancelBtn: 'キャンセル',
                 toastInvalid: 'すべての項目を正しく入力してください。',
                 toastAdded: '家計簿に記録しました',
+                toastUpdated: '支出を更新しました',
                 toastDeleted: '支出を削除しました',
                 toastReflectionSaved: '振り返りを保存しました',
                 toastReset: '今月のデータをリセットしました',
@@ -976,7 +1011,11 @@
                 remainingLabel: 'Restante',
                 step2Tag: '02 • Registro consciente',
                 newEntryTag: 'Nueva entrada',
+                editEntryTag: 'Editar entrada',
                 addExpenseTitle: 'Registrar un gasto',
+                editExpenseTitle: 'Modificar un gasto',
+                editBtnLabel: 'Editar',
+                deleteBtnLabel: 'Eliminar',
                 amountLabel: 'Importe',
                 dateLabel: 'Fecha',
                 descLabel: 'Descripción',
@@ -992,6 +1031,7 @@
                 pillarExtraDesc: 'Regalos, reparaciones',
                 submitExpenseBtn: 'Añadir al cuaderno',
                 saveExpenseBtn: 'Guardar gasto',
+                updateExpenseBtn: 'Actualizar gasto',
                 step3Tag: '03 • Balance introspectivo',
                 reflectionTitle: 'Reflexiones del mes',
                 saveBtn: 'Guardar',
@@ -1021,6 +1061,7 @@
                 cancelBtn: 'Cancelar',
                 toastInvalid: 'Por favor, rellena todos los campos correctamente.',
                 toastAdded: 'Gasto añadido al cuaderno',
+                toastUpdated: 'Gasto actualizado',
                 toastDeleted: 'Gasto eliminado',
                 toastReflectionSaved: 'Reflexiones guardadas',
                 toastReset: 'Cuaderno vaciado',
@@ -1053,7 +1094,11 @@
                 remainingLabel: 'Verbleibend',
                 step2Tag: '02 • Bewusste Erfassung',
                 newEntryTag: 'Neuer Eintrag',
+                editEntryTag: 'Eintrag bearbeiten',
                 addExpenseTitle: 'Ausgabe eintragen',
+                editExpenseTitle: 'Ausgabe bearbeiten',
+                editBtnLabel: 'Bearbeiten',
+                deleteBtnLabel: 'Löschen',
                 amountLabel: 'Betrag',
                 dateLabel: 'Datum',
                 descLabel: 'Beschreibung',
@@ -1069,6 +1114,7 @@
                 pillarExtraDesc: 'Geschenke, Reparaturen',
                 submitExpenseBtn: 'Ins Haushaltsbuch eintragen',
                 saveExpenseBtn: 'Ausgabe speichern',
+                updateExpenseBtn: 'Ausgabe aktualisieren',
                 step3Tag: '03 • Monatsrückblick',
                 reflectionTitle: 'Reflexion des Monats',
                 saveBtn: 'Speichern',
@@ -1098,6 +1144,7 @@
                 cancelBtn: 'Abbrechen',
                 toastInvalid: 'Bitte füllen Sie alle Felder korrekt aus.',
                 toastAdded: 'Ausgabe hinzugefügt',
+                toastUpdated: 'Ausgabe aktualisiert',
                 toastDeleted: 'Ausgabe gelöscht',
                 toastReflectionSaved: 'Reflexion gespeichert',
                 toastReset: 'Monat zurückgesetzt',
@@ -1130,7 +1177,11 @@
                 remainingLabel: 'Restante',
                 step2Tag: '02 • Registro consciente',
                 newEntryTag: 'Novo lançamento',
+                editEntryTag: 'Editar lançamento',
                 addExpenseTitle: 'Registrar despesa',
+                editExpenseTitle: 'Modificar despesa',
+                editBtnLabel: 'Editar',
+                deleteBtnLabel: 'Excluir',
                 amountLabel: 'Valor',
                 dateLabel: 'Data',
                 descLabel: 'Descrição',
@@ -1146,6 +1197,7 @@
                 pillarExtraDesc: 'Presentes, reparos',
                 submitExpenseBtn: 'Adicionar ao caderno',
                 saveExpenseBtn: 'Salvar despesa',
+                updateExpenseBtn: 'Atualizar despesa',
                 step3Tag: '03 • Balanço introspectivo',
                 reflectionTitle: 'Reflexões do mês',
                 saveBtn: 'Salvar',
@@ -1175,6 +1227,7 @@
                 cancelBtn: 'Cancelar',
                 toastInvalid: 'Por favor, preencha todos os campos corretamente.',
                 toastAdded: 'Despesa adicionada ao caderno',
+                toastUpdated: 'Despesa atualizada',
                 toastDeleted: 'Despesa removida',
                 toastReflectionSaved: 'Reflexões salvas',
                 toastReset: 'Caderno zerado',
@@ -1207,7 +1260,11 @@
                 remainingLabel: '剩余',
                 step2Tag: '02 • 正念记账',
                 newEntryTag: '新增记录',
+                editEntryTag: '修改记录',
                 addExpenseTitle: '记录一笔支出',
+                editExpenseTitle: '修改支出记录',
+                editBtnLabel: '修改',
+                deleteBtnLabel: '删除',
                 amountLabel: '金额',
                 dateLabel: '日期',
                 descLabel: '备注说明',
@@ -1223,6 +1280,7 @@
                 pillarExtraDesc: '人情礼金、维修、突发开支',
                 submitExpenseBtn: '记入账本',
                 saveExpenseBtn: '保存支出',
+                updateExpenseBtn: '更新支出',
                 step3Tag: '03 • 月末复盘反思',
                 reflectionTitle: '本月消费反思',
                 saveBtn: '保存',
@@ -1252,6 +1310,7 @@
                 cancelBtn: '取消',
                 toastInvalid: '请完整并正确填写所有内容。',
                 toastAdded: '支出已记入账本',
+                toastUpdated: '支出已更新',
                 toastDeleted: '支出已删除',
                 toastReflectionSaved: '月度反思已保存',
                 toastReset: '本月账本已清空',
@@ -1285,7 +1344,11 @@
                 remainingLabel: 'المتبقي',
                 step2Tag: '02 • تسجيل واعٍ',
                 newEntryTag: 'إدخال جديد',
+                editEntryTag: 'تعديل الإدخال',
                 addExpenseTitle: 'تسجيل مصروف',
+                editExpenseTitle: 'تعديل المصروف',
+                editBtnLabel: 'تعديل',
+                deleteBtnLabel: 'حذف',
                 amountLabel: 'المبلغ',
                 dateLabel: 'التاريخ',
                 descLabel: 'الوصف',
@@ -1301,6 +1364,7 @@
                 pillarExtraDesc: 'الهدايا، الإصلاحات',
                 submitExpenseBtn: 'إضافة إلى الدفتر',
                 saveExpenseBtn: 'حفظ المصروف',
+                updateExpenseBtn: 'تحديث المصروف',
                 step3Tag: '03 • مراجعة الشهر',
                 reflectionTitle: 'تأملات الشهر',
                 saveBtn: 'حفظ',
@@ -1330,6 +1394,7 @@
                 cancelBtn: 'إلغاء',
                 toastInvalid: 'يرجى ملء جميع الحقول بشكل صحيح.',
                 toastAdded: 'تمت إضافة المصروف إلى الدفتر',
+                toastUpdated: 'تم تحديث المصروف',
                 toastDeleted: 'تم حذف المصروف',
                 toastReflectionSaved: 'تم حفظ التأملات',
                 toastReset: 'تم مسح بيانات الشهر',
@@ -1362,7 +1427,11 @@
                 remainingLabel: 'คงเหลือ',
                 step2Tag: '02 • บันทึกอย่างมีสติ',
                 newEntryTag: 'รายการใหม่',
+                editEntryTag: 'แก้ไขรายการ',
                 addExpenseTitle: 'บันทึกรายจ่าย',
+                editExpenseTitle: 'แก้ไขรายจ่าย',
+                editBtnLabel: 'แก้ไข',
+                deleteBtnLabel: 'ลบ',
                 amountLabel: 'จำนวนเงิน',
                 dateLabel: 'วันที่',
                 descLabel: 'รายละเอียด',
@@ -1378,6 +1447,7 @@
                 pillarExtraDesc: 'ของขวัญ ค่าซ่อมแซม',
                 submitExpenseBtn: 'บันทึกลงสมุด',
                 saveExpenseBtn: 'บันทึกรายจ่าย',
+                updateExpenseBtn: 'อัปเดตรายจ่าย',
                 step3Tag: '03 • ทบทวนประจำเดือน',
                 reflectionTitle: 'บททบทวนประจำเดือน',
                 saveBtn: 'บันทึก',
@@ -1407,6 +1477,7 @@
                 cancelBtn: 'ยกเลิก',
                 toastInvalid: 'กรุณากรอกข้อมูลให้ครบถ้วนและถูกต้อง',
                 toastAdded: 'บันทึกรายจ่ายเรียบร้อยแล้ว',
+                toastUpdated: 'อัปเดตรายจ่ายเรียบร้อยแล้ว',
                 toastDeleted: 'ลบรายการเรียบร้อยแล้ว',
                 toastReflectionSaved: 'บันทึกบททบทวนแล้ว',
                 toastReset: 'ล้างข้อมูลเดือนนี้แล้ว',
@@ -1432,6 +1503,7 @@
         let currentCurrency = 'EUR';
         let appData = {};
         let lastSelectedDate = '';
+        let editingExpenseId = null;
 
         function t(key) {
             return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.fr[key] || key;
@@ -1482,10 +1554,52 @@
                 el.textContent = t(key);
             });
 
+            updateExpenseFormModeUI();
+
             document.getElementById('expDesc').placeholder = t('descPlaceholder');
             document.getElementById('mobExpDesc').placeholder = t('descPlaceholder');
             document.getElementById('reflectionGood').placeholder = t('reflectionQ1Placeholder');
             document.getElementById('reflectionImprove').placeholder = t('reflectionQ2Placeholder');
+        }
+
+        function updateExpenseFormModeUI() {
+            const isEditing = Boolean(editingExpenseId);
+
+            const desktopTag = document.getElementById('desktopFormTag');
+            const desktopTitle = document.getElementById('desktopFormTitle');
+            const desktopSubmitText = document.getElementById('desktopSubmitExpenseText');
+            const cancelDesktopEditBtn = document.getElementById('cancelDesktopEditBtn');
+
+            if (desktopTag) desktopTag.textContent = isEditing ? t('editEntryTag') : t('step2Tag');
+            if (desktopTitle) desktopTitle.textContent = isEditing ? t('editExpenseTitle') : t('addExpenseTitle');
+            if (desktopSubmitText) desktopSubmitText.textContent = isEditing ? t('updateExpenseBtn') : t('submitExpenseBtn');
+            if (cancelDesktopEditBtn) {
+                cancelDesktopEditBtn.classList.toggle('hidden', !isEditing);
+            }
+
+            const mobileTag = document.getElementById('mobileSheetTag');
+            const mobileTitle = document.getElementById('mobileSheetTitle');
+            const mobileSubmitText = document.getElementById('mobileSubmitExpenseText');
+
+            if (mobileTag) mobileTag.textContent = isEditing ? t('editEntryTag') : t('newEntryTag');
+            if (mobileTitle) mobileTitle.textContent = isEditing ? t('editExpenseTitle') : t('addExpenseTitle');
+            if (mobileSubmitText) mobileSubmitText.textContent = isEditing ? t('updateExpenseBtn') : t('saveExpenseBtn');
+        }
+
+        function resetExpenseFormState() {
+            editingExpenseId = null;
+            document.getElementById('expAmount').value = '';
+            document.getElementById('expDesc').value = '';
+            document.getElementById('mobExpAmount').value = '';
+            document.getElementById('mobExpDesc').value = '';
+
+            const defaultDesktopRadio = document.querySelector('input[name="pillar"][value="needs"]');
+            if (defaultDesktopRadio) defaultDesktopRadio.checked = true;
+            const defaultMobileRadio = document.querySelector('input[name="mobPillar"][value="needs"]');
+            if (defaultMobileRadio) defaultMobileRadio.checked = true;
+
+            updateExpenseFormModeUI();
+            renderAll();
         }
 
         document.getElementById('langSelector').addEventListener('change', (e) => {
@@ -1575,7 +1689,7 @@
             }, 3000);
         }
 
-        // --- Default / Empty Month Data (Ready for Production / Google Play) ---
+        // --- Default / Empty Month Data ---
         function createEmptyMonthData() {
             return {
                 income: 0,
@@ -1613,11 +1727,13 @@
             }
         }
 
-        function getCurrentMonthData() {
-            const key = getMonthKey(currentYear, currentMonth);
+        function getMonthDataByKey(key) {
             if (!appData[key]) {
-                const prevMonth = currentMonth === 0 ? 11 : currentMonth - 1;
-                const prevYear = currentMonth === 0 ? currentYear - 1 : currentYear;
+                const [yStr, mStr] = key.split('-');
+                const y = parseInt(yStr, 10);
+                const m = parseInt(mStr, 10) - 1;
+                const prevMonth = m === 0 ? 11 : m - 1;
+                const prevYear = m === 0 ? y - 1 : y;
                 const prevData = appData[getMonthKey(prevYear, prevMonth)];
 
                 appData[key] = {
@@ -1633,6 +1749,10 @@
             return appData[key];
         }
 
+        function getCurrentMonthData() {
+            return getMonthDataByKey(getMonthKey(currentYear, currentMonth));
+        }
+
         // --- UI Rendering ---
         function renderAll() {
             const data = getCurrentMonthData();
@@ -1644,20 +1764,22 @@
             if (yearBadgeEl) yearBadgeEl.textContent = String(currentYear);
             document.getElementById('modalMonthSubtitle').textContent = monthLabel;
 
-            const currentMonthPrefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
-            let targetDateStr = '';
+            if (!editingExpenseId) {
+                const currentMonthPrefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
+                let targetDateStr = '';
 
-            if (lastSelectedDate && lastSelectedDate.startsWith(currentMonthPrefix)) {
-                targetDateStr = lastSelectedDate;
-            } else {
-                const defaultDay = new Date().getDate();
-                const maxDay = new Date(currentYear, currentMonth + 1, 0).getDate();
-                const safeDay = String(Math.min(defaultDay, maxDay)).padStart(2, '0');
-                targetDateStr = `${currentMonthPrefix}-${safeDay}`;
+                if (lastSelectedDate && lastSelectedDate.startsWith(currentMonthPrefix)) {
+                    targetDateStr = lastSelectedDate;
+                } else {
+                    const defaultDay = new Date().getDate();
+                    const maxDay = new Date(currentYear, currentMonth + 1, 0).getDate();
+                    const safeDay = String(Math.min(defaultDay, maxDay)).padStart(2, '0');
+                    targetDateStr = `${currentMonthPrefix}-${safeDay}`;
+                }
+
+                document.getElementById('expDate').value = targetDateStr;
+                document.getElementById('mobExpDate').value = targetDateStr;
             }
-
-            document.getElementById('expDate').value = targetDateStr;
-            document.getElementById('mobExpDate').value = targetDateStr;
 
             // 1. Calculate Equation
             const totalFixed = data.fixedExpenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
@@ -1786,9 +1908,11 @@
                     day: '2-digit',
                     month: 'short'
                 });
+                const isBeingEdited = editingExpenseId === exp.id;
+                const rowHighlight = isBeingEdited ? 'bg-indigoJP/5 dark:bg-indigoJP/15 ring-1 ring-indigoJP/30' : '';
 
                 return `
-                    <div class="py-3.5 flex items-center justify-between gap-3 group hover:bg-washi/60 dark:hover:bg-washiDark/60 px-2.5 rounded-2xl transition">
+                    <div class="py-3.5 flex items-center justify-between gap-3 group hover:bg-washi/60 dark:hover:bg-washiDark/60 px-2.5 rounded-2xl transition ${rowHighlight}">
                         <div class="flex items-center gap-3 min-w-0">
                             <span class="w-2.5 h-2.5 rounded-full ${meta.color} shrink-0"></span>
                             <div class="min-w-0">
@@ -1799,10 +1923,22 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="flex items-center gap-3 shrink-0">
-                            <span class="text-sm font-bold text-sumi dark:text-white tabular-nums">${formatCurrency(exp.amount)}</span>
-                            <button onclick="deleteExpense('${exp.id}')" class="p-2 text-slateJP hover:text-terracotta rounded-xl hover:bg-terracotta/10 transition opacity-80 lg:opacity-0 group-hover:opacity-100">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                            <span class="text-sm font-bold text-sumi dark:text-white tabular-nums mr-1">${formatCurrency(exp.amount)}</span>
+                            <button type="button" onclick="editExpense('${exp.id}')" aria-label="${t('editBtnLabel')}" title="${t('editBtnLabel')}" class="p-2 text-slateJP hover:text-indigoJP dark:hover:text-blue-400 rounded-xl hover:bg-indigoJP/10 transition">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                                    <path d="m15 5 4 4"></path>
+                                </svg>
+                            </button>
+                            <button type="button" onclick="deleteExpense('${exp.id}')" aria-label="${t('deleteBtnLabel')}" title="${t('deleteBtnLabel')}" class="p-2 text-slateJP hover:text-terracotta rounded-xl hover:bg-terracotta/10 transition">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 6h18"></path>
+                                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                                </svg>
                             </button>
                         </div>
                     </div>
@@ -1817,16 +1953,49 @@
         }
 
         // --- Actions & Event Handlers ---
-        function handleAddExpense(amount, date, desc, pillar) {
+        function handleSaveExpense(amount, date, desc, pillar) {
             if (!amount || amount <= 0 || !desc || !date) {
                 showToast(t('toastInvalid'), 'error');
                 return false;
             }
 
             lastSelectedDate = date;
+            const currentData = getCurrentMonthData();
+            const targetMonthKey = date.slice(0, 7);
+            const currentMonthKey = getMonthKey(currentYear, currentMonth);
 
-            const data = getCurrentMonthData();
-            data.expenses.push({
+            if (editingExpenseId) {
+                const existingIndex = currentData.expenses.findIndex(e => e.id === editingExpenseId);
+                if (existingIndex !== -1) {
+                    const updatedItem = {
+                        ...currentData.expenses[existingIndex],
+                        amount,
+                        date,
+                        desc,
+                        pillar
+                    };
+
+                    if (targetMonthKey === currentMonthKey) {
+                        currentData.expenses[existingIndex] = updatedItem;
+                    } else {
+                        currentData.expenses.splice(existingIndex, 1);
+                        const targetData = getMonthDataByKey(targetMonthKey);
+                        targetData.expenses.push(updatedItem);
+                    }
+                }
+                editingExpenseId = null;
+                saveData();
+                updateExpenseFormModeUI();
+                renderAll();
+                showToast(t('toastUpdated'));
+                return true;
+            }
+
+            const targetData = targetMonthKey === currentMonthKey
+                ? currentData
+                : getMonthDataByKey(targetMonthKey);
+
+            targetData.expenses.push({
                 id: 'exp_' + Date.now(),
                 amount,
                 date,
@@ -1840,6 +2009,41 @@
             return true;
         }
 
+        window.editExpense = function(id) {
+            const data = getCurrentMonthData();
+            const expense = data.expenses.find(e => e.id === id);
+            if (!expense) return;
+
+            editingExpenseId = id;
+            updateExpenseFormModeUI();
+
+            // Pre-fill desktop form
+            document.getElementById('expAmount').value = expense.amount;
+            document.getElementById('expDate').value = expense.date;
+            document.getElementById('expDesc').value = expense.desc;
+            const desktopRadio = document.querySelector(`input[name="pillar"][value="${expense.pillar}"]`);
+            if (desktopRadio) desktopRadio.checked = true;
+
+            // Pre-fill mobile sheet
+            document.getElementById('mobExpAmount').value = expense.amount;
+            document.getElementById('mobExpDate').value = expense.date;
+            document.getElementById('mobExpDesc').value = expense.desc;
+            const mobileRadio = document.querySelector(`input[name="mobPillar"][value="${expense.pillar}"]`);
+            if (mobileRadio) mobileRadio.checked = true;
+
+            renderExpenseList(data.expenses);
+
+            if (window.innerWidth < 1024) {
+                openMobileAddSheet(true);
+            } else {
+                const formCard = document.getElementById('desktopExpenseFormCard');
+                if (formCard) {
+                    formCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                document.getElementById('expAmount').focus();
+            }
+        };
+
         document.getElementById('expDate').addEventListener('change', (e) => {
             lastSelectedDate = e.target.value;
             document.getElementById('mobExpDate').value = e.target.value;
@@ -1851,12 +2055,20 @@
         });
 
         window.deleteExpense = function(id) {
+            if (editingExpenseId === id) {
+                editingExpenseId = null;
+                updateExpenseFormModeUI();
+            }
             const data = getCurrentMonthData();
             data.expenses = data.expenses.filter(e => e.id !== id);
             saveData();
             renderAll();
             showToast(t('toastDeleted'));
         };
+
+        document.getElementById('cancelDesktopEditBtn').addEventListener('click', () => {
+            resetExpenseFormState();
+        });
 
         document.getElementById('expenseForm').addEventListener('submit', (e) => {
             e.preventDefault();
@@ -1865,7 +2077,7 @@
             const desc = document.getElementById('expDesc').value.trim();
             const pillar = document.querySelector('input[name="pillar"]:checked').value;
 
-            if (handleAddExpense(amount, date, desc, pillar)) {
+            if (handleSaveExpense(amount, date, desc, pillar)) {
                 document.getElementById('expAmount').value = '';
                 document.getElementById('expDesc').value = '';
             }
@@ -1873,7 +2085,11 @@
 
         const mobileAddSheet = document.getElementById('mobileAddSheet');
 
-        function openMobileAddSheet() {
+        function openMobileAddSheet(isEdit = false) {
+            if (!isEdit && editingExpenseId) {
+                resetExpenseFormState();
+            }
+            updateExpenseFormModeUI();
             mobileAddSheet.classList.remove('hidden');
             mobileAddSheet.classList.add('flex');
             setTimeout(() => document.getElementById('mobExpAmount').focus(), 100);
@@ -1882,9 +2098,12 @@
         function closeMobileAddSheet() {
             mobileAddSheet.classList.add('hidden');
             mobileAddSheet.classList.remove('flex');
+            if (editingExpenseId) {
+                resetExpenseFormState();
+            }
         }
 
-        document.getElementById('openMobileAddSheetBtn').addEventListener('click', openMobileAddSheet);
+        document.getElementById('openMobileAddSheetBtn').addEventListener('click', () => openMobileAddSheet(false));
         document.getElementById('closeMobileSheetBtn').addEventListener('click', closeMobileAddSheet);
         document.getElementById('mobileSheetBackdrop').addEventListener('click', closeMobileAddSheet);
 
@@ -1895,7 +2114,7 @@
             const desc = document.getElementById('mobExpDesc').value.trim();
             const pillar = document.querySelector('input[name="mobPillar"]:checked').value;
 
-            if (handleAddExpense(amount, date, desc, pillar)) {
+            if (handleSaveExpense(amount, date, desc, pillar)) {
                 document.getElementById('mobExpAmount').value = '';
                 document.getElementById('mobExpDesc').value = '';
                 closeMobileAddSheet();
@@ -1937,6 +2156,10 @@
         });
 
         function goToPrevMonth() {
+            if (editingExpenseId) {
+                editingExpenseId = null;
+                updateExpenseFormModeUI();
+            }
             if (currentMonth === 0) {
                 currentMonth = 11;
                 currentYear--;
@@ -1947,6 +2170,10 @@
         }
 
         function goToNextMonth() {
+            if (editingExpenseId) {
+                editingExpenseId = null;
+                updateExpenseFormModeUI();
+            }
             if (currentMonth === 11) {
                 currentMonth = 0;
                 currentYear++;
@@ -2005,14 +2232,14 @@
                 <input type="number" step="0.01" min="0" placeholder="0.00" value="${amount}" required
                     class="fixed-amount w-28 px-3.5 py-2.5 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/50 dark:bg-washiDark text-xs font-bold tabular-nums focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-indigoJP">
                 <button type="button" class="remove-fixed-btn p-2 text-slateJP hover:text-terracotta rounded-xl transition">
-                    <i data-lucide="x" class="w-4 h-4"></i>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                 </button>
             `;
             row.querySelector('.remove-fixed-btn').addEventListener('click', () => row.remove());
             fixedItemsContainer.appendChild(row);
-            if (window.lucide) {
-                lucide.createIcons();
-            }
         }
 
         function openBudgetModal() {
