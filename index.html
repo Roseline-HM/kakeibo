@@ -1431,6 +1431,7 @@
         let currentLang = 'fr';
         let currentCurrency = 'EUR';
         let appData = {};
+        let lastSelectedDate = '';
 
         function t(key) {
             return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.fr[key] || key;
@@ -1643,12 +1644,20 @@
             if (yearBadgeEl) yearBadgeEl.textContent = String(currentYear);
             document.getElementById('modalMonthSubtitle').textContent = monthLabel;
 
-            const defaultDay = new Date().getDate();
-            const maxDay = new Date(currentYear, currentMonth + 1, 0).getDate();
-            const safeDay = String(Math.min(defaultDay, maxDay)).padStart(2, '0');
-            const defaultDateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${safeDay}`;
-            document.getElementById('expDate').value = defaultDateStr;
-            document.getElementById('mobExpDate').value = defaultDateStr;
+            const currentMonthPrefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
+            let targetDateStr = '';
+
+            if (lastSelectedDate && lastSelectedDate.startsWith(currentMonthPrefix)) {
+                targetDateStr = lastSelectedDate;
+            } else {
+                const defaultDay = new Date().getDate();
+                const maxDay = new Date(currentYear, currentMonth + 1, 0).getDate();
+                const safeDay = String(Math.min(defaultDay, maxDay)).padStart(2, '0');
+                targetDateStr = `${currentMonthPrefix}-${safeDay}`;
+            }
+
+            document.getElementById('expDate').value = targetDateStr;
+            document.getElementById('mobExpDate').value = targetDateStr;
 
             // 1. Calculate Equation
             const totalFixed = data.fixedExpenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
@@ -1814,6 +1823,8 @@
                 return false;
             }
 
+            lastSelectedDate = date;
+
             const data = getCurrentMonthData();
             data.expenses.push({
                 id: 'exp_' + Date.now(),
@@ -1828,6 +1839,16 @@
             showToast(t('toastAdded'));
             return true;
         }
+
+        document.getElementById('expDate').addEventListener('change', (e) => {
+            lastSelectedDate = e.target.value;
+            document.getElementById('mobExpDate').value = e.target.value;
+        });
+
+        document.getElementById('mobExpDate').addEventListener('change', (e) => {
+            lastSelectedDate = e.target.value;
+            document.getElementById('expDate').value = e.target.value;
+        });
 
         window.deleteExpense = function(id) {
             const data = getCurrentMonthData();
