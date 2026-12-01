@@ -992,7 +992,7 @@
                 toastReset: 'Carnet réinitialisé à vide',
                 toastCsv: 'Export CSV téléchargé',
                 toastBudgetSaved: 'Configuration mensuelle mise à jour',
-                proVersionBtn: 'Passez à Kakeibō Pro',
+                proVersionBtn: 'Passer à Kakeibō Pro',
                 proModalTitle: 'Kakeibō Pro',
                 proModalDesc: 'La version Kakeibō Pro arrive à grands pas. Plus de clarté et un meilleur suivi pour plus de sérénité.',
                 proModalOkBtn: 'D\'accord',
@@ -1002,7 +1002,7 @@
                 proNotifySending: 'Envoi...',
                 proNotifySuccess: 'Merci, votre adresse a bien été enregistrée. Pour être sûr de ne pas rater sa sortie, activez vos notifications.',
                 proNotifyError: 'Une erreur s\'est produite, impossible d\'envoyer les informations pour le moment. Activez votre connexion internet ou réessayez plus tard.',
-                proRgpdNote: 'Votre adresse sert uniquement à vous prévenir de l\'arrivée de Kakeibō Pro. Elle ne sera pas utilisée à des fins de revente ni à aucun autre usage. Assurez-vous d\'être connecté à internet. Vous pouvez demander sa suppression à tout moment.',
+                proRgpdNote: 'Votre adresse sert uniquement à vous prévenir de l\'arrivée de Kakeibō Pro. Elle ne sera pas utilisée à des fins de revente ni à aucun autre usage. Assurez-vous d\'être connecté(e) à internet. Vous pouvez demander sa suppression à tout moment.',
                 proBrowserNotifTitle: 'Kakeibō Pro',
                 proBrowserNotifBody: 'Votre inscription a bien été enregistrée. N\'oubliez pas d\'activer les notifications pour être prévenu(e) lors de sa sortie.'
             },
@@ -2682,7 +2682,6 @@
                     const successMsg = t('proNotifySuccess');
                     proNotifyFeedback.textContent = successMsg;
                     proNotifyFeedback.className = 'text-xs font-semibold rounded-2xl px-3.5 py-2.5 bg-matcha/15 text-emerald-700 dark:text-emerald-400';
-                    if (typeof showToast === 'function') showToast(successMsg);
                     triggerUserNotificationIfEnabled();
                 } catch (err) {
                     console.error('Erreur waitlist Pro:', err);
