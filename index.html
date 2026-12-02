@@ -643,24 +643,29 @@
     <footer class="border-t border-stoneBorder dark:border-borderDark bg-white/60 dark:bg-cardDark/40 py-5 mt-8 sm:mt-12">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slateJP dark:text-slate-400 text-center sm:text-left">
             <p data-i18n="footerNote">Méthode Kakeibō (家計簿) • Inspirée par Hani Motoko (1904) • Édition 2026 locale & privée.</p>
-            <div class="flex items-center gap-2">
-                <input type="file" id="importCsvInput" accept=".csv,text/csv" class="hidden">
-                <button id="importCsvBtn" type="button" class="inline-flex items-center gap-1.5 text-indigoJP dark:text-blue-400 hover:underline font-semibold p-2">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="17 8 12 3 7 8"></polyline>
-                        <line x1="12" y1="3" x2="12" y2="15"></line>
-                    </svg>
-                    <span>Importer un CSV</span>
-                </button>
-                <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 text-indigoJP dark:text-blue-400 hover:underline font-semibold p-2">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    <span data-i18n="exportCsvBtn">Exporter ce mois (CSV)</span>
-                </button>
+            <div class="flex flex-col items-center sm:items-end gap-1">
+                <div class="flex items-center gap-2">
+                    <input type="file" id="importCsvInput" accept=".csv,text/csv" class="hidden">
+                    <button id="importCsvBtn" type="button" class="inline-flex items-center gap-1.5 text-indigoJP dark:text-blue-400 hover:underline font-semibold p-2">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span>Importer un CSV</span>
+                    </button>
+                    <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 text-indigoJP dark:text-blue-400 hover:underline font-semibold p-2">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span data-i18n="exportCsvBtn">Exporter ce mois (CSV)</span>
+                    </button>
+                </div>
+                <a href="privacy.html" data-i18n="privacyLink" class="text-[11px] text-slateJP dark:text-slate-400 hover:text-indigoJP dark:hover:text-blue-400 hover:underline transition">
+                    Règles de confidentialité
+                </a>
             </div>
         </div>
     </footer>
@@ -991,6 +996,7 @@
                 emptyListSub: 'Ajoutez une entrée pour suivre votre équilibre.',
                 footerNote: 'Méthode Kakeibō (家計簿) • Inspirée par Hani Motoko (1904) • Édition 2026 locale & privée.',
                 exportCsvBtn: 'Exporter ce mois (CSV)',
+                privacyLink: 'Règles de confidentialité',
                 navLedger: 'Carnet',
                 navReview: 'Bilan',
                 modalTitle: 'Configuration du mois',
@@ -1087,6 +1093,7 @@
                 emptyListSub: 'Add an entry to track your balance.',
                 footerNote: 'Kakeibō Method (家計簿) • Inspired by Hani Motoko (1904) • 2026 local & private edition.',
                 exportCsvBtn: 'Export month (CSV)',
+                privacyLink: 'Privacy Policy',
                 navLedger: 'Ledger',
                 navReview: 'Review',
                 modalTitle: 'Monthly setup',
@@ -1183,6 +1190,7 @@
                 emptyListSub: '支出を追加してバランスを確認しましょう。',
                 footerNote: '家計簿メソッド (Kakeibō) • 羽仁もと子 (1904) • 2026 ローカル＆プライバシー重視版',
                 exportCsvBtn: 'CSVで書き出し',
+                privacyLink: 'プライバシーポリシー',
                 navLedger: '家計簿',
                 navReview: '振り返り',
                 modalTitle: '今月の予算設定',
@@ -1279,6 +1287,7 @@
                 emptyListSub: 'Añade un gasto para seguir tu equilibrio.',
                 footerNote: 'Método Kakeibō (家計簿) • Inspirado por Hani Motoko (1904) • Edición 2026 local y privada.',
                 exportCsvBtn: 'Exportar este mes (CSV)',
+                privacyLink: 'Política de privacidad',
                 navLedger: 'Cuaderno',
                 navReview: 'Balance',
                 modalTitle: 'Configuración del mes',
@@ -1375,6 +1384,7 @@
                 emptyListSub: 'Fügen Sie einen Eintrag hinzu, um Ihre Balance zu verfolgen.',
                 footerNote: 'Kakeibō-Methode (家計簿) • Inspiriert von Hani Motoko (1904) • 2026 lokal & privat.',
                 exportCsvBtn: 'Monat exportieren (CSV)',
+                privacyLink: 'Datenschutzerklärung',
                 navLedger: 'Buch',
                 navReview: 'Bilanz',
                 modalTitle: 'Monatseinrichtung',
@@ -1471,6 +1481,7 @@
                 emptyListSub: 'Adicione um lançamento para acompanhar seu saldo.',
                 footerNote: 'Método Kakeibō (家計簿) • Inspirado por Hani Motoko (1904) • Edição 2026 local e privada.',
                 exportCsvBtn: 'Exportar este mês (CSV)',
+                privacyLink: 'Política de privacidade',
                 navLedger: 'Caderno',
                 navReview: 'Balanço',
                 modalTitle: 'Configuração do mês',
@@ -1567,6 +1578,7 @@
                 emptyListSub: '添加一笔支出，开始追踪您的消费平衡。',
                 footerNote: 'Kakeibō 家计簿记账法 • 源自羽仁もと子 (1904) • 2026 本地隐私版',
                 exportCsvBtn: '导出本月账单 (CSV)',
+                privacyLink: '隐私政策',
                 navLedger: '账本',
                 navReview: '复盘',
                 modalTitle: '本月预算配置',
@@ -1664,6 +1676,7 @@
                 emptyListSub: 'أضف مصروفاً لمتابعة توازن ميزانيتك.',
                 footerNote: 'طريقة كاكيبو (家計簿) • مستوحاة من هاني موتوكو (1904) • إصدار 2026 محلي وخاص.',
                 exportCsvBtn: 'تصدير هذا الشهر (CSV)',
+                privacyLink: 'سياسة الخصوصية',
                 navLedger: 'الدفتر',
                 navReview: 'المراجعة',
                 modalTitle: 'إعدادات الشهر',
@@ -1760,6 +1773,7 @@
                 emptyListSub: 'เพิ่มรายการเพื่อติดตามสมดุลการใช้จ่ายของคุณ',
                 footerNote: 'วิธี Kakeibō (家計簿) • แรงบันดาลใจจาก ฮานิ โมโตโกะ (1904) • รุ่นปี 2026 ส่วนตัวและปลอดภัย',
                 exportCsvBtn: 'ส่งออกข้อมูลเดือนนี้ (CSV)',
+                privacyLink: 'นโยบายความเป็นส่วนตัว',
                 navLedger: 'สมุดบัญชี',
                 navReview: 'ทบทวน',
                 modalTitle: 'ตั้งค่าประจำเดือน',
