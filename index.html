@@ -20,8 +20,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -49,9 +47,26 @@
         }
     </script>
     <style>
+        html {
+            color-scheme: light;
+        }
+        html.dark {
+            color-scheme: dark;
+        }
         html, body {
             max-width: 100%;
             overflow-x: hidden;
+        }
+        input[type="date"] {
+            color-scheme: inherit;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0.85;
+            transition: opacity 0.15s ease;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
         }
         body {
             padding-bottom: calc(4rem + env(safe-area-inset-bottom));
@@ -106,12 +121,12 @@
                     </div>
                     <div class="min-w-0">
                         <div class="flex items-center gap-2 min-w-0">
-    <div class="flex items-baseline gap-1.5 min-w-0">
-        <h1 class="font-bold text-base sm:text-lg tracking-tight text-sumi dark:text-white leading-none truncate">Kakeibō</h1>
-        <span id="headerLiteLabel" class="text-xs sm:text-sm font-normal text-slateJP dark:text-slate-400 leading-none shrink-0">Lite</span>
-    </div>
-    <span id="headerYearBadge" class="hidden min-[380px]:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-indigoJP/10 dark:bg-indigoJP/25 text-indigoJP dark:text-blue-400 shrink-0"></span>
-</div>
+                            <div class="flex items-baseline gap-1.5 min-w-0">
+                                <h1 class="font-bold text-base sm:text-lg tracking-tight text-sumi dark:text-white leading-none truncate">Kakeibō</h1>
+                                <span id="headerLiteLabel" class="text-xs sm:text-sm font-normal text-slateJP dark:text-slate-400 leading-none shrink-0">Lite</span>
+                            </div>
+                            <span id="headerYearBadge" class="hidden min-[380px]:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-indigoJP/10 dark:bg-indigoJP/25 text-indigoJP dark:text-blue-400 shrink-0"></span>
+                        </div>
                         <p id="headerSubtitle" class="hidden sm:block text-[11px] text-slateJP dark:text-slate-400 mt-0.5 truncate">Clarté financière & pleine conscience</p>
                     </div>
                 </div>
@@ -659,7 +674,8 @@
     </footer>
 
     <!-- Mobile Bottom Navigation Bar (Safe-area aware) -->
-    <nav style="padding-bottom: 0.25rem;" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-cardDark/95 backdrop-blur-xl border-t border-stoneBorder dark:border-borderDark px-2 pt-1 shadow-[0_-8px_30px_rgba(0,0,0,0.08)]">        <div class="max-w-md mx-auto grid grid-cols-3 items-center">
+    <nav style="padding-bottom: 0.25rem;" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-cardDark/95 backdrop-blur-xl border-t border-stoneBorder dark:border-borderDark px-2 pt-1 shadow-[0_-8px_30px_rgba(0,0,0,0.08)]">
+        <div class="max-w-md mx-auto grid grid-cols-3 items-center">
             <button id="tabDashboardBtn" type="button" class="mobile-tab active flex flex-col items-center justify-center py-1.5 text-indigoJP dark:text-blue-400 font-bold transition">
                 <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="3" y="3" width="7" height="7" rx="1"></rect>
@@ -832,81 +848,81 @@
             </form>
         </div>
     </div>
-                <!-- Modal: Pro Version Coming Soon -->
-<div id="proModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sumi/50 backdrop-blur-xs p-4">
-    <div class="bg-white dark:bg-cardDark rounded-3xl max-w-md w-full border border-stoneBorder dark:border-borderDark shadow-2xl overflow-hidden">
-        <div class="px-6 py-4 border-b border-stoneBorder dark:border-borderDark flex items-center justify-between bg-washi/60 dark:bg-washiDark/60">
-            <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-amber-500/15 text-amber-600 dark:text-amber-400">PRO</span>
-                <h3 data-i18n="proModalTitle" class="font-serif font-bold text-lg text-sumi dark:text-white">Kakeibō Pro</h3>
+    <!-- Modal: Pro Version Coming Soon -->
+    <div id="proModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sumi/50 backdrop-blur-xs p-4">
+        <div class="bg-white dark:bg-cardDark rounded-3xl max-w-md w-full border border-stoneBorder dark:border-borderDark shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-stoneBorder dark:border-borderDark flex items-center justify-between bg-washi/60 dark:bg-washiDark/60">
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-amber-500/15 text-amber-600 dark:text-amber-400">PRO</span>
+                    <h3 data-i18n="proModalTitle" class="font-serif font-bold text-lg text-sumi dark:text-white">Kakeibō Pro</h3>
+                </div>
+                <button id="closeProModalBtn" type="button" class="p-2 rounded-xl text-slateJP hover:text-sumi dark:hover:text-white hover:bg-stoneBorder/50 transition" aria-label="Fermer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
             </div>
-            <button id="closeProModalBtn" type="button" class="p-2 rounded-xl text-slateJP hover:text-sumi dark:hover:text-white hover:bg-stoneBorder/50 transition" aria-label="Fermer">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-        </div>
 
-        <div class="p-6 space-y-4">
-            <p data-i18n="proModalDesc" class="text-sm text-slateJP dark:text-slate-300 leading-relaxed">
-                La version Kakeibō Pro arrive à grands pas. Plus de clarté et un meilleur suivi pour plus de sérénité.
-            </p>
-
-            <!-- Zone repliable : saisie e-mail + RGPD -->
-            <div id="proNotifyBox" class="hidden pt-3 border-t border-stoneBorder dark:border-borderDark space-y-3">
-                <form id="proNotifyForm" class="space-y-2.5">
-                    <label for="proNotifyEmail" data-i18n="proNotifyEmailLabel" class="block text-xs font-semibold text-sumi dark:text-slate-200">
-                        Votre adresse e-mail
-                    </label>
-                    <div class="flex items-center gap-2">
-                        <input
-                            type="email"
-                            id="proNotifyEmail"
-                            required
-                            placeholder="vous@exemple.fr"
-                            class="flex-1 px-3.5 py-2.5 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/60 dark:bg-washiDark focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-indigoJP text-sm text-sumi dark:text-white"
-                        >
-                        <button
-                            type="submit"
-                            id="proNotifySubmitBtn"
-                            data-i18n="proNotifySendBtn"
-                            class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-sumi dark:bg-indigoJP hover:bg-indigoJP dark:hover:bg-blue-600 text-white transition shrink-0"
-                        >
-                            Envoyer
-                        </button>
-                    </div>
-                </form>
-
-                <p data-i18n="proRgpdNote" class="text-[11px] text-slateJP dark:text-slate-400 leading-relaxed">
-                    Votre adresse sert uniquement à vous prévenir de l'arrivée de Kakeibō Pro. Aucune revente ni autre usage. Vous pouvez demander sa suppression à tout moment.
+            <div class="p-6 space-y-4">
+                <p data-i18n="proModalDesc" class="text-sm text-slateJP dark:text-slate-300 leading-relaxed">
+                    La version Kakeibō Pro arrive à grands pas. Plus de clarté et un meilleur suivi pour plus de sérénité.
                 </p>
 
-                <p id="proNotifyFeedback" class="hidden text-xs font-semibold rounded-2xl px-3.5 py-2.5"></p>
-            </div>
+                <!-- Zone repliable : saisie e-mail + RGPD -->
+                <div id="proNotifyBox" class="hidden pt-3 border-t border-stoneBorder dark:border-borderDark space-y-3">
+                    <form id="proNotifyForm" class="space-y-2.5">
+                        <label for="proNotifyEmail" data-i18n="proNotifyEmailLabel" class="block text-xs font-semibold text-sumi dark:text-slate-200">
+                            Votre adresse e-mail
+                        </label>
+                        <div class="flex items-center gap-2">
+                            <input
+                                type="email"
+                                id="proNotifyEmail"
+                                required
+                                placeholder="vous@exemple.fr"
+                                class="flex-1 px-3.5 py-2.5 rounded-2xl border border-stoneBorder dark:border-borderDark bg-washi/60 dark:bg-washiDark focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-indigoJP text-sm text-sumi dark:text-white"
+                            >
+                            <button
+                                type="submit"
+                                id="proNotifySubmitBtn"
+                                data-i18n="proNotifySendBtn"
+                                class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-sumi dark:bg-indigoJP hover:bg-indigoJP dark:hover:bg-blue-600 text-white transition shrink-0"
+                            >
+                                Envoyer
+                            </button>
+                        </div>
+                    </form>
 
-            <!-- Actions : lien "Me tenir informé" à gauche, bouton "D'accord" à droite -->
-            <div class="pt-2 flex items-center justify-between gap-4">
-                <button
-                    type="button"
-                    id="proNotifyToggleLink"
-                    data-i18n="proNotifyLink"
-                    class="text-xs font-medium text-slateJP dark:text-slate-400 hover:text-indigoJP dark:hover:text-blue-400 underline underline-offset-4 transition"
-                >
-                    Me tenir informé
-                </button>
-                <button
-                    id="okProModalBtn"
-                    type="button"
-                    data-i18n="proModalOkBtn"
-                    class="px-5 py-2.5 rounded-2xl text-xs font-bold bg-matcha hover:bg-emerald-600 text-white shadow-sm transition shrink-0"
-                >
-                    D'accord
-                </button>
+                    <p data-i18n="proRgpdNote" class="text-[11px] text-slateJP dark:text-slate-400 leading-relaxed">
+                        Votre adresse sert uniquement à vous prévenir de l'arrivée de Kakeibō Pro. Aucune revente ni autre usage. Vous pouvez demander sa suppression à tout moment.
+                    </p>
+
+                    <p id="proNotifyFeedback" class="hidden text-xs font-semibold rounded-2xl px-3.5 py-2.5"></p>
+                </div>
+
+                <!-- Actions : lien "Me tenir informé" à gauche, bouton "D'accord" à droite -->
+                <div class="pt-2 flex items-center justify-between gap-4">
+                    <button
+                        type="button"
+                        id="proNotifyToggleLink"
+                        data-i18n="proNotifyLink"
+                        class="text-xs font-medium text-slateJP dark:text-slate-400 hover:text-indigoJP dark:hover:text-blue-400 underline underline-offset-4 transition"
+                    >
+                        Me tenir informé
+                    </button>
+                    <button
+                        id="okProModalBtn"
+                        type="button"
+                        data-i18n="proModalOkBtn"
+                        class="px-5 py-2.5 rounded-2xl text-xs font-bold bg-matcha hover:bg-emerald-600 text-white shadow-sm transition shrink-0"
+                    >
+                        D'accord
+                    </button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
     <!-- Modal: Options, Help, Share & Rate -->
     <div id="optionsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-sumi/50 backdrop-blur-xs sm:p-4">
@@ -2653,10 +2669,6 @@
 
             // 5. Sync Mobile Tab Visibility
             applyMobileTabView();
-
-            if (window.lucide && navigator.onLine) {
-                lucide.createIcons();
-            }
         }
 
         function applyMobileTabView() {
@@ -3201,7 +3213,7 @@
                 const email = proNotifyEmailInput.value.trim();
                 if (!email) return;
 
-                if (!navigator.onLine || !PRO_WAITLIST_ENDPOINT || PRO_WAITLIST_ENDPOINT.startsWith('COLLE_ICI')) {
+                if (!navigator.onLine || !PRO_WAITLIST_ENDPOINT) {
                     showProError();
                     return;
                 }
@@ -3573,23 +3585,4 @@
 
         // --- PWA Service Worker Registration ---
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
-                    .then(() => console.log('Service Worker Kakeibo enregistré'))
-                    .catch(err => console.warn('Erreur Service Worker:', err));
-            });
-        }
-
-        // Initialize App
-        window.addEventListener('DOMContentLoaded', () => {
-            initTheme();
-            initLanguageAndCurrency();
-            loadData();
-            renderAll();
-            setExitConfirmEnabled(isExitConfirmEnabled());
-            initBackNavigationGuard();
-            maybeShowOnboarding();
-        });
-    </script>
-</body>
-</html>
+            window.addEventListener
