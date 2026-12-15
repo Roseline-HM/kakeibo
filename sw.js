@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kakeibo-2026-v6.9';
+const CACHE_NAME = 'kakeibo-2026-v7.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -76,6 +76,5 @@ self.addEventListener('fetch', (event) => {
         cached ||
         fetch(event.request).catch(() => caches.match('./index.html'))
     )
-  );
   );
 });
