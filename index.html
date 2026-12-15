@@ -110,7 +110,7 @@
         <h1 class="font-bold text-base sm:text-lg tracking-tight text-sumi dark:text-white leading-none truncate">Kakeibō</h1>
         <span id="headerLiteLabel" class="text-xs sm:text-sm font-normal text-slateJP dark:text-slate-400 leading-none shrink-0">Lite</span>
     </div>
-    <span id="headerYearBadge" class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-indigoJP/10 dark:bg-indigoJP/25 text-indigoJP dark:text-blue-400 shrink-0"></span>
+    <span id="headerYearBadge" class="hidden min-[380px]:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-indigoJP/10 dark:bg-indigoJP/25 text-indigoJP dark:text-blue-400 shrink-0"></span>
 </div>
                         <p id="headerSubtitle" class="hidden sm:block text-[11px] text-slateJP dark:text-slate-400 mt-0.5 truncate">Clarté financière & pleine conscience</p>
                     </div>
@@ -191,6 +191,15 @@
                             <path d="M20 12h2"></path>
                             <path d="m6.34 17.66-1.41 1.41"></path>
                             <path d="m19.07 4.93-1.41 1.41"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Options & Help Menu Button -->
+                    <button id="openOptionsBtn" type="button" class="p-2 sm:p-2.5 rounded-xl sm:rounded-2xl border border-stoneBorder dark:border-borderDark bg-white dark:bg-cardDark text-slateJP hover:text-sumi dark:hover:text-white transition active:scale-95" title="Options et aide" aria-label="Options et aide">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="5" r="1"></circle>
+                            <circle cx="12" cy="12" r="1"></circle>
+                            <circle cx="12" cy="19" r="1"></circle>
                         </svg>
                     </button>
                 </div>
@@ -898,6 +907,189 @@
         </div>
     </div>
 </div>
+
+    <!-- Modal: Options, Help, Share & Rate -->
+    <div id="optionsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-sumi/50 backdrop-blur-xs sm:p-4">
+        <div class="bg-white dark:bg-cardDark rounded-t-3xl sm:rounded-3xl max-w-md w-full border border-stoneBorder dark:border-borderDark shadow-2xl overflow-hidden animate-slide-up sm:animate-none">
+            <div class="px-5 sm:px-6 py-4 border-b border-stoneBorder dark:border-borderDark flex items-center justify-between bg-washi/60 dark:bg-washiDark/60">
+                <h3 data-i18n="optionsMenuTitle" class="font-serif font-bold text-lg text-sumi dark:text-white">Options & Aide</h3>
+                <button id="closeOptionsModalBtn" type="button" class="p-2 rounded-xl text-slateJP hover:text-sumi dark:hover:text-white hover:bg-stoneBorder/50 transition" aria-label="Fermer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-2.5">
+                <!-- Walkthrough / Guide -->
+                <button id="optOpenGuideBtn" type="button" class="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-washi/60 dark:bg-washiDark/70 hover:bg-indigoJP/10 border border-stoneBorder/70 dark:border-borderDark transition text-start">
+                    <span class="w-10 h-10 rounded-xl bg-indigoJP/10 dark:bg-indigoJP/25 text-indigoJP dark:text-blue-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <div data-i18n="optionsGuideTitle" class="text-sm font-bold text-sumi dark:text-white">Guide de démarrage Kakeibō</div>
+                        <div data-i18n="optionsGuideDesc" class="text-xs text-slateJP dark:text-slate-400">Revoir les 3 étapes de la méthode</div>
+                    </div>
+                </button>
+
+                <!-- Share App -->
+                <button id="optShareAppBtn" type="button" class="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-washi/60 dark:bg-washiDark/70 hover:bg-matcha/10 border border-stoneBorder/70 dark:border-borderDark transition text-start">
+                    <span class="w-10 h-10 rounded-xl bg-matcha/15 text-matcha flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <div data-i18n="optionsShareTitle" class="text-sm font-bold text-sumi dark:text-white">Partager l'application</div>
+                        <div data-i18n="optionsShareDesc" class="text-xs text-slateJP dark:text-slate-400">Recommander Kakeibō à vos proches</div>
+                    </div>
+                </button>
+
+                <!-- Rate App -->
+                <a id="optRateAppLink" href="https://play.google.com/store/apps/details?id=io.github.roseline_hm.kakeibo.lite" target="_blank" rel="noopener noreferrer" class="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-washi/60 dark:bg-washiDark/70 hover:bg-ochre/10 border border-stoneBorder/70 dark:border-borderDark transition text-start">
+                    <span class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <div data-i18n="optionsRateTitle" class="text-sm font-bold text-sumi dark:text-white">Noter sur Google Play</div>
+                        <div data-i18n="optionsRateDesc" class="text-xs text-slateJP dark:text-slate-400">Soutenir le développement avec un avis</div>
+                    </div>
+                </a>
+
+                <!-- Exit Confirmation Preference Toggle -->
+                <label for="optExitConfirmToggle" class="w-full flex items-center justify-between gap-3 p-3 rounded-2xl bg-washi/60 dark:bg-washiDark/70 border border-stoneBorder/70 dark:border-borderDark cursor-pointer">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <span class="w-10 h-10 rounded-xl bg-slate-500/10 text-slateJP dark:text-slate-300 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                        </span>
+                        <div class="min-w-0">
+                            <div data-i18n="optionsExitConfirmTitle" class="text-sm font-bold text-sumi dark:text-white">Confirmer avant de quitter</div>
+                            <div data-i18n="optionsExitConfirmDesc" class="text-xs text-slateJP dark:text-slate-400">Afficher une alerte sur le bouton Retour</div>
+                        </div>
+                    </div>
+                    <input type="checkbox" id="optExitConfirmToggle" class="w-5 h-5 accent-indigoJP rounded cursor-pointer shrink-0">
+                </label>
+
+                <!-- Privacy Link -->
+                <a href="privacy.html" class="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-washi/60 dark:bg-washiDark/70 hover:bg-stoneBorder/40 dark:hover:bg-slate-800/70 border border-stoneBorder/70 dark:border-borderDark transition text-start">
+                    <span class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <div data-i18n="privacyLink" class="text-sm font-bold text-sumi dark:text-white">Règles de confidentialité</div>
+                        <div data-i18n="optionsPrivacyDesc" class="text-xs text-slateJP dark:text-slate-400">100 % local, sans compte ni suivi</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Dynamic Walkthrough / Onboarding (3 Steps) -->
+    <div id="onboardingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sumi/60 backdrop-blur-xs p-4">
+        <div class="bg-white dark:bg-cardDark rounded-3xl max-w-md w-full border border-stoneBorder dark:border-borderDark shadow-2xl overflow-hidden">
+            <div class="px-6 pt-5 pb-3 flex items-center justify-between">
+                <span id="onboardingStepTag" class="text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-indigoJP/10 dark:bg-indigoJP/25 text-indigoJP dark:text-blue-400">Étape 1 / 3</span>
+                <button id="onboardingSkipBtn" type="button" data-i18n="onboardingSkip" class="text-xs font-semibold text-slateJP hover:text-sumi dark:hover:text-white transition">Passer</button>
+            </div>
+
+            <div class="px-6 py-4 text-center space-y-4">
+                <!-- Step 1 Visual -->
+                <div id="onboardingVisual0" class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-indigoJP to-blue-700 text-white flex items-center justify-center shadow-lg shadow-indigoJP/25">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"></path>
+                        <path d="M2 9v1c0 1.1.9 2 2 2h1"></path>
+                        <path d="M16 11h.01"></path>
+                    </svg>
+                </div>
+
+                <!-- Step 2 Visual -->
+                <div id="onboardingVisual1" class="hidden mx-auto w-16 h-16 rounded-2xl bg-washi dark:bg-washiDark border border-stoneBorder dark:border-borderDark flex items-center justify-center">
+                    <div class="grid grid-cols-2 gap-2">
+                        <span class="w-4 h-4 rounded-full bg-matcha"></span>
+                        <span class="w-4 h-4 rounded-full bg-terracotta"></span>
+                        <span class="w-4 h-4 rounded-full bg-indigoJP"></span>
+                        <span class="w-4 h-4 rounded-full bg-ochre"></span>
+                    </div>
+                </div>
+
+                <!-- Step 3 Visual -->
+                <div id="onboardingVisual2" class="hidden mx-auto w-16 h-16 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <polyline points="9 12 11 14 15 10"></polyline>
+                    </svg>
+                </div>
+
+                <h3 id="onboardingTitle" class="font-serif text-xl font-bold text-sumi dark:text-white leading-snug">Sanctuarisez votre épargne d'abord</h3>
+                <p id="onboardingDesc" class="text-sm text-slateJP dark:text-slate-300 leading-relaxed">Indiquez vos revenus, vos charges fixes et votre objectif d'épargne.</p>
+
+                <!-- Step Indicator Dots -->
+                <div class="flex items-center justify-center gap-2 pt-1">
+                    <span id="onboardingDot0" class="w-6 h-2 rounded-full bg-indigoJP transition-all"></span>
+                    <span id="onboardingDot1" class="w-2 h-2 rounded-full bg-stoneBorder dark:bg-borderDark transition-all"></span>
+                    <span id="onboardingDot2" class="w-2 h-2 rounded-full bg-stoneBorder dark:bg-borderDark transition-all"></span>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 border-t border-stoneBorder dark:border-borderDark bg-washi/50 dark:bg-washiDark/50 flex items-center justify-between gap-2">
+                <button id="onboardingBackBtn" type="button" data-i18n="onboardingBack" class="invisible px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-slateJP hover:bg-stoneBorder/40 dark:hover:bg-slate-800 transition">Précédent</button>
+                <div class="flex items-center gap-2">
+                    <button id="onboardingExploreBtn" type="button" data-i18n="onboardingExplore" class="hidden px-4 py-2.5 rounded-2xl text-xs font-semibold text-slateJP hover:bg-stoneBorder/40 dark:hover:bg-slate-800 transition">Explorer</button>
+                    <button id="onboardingNextBtn" type="button" data-i18n="onboardingNext" class="px-5 py-2.5 rounded-2xl text-xs font-bold bg-indigoJP hover:bg-blue-600 text-white shadow-sm transition">Suivant</button>
+                    <button id="onboardingStartBudgetBtn" type="button" data-i18n="onboardingStartBudget" class="hidden px-4 py-2.5 rounded-2xl text-xs font-bold bg-matcha hover:bg-emerald-600 text-white shadow-sm transition">Configurer mon budget</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Exit Confirmation (Android Back Button) -->
+    <div id="exitConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sumi/60 backdrop-blur-xs p-4">
+        <div class="bg-white dark:bg-cardDark rounded-3xl max-w-sm w-full border border-stoneBorder dark:border-borderDark shadow-2xl overflow-hidden">
+            <div class="p-6 space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-2xl bg-indigoJP/10 dark:bg-indigoJP/25 text-indigoJP dark:text-blue-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </span>
+                    <h3 data-i18n="exitConfirmTitle" class="font-serif text-lg font-bold text-sumi dark:text-white">Quitter Kakeibō ?</h3>
+                </div>
+
+                <p data-i18n="exitConfirmDesc" class="text-sm text-slateJP dark:text-slate-300 leading-relaxed">
+                    Vos données sont enregistrées automatiquement sur votre appareil.
+                </p>
+
+                <label for="exitRememberCheckbox" class="flex items-center gap-2.5 p-3 rounded-2xl bg-washi/70 dark:bg-washiDark/70 border border-stoneBorder/70 dark:border-borderDark cursor-pointer select-none">
+                    <input type="checkbox" id="exitRememberCheckbox" class="w-4 h-4 accent-indigoJP rounded cursor-pointer shrink-0">
+                    <span data-i18n="exitConfirmRemember" class="text-xs font-medium text-sumi dark:text-slate-200">Retenir mon choix pour les fois à venir</span>
+                </label>
+
+                <div class="pt-1 flex items-center justify-end gap-2.5">
+                    <button id="cancelExitBtn" type="button" data-i18n="exitConfirmStay" class="px-4 py-2.5 rounded-2xl text-xs font-semibold text-slateJP hover:bg-washi dark:hover:bg-washiDark transition">Rester</button>
+                    <button id="confirmExitBtn" type="button" data-i18n="exitConfirmQuit" class="px-5 py-2.5 rounded-2xl text-xs font-bold bg-sumi dark:bg-indigoJP hover:bg-indigoJP dark:hover:bg-blue-600 text-white shadow-sm transition">Quitter</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <script>
         /**
          * Kakeibō 2026 — Multilingual, Modern Bento & Mobile-First Budget Tracker
@@ -907,6 +1099,9 @@
         const THEME_KEY = 'kakeibo_theme_2026';
         const LANG_KEY = 'kakeibo_lang_2026';
         const CURRENCY_KEY = 'kakeibo_currency_2026';
+        const ONBOARDING_DONE_KEY = 'kakeibo_onboarding_done_v1';
+        const EXIT_CONFIRM_KEY = 'kakeibo_confirm_exit_v1';
+        const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=io.github.roseline_hm.kakeibo.lite';
 
         // --- Internationalization (i18n) Dictionary ---
         const TRANSLATIONS = {
@@ -1003,7 +1198,43 @@
                 proNotifyError: 'Une erreur s\'est produite, impossible d\'envoyer les informations pour le moment. Activez votre connexion internet ou réessayez plus tard.',
                 proRgpdNote: 'Votre adresse sert uniquement à vous prévenir de l\'arrivée de Kakeibō Pro. Elle ne sera pas utilisée à des fins de revente ni à aucun autre usage. Assurez-vous d\'être connecté(e) à internet. Vous pouvez demander sa suppression à tout moment.',
                 proBrowserNotifTitle: 'Kakeibō Pro',
-                proBrowserNotifBody: 'Votre inscription a bien été enregistrée. N\'oubliez pas d\'activer les notifications pour être prévenu(e) lors de sa sortie.'
+                proBrowserNotifBody: 'Votre inscription a bien été enregistrée. N\'oubliez pas d\'activer les notifications pour être prévenu(e) lors de sa sortie.',
+                ledgerShowMore: 'Afficher la suite ({count} de plus)',
+                ledgerShowLess: 'Réduire ({count} premières lignes)',
+                optionsMenuTitle: 'Options & Aide',
+                optionsMenuBtnLabel: 'Options et aide',
+                optionsGuideTitle: 'Guide de démarrage Kakeibō',
+                optionsGuideDesc: 'Revoir les 3 étapes de la méthode',
+                optionsShareTitle: 'Partager l\'application',
+                optionsShareDesc: 'Recommander Kakeibō à vos proches',
+                optionsRateTitle: 'Noter sur Google Play',
+                optionsRateDesc: 'Soutenir le développement avec un avis',
+                optionsExitConfirmTitle: 'Confirmer avant de quitter',
+                optionsExitConfirmDesc: 'Afficher une alerte sur le bouton Retour',
+                optionsPrivacyDesc: '100 % local, sans compte ni suivi',
+                shareText: 'Je gère mon budget simplement avec Kakeibō Lite — méthode japonaise minimaliste et 100 % privée.',
+                toastShareCopied: 'Lien de l\'application copié !',
+                toastExitConfirmOn: 'Confirmation avant de quitter activée',
+                toastExitConfirmOff: 'Confirmation avant de quitter désactivée',
+                onboardingSkip: 'Passer',
+                onboardingBack: 'Précédent',
+                onboardingNext: 'Suivant',
+                onboardingExplore: 'Explorer',
+                onboardingStartBudget: 'Configurer mon budget',
+                onboardingStep1Tag: 'Étape 1 / 3',
+                onboardingStep1Title: 'Sanctuarisez votre épargne d\'abord',
+                onboardingStep1Desc: 'Indiquez vos revenus, vos charges fixes et votre objectif d\'épargne. Kakeibō calcule automatiquement votre reste à vivre et votre rythme conseillé par jour.',
+                onboardingStep2Tag: 'Étape 2 / 3',
+                onboardingStep2Title: 'Classez dans les 4 piliers',
+                onboardingStep2Desc: 'Enregistrez chaque dépense en quelques secondes : Besoins, Envies, Culture ou Imprévus. Visualisez votre équilibre en temps réel.',
+                onboardingStep3Tag: 'Étape 3 / 3',
+                onboardingStep3Title: 'Bilan mensuel & 100 % privé',
+                onboardingStep3Desc: 'En fin de mois, prenez une minute dans l\'onglet Bilan pour ajuster vos habitudes. Vos données restent exclusivement sur votre appareil, sans compte ni suivi.',
+                exitConfirmTitle: 'Quitter Kakeibō ?',
+                exitConfirmDesc: 'Vos données sont enregistrées automatiquement sur votre appareil.',
+                exitConfirmRemember: 'Retenir mon choix pour les fois à venir',
+                exitConfirmStay: 'Rester',
+                exitConfirmQuit: 'Quitter'
             },
             en: {
                 locale: 'en-US',
@@ -1098,7 +1329,43 @@
                 proNotifyError: 'An error occurred, unable to send the information right now. Turn on your internet connection or try again later.',
                 proRgpdNote: 'Your email is used solely to notify you when Kakeibō Pro arrives. It will not be used for reselling or any other purpose. Make sure you are connected to the internet. You can request deletion at any time.',
                 proBrowserNotifTitle: 'Kakeibō Pro',
-                proBrowserNotifBody: 'Your sign-up has been saved. Don\'t forget to enable notifications to be notified when it launches.'
+                proBrowserNotifBody: 'Your sign-up has been saved. Don\'t forget to enable notifications to be notified when it launches.',
+                ledgerShowMore: 'Show more ({count} more)',
+                ledgerShowLess: 'Show less (first {count})',
+                optionsMenuTitle: 'Options & Help',
+                optionsMenuBtnLabel: 'Options and help',
+                optionsGuideTitle: 'Kakeibō Quick Guide',
+                optionsGuideDesc: 'Review the 3 steps of the method',
+                optionsShareTitle: 'Share App',
+                optionsShareDesc: 'Recommend Kakeibō to friends & family',
+                optionsRateTitle: 'Rate on Google Play',
+                optionsRateDesc: 'Support the app with a quick review',
+                optionsExitConfirmTitle: 'Confirm before exiting',
+                optionsExitConfirmDesc: 'Show a prompt when pressing Back',
+                optionsPrivacyDesc: '100% local, no account, no tracking',
+                shareText: 'I track my budget mindfully with Kakeibō Lite — a minimalist, 100% private Japanese budgeting app.',
+                toastShareCopied: 'App link copied to clipboard!',
+                toastExitConfirmOn: 'Exit confirmation enabled',
+                toastExitConfirmOff: 'Exit confirmation disabled',
+                onboardingSkip: 'Skip',
+                onboardingBack: 'Back',
+                onboardingNext: 'Next',
+                onboardingExplore: 'Explore',
+                onboardingStartBudget: 'Set up my budget',
+                onboardingStep1Tag: 'Step 1 / 3',
+                onboardingStep1Title: 'Protect your savings first',
+                onboardingStep1Desc: 'Enter your income, fixed bills, and savings goal. Kakeibō automatically calculates your spending budget and recommended daily pace.',
+                onboardingStep2Tag: 'Step 2 / 3',
+                onboardingStep2Title: 'Sort across 4 pillars',
+                onboardingStep2Desc: 'Log each expense in seconds: Needs, Wants, Culture, or Unexpected. See your spending balance in real time.',
+                onboardingStep3Tag: 'Step 3 / 3',
+                onboardingStep3Title: 'Monthly review & 100% private',
+                onboardingStep3Desc: 'At month-end, reflect in the Review tab to refine your habits. All data stays strictly on your device — no account, no tracking.',
+                exitConfirmTitle: 'Exit Kakeibō?',
+                exitConfirmDesc: 'Your data is saved automatically on your device.',
+                exitConfirmRemember: 'Remember my choice for next time',
+                exitConfirmStay: 'Stay',
+                exitConfirmQuit: 'Exit'
             },
             ja: {
                 locale: 'ja-JP',
@@ -1193,7 +1460,43 @@
                 proNotifyError: 'エラーが発生したため、現在情報を送信できません。インターネット接続をオンにするか、しばらくしてからもう一度お試しください。',
                 proRgpdNote: 'ご入力いただいたメールアドレスは、Kakeibō Proの公開をお知らせする目的のみに使用し、第三者への提供や他の目的には利用しません。インターネットに接続していることをご確認ください。いつでも削除をご依頼いただけます。',
                 proBrowserNotifTitle: 'Kakeibō Pro',
-                proBrowserNotifBody: '登録が完了しました。公開のお知らせを受け取れるよう、通知をオンにしておいてください。'
+                proBrowserNotifBody: '登録が完了しました。公開のお知らせを受け取れるよう、通知をオンにしておいてください。',
+                ledgerShowMore: 'もっと見る（他{count}件）',
+                ledgerShowLess: '折りたたむ（最初の{count}件）',
+                optionsMenuTitle: 'オプション・ヘルプ',
+                optionsMenuBtnLabel: 'オプションとヘルプ',
+                optionsGuideTitle: 'Kakeibō はじめかたガイド',
+                optionsGuideDesc: '家計簿メソッドの3ステップを見る',
+                optionsShareTitle: 'アプリを共有する',
+                optionsShareDesc: '家族や友人にKakeibōをおすすめ',
+                optionsRateTitle: 'Google Playで評価する',
+                optionsRateDesc: 'レビューで開発を応援する',
+                optionsExitConfirmTitle: '終了前に確認する',
+                optionsExitConfirmDesc: '戻るボタン押下時に確認画面を表示',
+                optionsPrivacyDesc: '完全ローカル・アカウント不要・追跡なし',
+                shareText: 'ミニマルで安心な日本の家計簿アプリ「Kakeibō Lite」で毎月の予算を管理しています。',
+                toastShareCopied: 'アプリのリンクをコピーしました',
+                toastExitConfirmOn: '終了確認を有効にしました',
+                toastExitConfirmOff: '終了確認をオフにしました',
+                onboardingSkip: 'スキップ',
+                onboardingBack: '戻る',
+                onboardingNext: '次へ',
+                onboardingExplore: 'はじめる',
+                onboardingStartBudget: '予算を設定する',
+                onboardingStep1Tag: 'ステップ 1 / 3',
+                onboardingStep1Title: 'まずは貯蓄を先取り',
+                onboardingStep1Desc: '収入・固定費・貯蓄目標を入力すると、今月使えるお金と1日の目安予算を自動で計算します。',
+                onboardingStep2Tag: 'ステップ 2 / 3',
+                onboardingStep2Title: '4つの柱で記録する',
+                onboardingStep2Desc: '日々の支出を「必要・ほしい・教養・特別費」に数秒で分類し、バランスをリアルタイムで確認できます。',
+                onboardingStep3Tag: 'ステップ 3 / 3',
+                onboardingStep3Title: '月末の振り返り＆完全プライベート',
+                onboardingStep3Desc: '月末に振り返りタブで気づきをメモ。すべてのデータは端末内のみに保存され、アカウントも追跡もありません。',
+                exitConfirmTitle: 'Kakeibōを終了しますか？',
+                exitConfirmDesc: '入力したデータは端末に自動保存されています。',
+                exitConfirmRemember: 'この選択を次回以降も記憶する',
+                exitConfirmStay: '続ける',
+                exitConfirmQuit: '終了する'
             },
             es: {
                 locale: 'es-ES',
@@ -1288,7 +1591,43 @@
                 proNotifyError: 'Ha ocurrido un error y no es posible enviar la información por el momento. Activa tu conexión a internet o inténtalo más tarde.',
                 proRgpdNote: 'Tu correo se utiliza únicamente para avisarte de la llegada de Kakeibō Pro. No se usará para reventa ni ningún otro fin. Asegúrate de estar conectado a internet. Puedes pedir su eliminación en cualquier momento.',
                 proBrowserNotifTitle: 'Kakeibō Pro',
-                proBrowserNotifBody: 'Tu inscripción se ha registrado correctamente. No olvides activar las notificaciones para recibir el aviso de su lanzamiento.'
+                proBrowserNotifBody: 'Tu inscripción se ha registrado correctamente. No olvides activar las notificaciones para recibir el aviso de su lanzamiento.',
+                ledgerShowMore: 'Mostrar más ({count} más)',
+                ledgerShowLess: 'Mostrar menos (primeros {count})',
+                optionsMenuTitle: 'Opciones y Ayuda',
+                optionsMenuBtnLabel: 'Opciones y ayuda',
+                optionsGuideTitle: 'Guía rápida de Kakeibō',
+                optionsGuideDesc: 'Repasar los 3 pasos del método',
+                optionsShareTitle: 'Compartir aplicación',
+                optionsShareDesc: 'Recomendar Kakeibō a tus contactos',
+                optionsRateTitle: 'Valorar en Google Play',
+                optionsRateDesc: 'Apoyar el proyecto con una reseña',
+                optionsExitConfirmTitle: 'Confirmar antes de salir',
+                optionsExitConfirmDesc: 'Mostrar aviso al pulsar Atrás',
+                optionsPrivacyDesc: '100 % local, sin cuenta ni rastreo',
+                shareText: 'Organizo mi presupuesto con Kakeibō Lite — método japonés minimalista y 100 % privado.',
+                toastShareCopied: '¡Enlace de la aplicación copiado!',
+                toastExitConfirmOn: 'Confirmación de salida activada',
+                toastExitConfirmOff: 'Confirmación de salida desactivada',
+                onboardingSkip: 'Omitir',
+                onboardingBack: 'Anterior',
+                onboardingNext: 'Siguiente',
+                onboardingExplore: 'Explorar',
+                onboardingStartBudget: 'Configurar mi presupuesto',
+                onboardingStep1Tag: 'Paso 1 / 3',
+                onboardingStep1Title: 'Aparta tu ahorro primero',
+                onboardingStep1Desc: 'Introduce tus ingresos, gastos fijos y meta de ahorro. Kakeibō calcula automáticamente tu presupuesto libre y tu ritmo diario.',
+                onboardingStep2Tag: 'Paso 2 / 3',
+                onboardingStep2Title: 'Clasifica en 4 pilares',
+                onboardingStep2Desc: 'Anota cada gasto en segundos: Necesidades, Deseos, Cultura o Imprevistos. Visualiza tu equilibrio al instante.',
+                onboardingStep3Tag: 'Paso 3 / 3',
+                onboardingStep3Title: 'Balance mensual y 100 % privado',
+                onboardingStep3Desc: 'Al final del mes, reflexiona en la pestaña Balance para mejorar tus hábitos. Tus datos solo se guardan en tu dispositivo.',
+                exitConfirmTitle: '¿Salir de Kakeibō?',
+                exitConfirmDesc: 'Tus datos se guardan automáticamente en tu dispositivo.',
+                exitConfirmRemember: 'Recordar mi elección para la próxima vez',
+                exitConfirmStay: 'Quedarme',
+                exitConfirmQuit: 'Salir'
             },
             de: {
                 locale: 'de-DE',
@@ -1383,7 +1722,43 @@
                 proNotifyError: 'Es ist ein Fehler aufgetreten, die Informationen können derzeit nicht gesendet werden. Aktivieren Sie Ihre Internetverbindung oder versuchen Sie es später erneut.',
                 proRgpdNote: 'Ihre Adresse dient ausschließlich dazu, Sie über den Start von Kakeibō Pro zu informieren. Sie wird nicht weiterverkauft oder anderweitig genutzt. Stellen Sie sicher, dass Sie mit dem Internet verbunden sind. Eine Löschung ist jederzeit möglich.',
                 proBrowserNotifTitle: 'Kakeibō Pro',
-                proBrowserNotifBody: 'Ihre Anmeldung wurde gespeichert. Denken Sie daran, Benachrichtigungen zu aktivieren, um beim Start benachrichtigt zu werden.'
+                proBrowserNotifBody: 'Ihre Anmeldung wurde gespeichert. Denken Sie daran, Benachrichtigungen zu aktivieren, um beim Start benachrichtigt zu werden.',
+                ledgerShowMore: 'Mehr anzeigen ({count} weitere)',
+                ledgerShowLess: 'Weniger anzeigen (erste {count})',
+                optionsMenuTitle: 'Optionen & Hilfe',
+                optionsMenuBtnLabel: 'Optionen und Hilfe',
+                optionsGuideTitle: 'Kakeibō Kurzanleitung',
+                optionsGuideDesc: 'Die 3 Schritte der Methode ansehen',
+                optionsShareTitle: 'App teilen',
+                optionsShareDesc: 'Kakeibō an Freunde weiterempfehlen',
+                optionsRateTitle: 'Bei Google Play bewerten',
+                optionsRateDesc: 'Die App mit einer Bewertung unterstützen',
+                optionsExitConfirmTitle: 'Vor dem Beenden bestätigen',
+                optionsExitConfirmDesc: 'Hinweis bei der Zurück-Taste anzeigen',
+                optionsPrivacyDesc: '100 % lokal, kein Konto, kein Tracking',
+                shareText: 'Ich verwalte mein Budget ganz entspannt mit Kakeibō Lite — minimalistisch, japanisch und 100 % privat.',
+                toastShareCopied: 'App-Link kopiert!',
+                toastExitConfirmOn: 'Beenden-Bestätigung aktiviert',
+                toastExitConfirmOff: 'Beenden-Bestätigung deaktiviert',
+                onboardingSkip: 'Überspringen',
+                onboardingBack: 'Zurück',
+                onboardingNext: 'Weiter',
+                onboardingExplore: 'Entdecken',
+                onboardingStartBudget: 'Budget einrichten',
+                onboardingStep1Tag: 'Schritt 1 / 3',
+                onboardingStep1Title: 'Sparziel zuerst sichern',
+                onboardingStep1Desc: 'Geben Sie Einkommen, Fixkosten und Sparziel ein. Kakeibō berechnet automatisch Ihr Restbudget und das empfohlene Tagesbudget.',
+                onboardingStep2Tag: 'Schritt 2 / 3',
+                onboardingStep2Title: 'In 4 Säulen einordnen',
+                onboardingStep2Desc: 'Erfassen Sie jede Ausgabe in Sekunden: Grundbedarf, Wünsche, Kultur oder Ungeplantes. Behalten Sie die Balance im Blick.',
+                onboardingStep3Tag: 'Schritt 3 / 3',
+                onboardingStep3Title: 'Monatsbilanz & 100 % privat',
+                onboardingStep3Desc: 'Reflektieren Sie am Monatsende im Tab Bilanz. Alle Daten bleiben lokal auf Ihrem Gerät — ohne Konto und ohne Tracking.',
+                exitConfirmTitle: 'Kakeibō beenden?',
+                exitConfirmDesc: 'Ihre Daten werden automatisch auf Ihrem Gerät gespeichert.',
+                exitConfirmRemember: 'Meine Auswahl für die Zukunft merken',
+                exitConfirmStay: 'Bleiben',
+                exitConfirmQuit: 'Beenden'
             },
             pt: {
                 locale: 'pt-BR',
@@ -1478,7 +1853,43 @@
                 proNotifyError: 'Ocorreu um erro e não é possível enviar as informações no momento. Ative sua conexão com a internet ou tente novamente mais tarde.',
                 proRgpdNote: 'Seu e-mail é usado apenas para avisar sobre a chegada do Kakeibō Pro. Não será usado para revenda nem para qualquer outra finalidade. Certifique-se de estar conectado à internet. Você pode pedir a exclusão a qualquer momento.',
                 proBrowserNotifTitle: 'Kakeibō Pro',
-                proBrowserNotifBody: 'Sua inscrição foi registrada. Não se esqueça de ativar as notificações para ser avisado quando for lançado.'
+                proBrowserNotifBody: 'Sua inscrição foi registrada. Não se esqueça de ativar as notificações para ser avisado quando for lançado.',
+                ledgerShowMore: 'Mostrar mais ({count} a mais)',
+                ledgerShowLess: 'Mostrar menos ({count} primeiros)',
+                optionsMenuTitle: 'Opções e Ajuda',
+                optionsMenuBtnLabel: 'Opções e ajuda',
+                optionsGuideTitle: 'Guia rápido do Kakeibō',
+                optionsGuideDesc: 'Rever os 3 passos do método',
+                optionsShareTitle: 'Compartilhar aplicativo',
+                optionsShareDesc: 'Recomendar o Kakeibō para amigos',
+                optionsRateTitle: 'Avaliar no Google Play',
+                optionsRateDesc: 'Apoiar o app com sua avaliação',
+                optionsExitConfirmTitle: 'Confirmar antes de sair',
+                optionsExitConfirmDesc: 'Exibir alerta ao tocar em Voltar',
+                optionsPrivacyDesc: '100% local, sem conta nem rastreamento',
+                shareText: 'Organizo meu orçamento com o Kakeibō Lite — método japonês minimalista e 100% privado.',
+                toastShareCopied: 'Link do aplicativo copiado!',
+                toastExitConfirmOn: 'Confirmação de saída ativada',
+                toastExitConfirmOff: 'Confirmação de saída desativada',
+                onboardingSkip: 'Pular',
+                onboardingBack: 'Voltar',
+                onboardingNext: 'Próximo',
+                onboardingExplore: 'Explorar',
+                onboardingStartBudget: 'Configurar orçamento',
+                onboardingStep1Tag: 'Passo 1 / 3',
+                onboardingStep1Title: 'Proteja sua poupança primeiro',
+                onboardingStep1Desc: 'Informe sua renda, contas fixas e meta de poupança. O Kakeibō calcula automaticamente seu saldo livre e ritmo diário.',
+                onboardingStep2Tag: 'Passo 2 / 3',
+                onboardingStep2Title: 'Classifique nos 4 pilares',
+                onboardingStep2Desc: 'Registre cada gasto em segundos: Necessidades, Desejos, Cultura ou Imprevistos. Veja seu equilíbrio em tempo real.',
+                onboardingStep3Tag: 'Passo 3 / 3',
+                onboardingStep3Title: 'Balanço mensal e 100% privado',
+                onboardingStep3Desc: 'No fim do mês, reflita na aba Balanço para ajustar seus hábitos. Seus dados ficam apenas no seu aparelho, sem conta nem rastreio.',
+                exitConfirmTitle: 'Sair do Kakeibō?',
+                exitConfirmDesc: 'Seus dados são salvos automaticamente no seu aparelho.',
+                exitConfirmRemember: 'Lembrar minha escolha das próximas vezes',
+                exitConfirmStay: 'Ficar',
+                exitConfirmQuit: 'Sair'
             },
             zh: {
                 locale: 'zh-CN',
@@ -1573,7 +1984,43 @@
                 proNotifyError: '出错了，目前无法发送信息。请开启您的网络连接或稍后再试。',
                 proRgpdNote: '您的邮箱仅用于通知您 Kakeibō Pro 的上线消息，绝不用于转售或其他用途。请确保您已连接互联网，您可随时申请删除。',
                 proBrowserNotifTitle: 'Kakeibō Pro',
-                proBrowserNotifBody: '您的登记已保存。请别忘了开启通知，以便在上线时收到提醒。'
+                proBrowserNotifBody: '您的登记已保存。请别忘了开启通知，以便在上线时收到提醒。',
+                ledgerShowMore: '展开更多（还有 {count} 条）',
+                ledgerShowLess: '收起（仅显示前 {count} 条）',
+                optionsMenuTitle: '选项与帮助',
+                optionsMenuBtnLabel: '选项与帮助',
+                optionsGuideTitle: 'Kakeibō 新手引导',
+                optionsGuideDesc: '重新查看家计簿三步法',
+                optionsShareTitle: '分享应用',
+                optionsShareDesc: '向亲友推荐 Kakeibō',
+                optionsRateTitle: '在 Google Play 评分',
+                optionsRateDesc: '写下评价支持我们持续改进',
+                optionsExitConfirmTitle: '退出前确认',
+                optionsExitConfirmDesc: '按返回键退出时显示确认提示',
+                optionsPrivacyDesc: '100% 本地存储，无需账号、无追踪',
+                shareText: '我在用 Kakeibō Lite 管理月度预算——极简日式家计簿，100% 保护隐私。',
+                toastShareCopied: '应用链接已复制！',
+                toastExitConfirmOn: '已开启退出确认提示',
+                toastExitConfirmOff: '已关闭退出确认提示',
+                onboardingSkip: '跳过',
+                onboardingBack: '上一步',
+                onboardingNext: '下一步',
+                onboardingExplore: '先看看',
+                onboardingStartBudget: '设置本月预算',
+                onboardingStep1Tag: '第 1 / 3 步',
+                onboardingStep1Title: '先存后花，保护储蓄',
+                onboardingStep1Desc: '填写月收入、固定开支和储蓄目标，Kakeibō 会自动算出可用预算与建议每日消费节奏。',
+                onboardingStep2Tag: '第 2 / 3 步',
+                onboardingStep2Title: '归入四大消费支柱',
+                onboardingStep2Desc: '几秒钟记录每笔支出：生存必需、生活享受、文化自我或意外支出，实时查看消费平衡。',
+                onboardingStep3Tag: '第 3 / 3 步',
+                onboardingStep3Title: '月末复盘，100% 隐私',
+                onboardingStep3Desc: '月底在“复盘”中回顾消费习惯。所有数据仅保存在本机，无需注册，绝无追踪。',
+                exitConfirmTitle: '确定要退出 Kakeibō 吗？',
+                exitConfirmDesc: '您的数据已自动保存在本机设备中。',
+                exitConfirmRemember: '记住我的选择，下次不再提示',
+                exitConfirmStay: '留在这里',
+                exitConfirmQuit: '退出'
             },
             ar: {
                 locale: 'ar-AE',
@@ -1669,7 +2116,43 @@
                 proNotifyError: 'حدث خطأ، يتعذر إرسال المعلومات حالياً. فعّل اتصالك بالإنترنت أو حاول لاحقاً.',
                 proRgpdNote: 'يُستخدم بريدك الإلكتروني حصراً لإعلامك بوصول Kakeibō Pro، ولن يُستخدم لإعادة البيع أو لأي غرض آخر. تأكد من اتصالك بالإنترنت، ويمكنك طلب حذفه في أي وقت.',
                 proBrowserNotifTitle: 'Kakeibō Pro',
-                proBrowserNotifBody: 'تم تسجيل اشتراكك. لا تنسَ تفعيل الإشعارات ليصلك إشعار عند الإطلاق.'
+                proBrowserNotifBody: 'تم تسجيل اشتراكك. لا تنسَ تفعيل الإشعارات ليصلك إشعار عند الإطلاق.',
+                ledgerShowMore: 'عرض المزيد ({count} إضافية)',
+                ledgerShowLess: 'عرض أقل (أول {count} عناصر)',
+                optionsMenuTitle: 'الخيارات والمساعدة',
+                optionsMenuBtnLabel: 'الخيارات والمساعدة',
+                optionsGuideTitle: 'دليل البدء السريع Kakeibō',
+                optionsGuideDesc: 'استعراض الخطوات الثلاث للطريقة',
+                optionsShareTitle: 'مشاركة التطبيق',
+                optionsShareDesc: 'شارك Kakeibō مع أصدقائك وعائلتك',
+                optionsRateTitle: 'التقييم على Google Play',
+                optionsRateDesc: 'ادعم التطبيق بتقييم سريع',
+                optionsExitConfirmTitle: 'التأكيد قبل الخروج',
+                optionsExitConfirmDesc: 'إظهار تنبيه عند الضغط على زر الرجوع',
+                optionsPrivacyDesc: 'محلي 100%، بلا حساب وبلا تتبع',
+                shareText: 'أدير ميزانيتي ببساطة مع Kakeibō Lite — تطبيق الميزانية الياباني البسيط والخاص 100%.',
+                toastShareCopied: 'تم نسخ رابط التطبيق!',
+                toastExitConfirmOn: 'تم تفعيل تأكيد الخروج',
+                toastExitConfirmOff: 'تم إيقاف تأكيد الخروج',
+                onboardingSkip: 'تخطي',
+                onboardingBack: 'السابق',
+                onboardingNext: 'التالي',
+                onboardingExplore: 'استكشاف',
+                onboardingStartBudget: 'إعداد ميزانيتي',
+                onboardingStep1Tag: 'الخطوة 1 / 3',
+                onboardingStep1Title: 'احمِ ادخارك أولاً',
+                onboardingStep1Desc: 'أدخل دخلك ومصاريفك الثابتة وهدف الادخار، وسيحسب Kakeibō تلقائياً ميزانيتك المتاحة ومعدلك اليومي الموصى به.',
+                onboardingStep2Tag: 'الخطوة 2 / 3',
+                onboardingStep2Title: 'صنّف ضمن 4 ركائز',
+                onboardingStep2Desc: 'سجّل كل مصروف في ثوانٍ: الاحتياجات، الرغبات، الثقافة أو الطوارئ، وتابع توازنك فورياً.',
+                onboardingStep3Tag: 'الخطوة 3 / 3',
+                onboardingStep3Title: 'مراجعة شهرية وخصوصية 100%',
+                onboardingStep3Desc: 'في نهاية الشهر، دوّن تأملاتك في تبويب المراجعة. تبقى بياناتك على جهازك فقط بلا حساب أو تتبع.',
+                exitConfirmTitle: 'هل تريد الخروج من Kakeibō؟',
+                exitConfirmDesc: 'يتم حفظ بياناتك تلقائياً على جهازك.',
+                exitConfirmRemember: 'تذكّر اختياري للمرات القادمة',
+                exitConfirmStay: 'البقاء',
+                exitConfirmQuit: 'خروج'
             },
             th: {
                 locale: 'th-TH',
@@ -1764,7 +2247,43 @@
                 proNotifyError: 'เกิดข้อผิดพลาด ไม่สามารถส่งข้อมูลได้ในขณะนี้ โปรดเปิดการเชื่อมต่ออินเทอร์เน็ตหรือลองใหม่อีกครั้งในภายหลัง',
                 proRgpdNote: 'อีเมลของคุณใช้เพื่อแจ้งข่าวการเปิดตัว Kakeibō Pro เท่านั้น จะไม่นำไปขายหรือใช้เพื่อวัตถุประสงค์อื่น โปรดตรวจสอบว่าคุณเชื่อมต่ออินเทอร์เน็ตแล้ว และสามารถขอให้ลบออกได้ทุกเมื่อ',
                 proBrowserNotifTitle: 'Kakeibō Pro',
-                proBrowserNotifBody: 'บันทึกการลงทะเบียนของคุณเรียบร้อยแล้ว อย่าลืมเปิดการแจ้งเตือนเพื่อรับข่าวสารเมื่อเปิดตัว'
+                proBrowserNotifBody: 'บันทึกการลงทะเบียนของคุณเรียบร้อยแล้ว อย่าลืมเปิดการแจ้งเตือนเพื่อรับข่าวสารเมื่อเปิดตัว',
+                ledgerShowMore: 'แสดงเพิ่มเติม (อีก {count} รายการ)',
+                ledgerShowLess: 'ย่อรายการ ({count} รายการแรก)',
+                optionsMenuTitle: 'ตัวเลือกและความช่วยเหลือ',
+                optionsMenuBtnLabel: 'ตัวเลือกและความช่วยเหลือ',
+                optionsGuideTitle: 'คู่มือเริ่มต้น Kakeibō',
+                optionsGuideDesc: 'ทบทวน 3 ขั้นตอนของวิธี Kakeibō',
+                optionsShareTitle: 'แชร์แอป',
+                optionsShareDesc: 'แนะนำ Kakeibō ให้เพื่อนและครอบครัว',
+                optionsRateTitle: 'ให้คะแนนบน Google Play',
+                optionsRateDesc: 'สนับสนุนแอปด้วยการเขียนรีวิว',
+                optionsExitConfirmTitle: 'ยืนยันก่อนออกจากแอป',
+                optionsExitConfirmDesc: 'แสดงข้อความยืนยันเมื่อกดปุ่มย้อนกลับ',
+                optionsPrivacyDesc: 'เก็บในเครื่อง 100% ไม่ต้องสมัครบัญชี ไม่มีการติดตาม',
+                shareText: 'ฉันจัดการงบประมาณอย่างมีสติด้วย Kakeibō Lite — แอปจดบัญชีสไตล์ญี่ปุ่น เรียบง่ายและเป็นส่วนตัว 100%',
+                toastShareCopied: 'คัดลอกลิงก์แอปเรียบร้อยแล้ว!',
+                toastExitConfirmOn: 'เปิดการยืนยันก่อนออกจากแอปแล้ว',
+                toastExitConfirmOff: 'ปิดการยืนยันก่อนออกจากแอปแล้ว',
+                onboardingSkip: 'ข้าม',
+                onboardingBack: 'ก่อนหน้า',
+                onboardingNext: 'ถัดไป',
+                onboardingExplore: 'เริ่มสำรวจ',
+                onboardingStartBudget: 'ตั้งค่างบประมาณ',
+                onboardingStep1Tag: 'ขั้นตอน 1 / 3',
+                onboardingStep1Title: 'กันเงินออมไว้ก่อนเสมอ',
+                onboardingStep1Desc: 'กรอกรายรับ ค่าใช้จ่ายคงที่ และเป้าหมายการออม แล้ว Kakeibō จะคำนวณงบคงเหลือและงบแนะนำต่อวันให้โดยอัตโนมัติ',
+                onboardingStep2Tag: 'ขั้นตอน 2 / 3',
+                onboardingStep2Title: 'จัดหมวดหมู่ตาม 4 เสาหลัก',
+                onboardingStep2Desc: 'บันทึกรายจ่ายได้ในไม่กี่วินาที: สิ่งจำเป็น ความต้องการ วัฒนธรรม หรือเหตุไม่คาดคิด พร้อมดูสมดุลแบบเรียลไทม์',
+                onboardingStep3Tag: 'ขั้นตอน 3 / 3',
+                onboardingStep3Title: 'ทบทวนรายเดือน & เป็นส่วนตัว 100%',
+                onboardingStep3Desc: 'สิ้นเดือนลองทบทวนพฤติกรรมการใช้จ่ายในแท็บทบทวน ข้อมูลทั้งหมดเก็บไว้ในเครื่องของคุณเท่านั้น ไม่ต้องสมัครบัญชี',
+                exitConfirmTitle: 'ออกจาก Kakeibō หรือไม่?',
+                exitConfirmDesc: 'ข้อมูลของคุณถูกบันทึกอัตโนมัติบนอุปกรณ์แล้ว',
+                exitConfirmRemember: 'จดจำตัวเลือกของฉันไว้สำหรับครั้งถัดไป',
+                exitConfirmStay: 'อยู่ต่อ',
+                exitConfirmQuit: 'ออก'
             }
         };
 
@@ -1844,6 +2363,16 @@
             document.getElementById('mobExpDesc').placeholder = t('descPlaceholder');
             document.getElementById('reflectionGood').placeholder = t('reflectionQ1Placeholder');
             document.getElementById('reflectionImprove').placeholder = t('reflectionQ2Placeholder');
+
+            const optionsBtn = document.getElementById('openOptionsBtn');
+            if (optionsBtn) {
+                const label = t('optionsMenuBtnLabel');
+                optionsBtn.title = label;
+                optionsBtn.setAttribute('aria-label', label);
+            }
+            if (typeof renderOnboardingStep === 'function') {
+                renderOnboardingStep();
+            }
         }
 
         function updateExpenseFormModeUI() {
@@ -2187,8 +2716,8 @@
                 if (hasMore) {
                     toggleWrapper.classList.remove('hidden');
                     toggleText.textContent = isLedgerExpanded
-                        ? `Réduire (${LEDGER_PREVIEW_LIMIT} premières lignes)`
-                        : `Afficher la suite (${sorted.length - LEDGER_PREVIEW_LIMIT} de plus)`;
+                        ? t('ledgerShowLess').replace('{count}', String(LEDGER_PREVIEW_LIMIT))
+                        : t('ledgerShowMore').replace('{count}', String(sorted.length - LEDGER_PREVIEW_LIMIT));
                 } else {
                     toggleWrapper.classList.add('hidden');
                 }
@@ -2483,11 +3012,27 @@
         if (prevMonthDesktop) prevMonthDesktop.addEventListener('click', goToPrevMonth);
         if (nextMonthDesktop) nextMonthDesktop.addEventListener('click', goToNextMonth);
 
-        document.getElementById('saveReflectionBtn').addEventListener('click', () => {
+        function saveReflectionsSilent() {
             const data = getCurrentMonthData();
             data.reflectionGood = document.getElementById('reflectionGood').value.trim();
             data.reflectionImprove = document.getElementById('reflectionImprove').value.trim();
             saveData();
+        }
+
+        let reflectionAutoSaveTimer = null;
+        function scheduleReflectionAutoSave() {
+            clearTimeout(reflectionAutoSaveTimer);
+            reflectionAutoSaveTimer = setTimeout(saveReflectionsSilent, 500);
+        }
+
+        document.getElementById('reflectionGood').addEventListener('input', scheduleReflectionAutoSave);
+        document.getElementById('reflectionImprove').addEventListener('input', scheduleReflectionAutoSave);
+        document.getElementById('reflectionGood').addEventListener('blur', saveReflectionsSilent);
+        document.getElementById('reflectionImprove').addEventListener('blur', saveReflectionsSilent);
+
+        document.getElementById('saveReflectionBtn').addEventListener('click', () => {
+            clearTimeout(reflectionAutoSaveTimer);
+            saveReflectionsSilent();
             showToast(t('toastReflectionSaved'));
         });
 
@@ -2707,6 +3252,325 @@
                 if (e.target === proModal) closeProModal();
             });
         }
+
+        // --- Modal Logic: Options, Share, Rate, Onboarding & Exit Confirmation ---
+        const optionsModal = document.getElementById('optionsModal');
+        const onboardingModal = document.getElementById('onboardingModal');
+        const exitConfirmModal = document.getElementById('exitConfirmModal');
+        const optExitConfirmToggle = document.getElementById('optExitConfirmToggle');
+        const exitRememberCheckbox = document.getElementById('exitRememberCheckbox');
+
+        function isModalOpen(el) {
+            return Boolean(el && !el.classList.contains('hidden'));
+        }
+
+        function isExitConfirmEnabled() {
+            return localStorage.getItem(EXIT_CONFIRM_KEY) !== 'false';
+        }
+
+        function setExitConfirmEnabled(enabled) {
+            localStorage.setItem(EXIT_CONFIRM_KEY, enabled ? 'true' : 'false');
+            if (optExitConfirmToggle) {
+                optExitConfirmToggle.checked = enabled;
+            }
+        }
+
+        function openOptionsModal() {
+            if (!optionsModal) return;
+            if (optExitConfirmToggle) {
+                optExitConfirmToggle.checked = isExitConfirmEnabled();
+            }
+            optionsModal.classList.remove('hidden');
+            optionsModal.classList.add('flex');
+        }
+
+        function closeOptionsModal() {
+            if (!optionsModal) return;
+            optionsModal.classList.add('hidden');
+            optionsModal.classList.remove('flex');
+        }
+
+        const openOptionsBtn = document.getElementById('openOptionsBtn');
+        const closeOptionsModalBtn = document.getElementById('closeOptionsModalBtn');
+        if (openOptionsBtn) openOptionsBtn.addEventListener('click', openOptionsModal);
+        if (closeOptionsModalBtn) closeOptionsModalBtn.addEventListener('click', closeOptionsModal);
+        if (optionsModal) {
+            optionsModal.addEventListener('click', (e) => {
+                if (e.target === optionsModal) closeOptionsModal();
+            });
+        }
+
+        if (optExitConfirmToggle) {
+            optExitConfirmToggle.addEventListener('change', (e) => {
+                const enabled = Boolean(e.target.checked);
+                setExitConfirmEnabled(enabled);
+                showToast(enabled ? t('toastExitConfirmOn') : t('toastExitConfirmOff'));
+            });
+        }
+
+        // Share App (Web Share API + Clipboard Fallback)
+        async function shareApplication() {
+            const sharePayload = {
+                title: 'Kakeibō Lite',
+                text: t('shareText'),
+                url: PLAY_STORE_URL
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(sharePayload);
+                    closeOptionsModal();
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            const fallbackText = `${sharePayload.text} ${sharePayload.url}`;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(fallbackText);
+                } else {
+                    const tmp = document.createElement('textarea');
+                    tmp.value = fallbackText;
+                    tmp.style.position = 'fixed';
+                    tmp.style.opacity = '0';
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand('copy');
+                    tmp.remove();
+                }
+                showToast(t('toastShareCopied'));
+                closeOptionsModal();
+            } catch (err) {
+                console.warn('Partage indisponible :', err);
+            }
+        }
+
+        const optShareAppBtn = document.getElementById('optShareAppBtn');
+        if (optShareAppBtn) optShareAppBtn.addEventListener('click', shareApplication);
+
+        // --- Dynamic Onboarding Walkthrough (3 Steps) ---
+        let onboardingStep = 0;
+
+        function renderOnboardingStep() {
+            if (!onboardingModal) return;
+            const steps = [
+                { tag: 'onboardingStep1Tag', title: 'onboardingStep1Title', desc: 'onboardingStep1Desc' },
+                { tag: 'onboardingStep2Tag', title: 'onboardingStep2Title', desc: 'onboardingStep2Desc' },
+                { tag: 'onboardingStep3Tag', title: 'onboardingStep3Title', desc: 'onboardingStep3Desc' }
+            ];
+            const current = steps[onboardingStep] || steps[0];
+
+            document.getElementById('onboardingStepTag').textContent = t(current.tag);
+            document.getElementById('onboardingTitle').textContent = t(current.title);
+            document.getElementById('onboardingDesc').textContent = t(current.desc);
+
+            for (let i = 0; i < 3; i++) {
+                const visual = document.getElementById(`onboardingVisual${i}`);
+                const dot = document.getElementById(`onboardingDot${i}`);
+                if (visual) visual.classList.toggle('hidden', i !== onboardingStep);
+                if (dot) {
+                    dot.className = i === onboardingStep
+                        ? 'w-6 h-2 rounded-full bg-indigoJP transition-all'
+                        : 'w-2 h-2 rounded-full bg-stoneBorder dark:bg-borderDark transition-all';
+                }
+            }
+
+            const isFirst = onboardingStep === 0;
+            const isLast = onboardingStep === 2;
+            const backBtn = document.getElementById('onboardingBackBtn');
+            const nextBtn = document.getElementById('onboardingNextBtn');
+            const exploreBtn = document.getElementById('onboardingExploreBtn');
+            const startBudgetBtn = document.getElementById('onboardingStartBudgetBtn');
+
+            if (backBtn) backBtn.classList.toggle('invisible', isFirst);
+            if (nextBtn) nextBtn.classList.toggle('hidden', isLast);
+            if (exploreBtn) exploreBtn.classList.toggle('hidden', !isLast);
+            if (startBudgetBtn) startBudgetBtn.classList.toggle('hidden', !isLast);
+        }
+
+        function openOnboardingModal(startStep = 0) {
+            if (!onboardingModal) return;
+            onboardingStep = startStep;
+            renderOnboardingStep();
+            onboardingModal.classList.remove('hidden');
+            onboardingModal.classList.add('flex');
+        }
+
+        function closeOnboardingModal(markDone = true) {
+            if (!onboardingModal) return;
+            onboardingModal.classList.add('hidden');
+            onboardingModal.classList.remove('flex');
+            if (markDone) {
+                localStorage.setItem(ONBOARDING_DONE_KEY, '1');
+            }
+        }
+
+        function hasAnyUserData() {
+            return Object.values(appData).some(m =>
+                m && (
+                    Number(m.income) > 0 ||
+                    Number(m.savingsGoal) > 0 ||
+                    (Array.isArray(m.fixedExpenses) && m.fixedExpenses.length > 0) ||
+                    (Array.isArray(m.expenses) && m.expenses.length > 0)
+                )
+            );
+        }
+
+        function maybeShowOnboarding() {
+            if (localStorage.getItem(ONBOARDING_DONE_KEY)) return;
+            if (hasAnyUserData()) {
+                localStorage.setItem(ONBOARDING_DONE_KEY, '1');
+                return;
+            }
+            setTimeout(() => openOnboardingModal(0), 250);
+        }
+
+        const optOpenGuideBtn = document.getElementById('optOpenGuideBtn');
+        if (optOpenGuideBtn) {
+            optOpenGuideBtn.addEventListener('click', () => {
+                closeOptionsModal();
+                openOnboardingModal(0);
+            });
+        }
+
+        document.getElementById('onboardingSkipBtn').addEventListener('click', () => closeOnboardingModal(true));
+        document.getElementById('onboardingExploreBtn').addEventListener('click', () => closeOnboardingModal(true));
+        document.getElementById('onboardingBackBtn').addEventListener('click', () => {
+            if (onboardingStep > 0) {
+                onboardingStep--;
+                renderOnboardingStep();
+            }
+        });
+        document.getElementById('onboardingNextBtn').addEventListener('click', () => {
+            if (onboardingStep < 2) {
+                onboardingStep++;
+                renderOnboardingStep();
+            }
+        });
+        document.getElementById('onboardingStartBudgetBtn').addEventListener('click', () => {
+            closeOnboardingModal(true);
+            openBudgetModal();
+        });
+
+        // --- Exit Confirmation Modal & Back Button Handling ---
+        let allowNextBrowserExit = false;
+
+        function openExitConfirmModal() {
+            if (!exitConfirmModal) return;
+            if (exitRememberCheckbox) exitRememberCheckbox.checked = false;
+            exitConfirmModal.classList.remove('hidden');
+            exitConfirmModal.classList.add('flex');
+        }
+
+        function closeExitConfirmModal() {
+            if (!exitConfirmModal) return;
+            exitConfirmModal.classList.add('hidden');
+            exitConfirmModal.classList.remove('flex');
+        }
+
+        function performAppExit() {
+            saveReflectionsSilent();
+            if (window.AndroidBridge && typeof window.AndroidBridge.exitApp === 'function') {
+                window.AndroidBridge.exitApp();
+                return;
+            }
+            if (window.Android && typeof window.Android.exitApp === 'function') {
+                window.Android.exitApp();
+                return;
+            }
+            allowNextBrowserExit = true;
+            window.history.back();
+            setTimeout(() => {
+                try { window.close(); } catch (_) {}
+            }, 120);
+        }
+
+        function handleBackNavigation() {
+            if (isModalOpen(exitConfirmModal)) {
+                closeExitConfirmModal();
+                return true;
+            }
+            if (isModalOpen(onboardingModal)) {
+                closeOnboardingModal(true);
+                return true;
+            }
+            if (isModalOpen(optionsModal)) {
+                closeOptionsModal();
+                return true;
+            }
+            if (isModalOpen(proModal)) {
+                closeProModal();
+                return true;
+            }
+            if (isModalOpen(budgetModal)) {
+                closeBudgetModal();
+                return true;
+            }
+            if (isModalOpen(mobileAddSheet)) {
+                closeMobileAddSheet();
+                return true;
+            }
+            if (window.innerWidth < 1024 && activeMobileTab === 'bilan') {
+                tabDashboardBtn.click();
+                return true;
+            }
+            if (isExitConfirmEnabled()) {
+                openExitConfirmModal();
+                return true;
+            }
+            return false;
+        }
+
+        // Exposed for native Android WebView (MainActivity.kt)
+        window.kakeiboHandleBack = handleBackNavigation;
+
+        document.getElementById('cancelExitBtn').addEventListener('click', closeExitConfirmModal);
+        document.getElementById('confirmExitBtn').addEventListener('click', () => {
+            if (exitRememberCheckbox && exitRememberCheckbox.checked) {
+                setExitConfirmEnabled(false);
+            }
+            closeExitConfirmModal();
+            performAppExit();
+        });
+        if (exitConfirmModal) {
+            exitConfirmModal.addEventListener('click', (e) => {
+                if (e.target === exitConfirmModal) closeExitConfirmModal();
+            });
+        }
+
+        // Browser / PWA / WebView history back guard
+        function initBackNavigationGuard() {
+            if (!window.history || !window.history.pushState) return;
+            if (!window.history.state || !window.history.state.kakeiboGuard) {
+                window.history.pushState({ kakeiboGuard: true }, '');
+            }
+            window.addEventListener('popstate', () => {
+                if (allowNextBrowserExit) {
+                    allowNextBrowserExit = false;
+                    return;
+                }
+                const handled = handleBackNavigation();
+                if (handled) {
+                    window.history.pushState({ kakeiboGuard: true }, '');
+                } else {
+                    performAppExit();
+                }
+            });
+        }
+
+        // Desktop Escape key closes open modals cleanly
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (isModalOpen(exitConfirmModal)) closeExitConfirmModal();
+            else if (isModalOpen(onboardingModal)) closeOnboardingModal(true);
+            else if (isModalOpen(optionsModal)) closeOptionsModal();
+            else if (isModalOpen(proModal)) closeProModal();
+            else if (isModalOpen(budgetModal)) closeBudgetModal();
+            else if (isModalOpen(mobileAddSheet)) closeMobileAddSheet();
+        });
+
         // --- PWA Service Worker Registration ---
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
@@ -2722,6 +3586,9 @@
             initLanguageAndCurrency();
             loadData();
             renderAll();
+            setExitConfirmEnabled(isExitConfirmEnabled());
+            initBackNavigationGuard();
+            maybeShowOnboarding();
         });
     </script>
 </body>
